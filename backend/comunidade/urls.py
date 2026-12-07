@@ -1,0 +1,8 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("favoritos/", views.favoritos),
+    path("favoritos/<int:edicao_id>/", views.remover_favorito),
+]
