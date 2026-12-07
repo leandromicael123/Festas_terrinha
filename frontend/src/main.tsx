@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { obterEdicoes, type EdicaoFesta } from "./api";
+import { obterEdicoes, obterFavoritos, guardarFavorito, removerFavorito, type EdicaoFesta, type Favorito } from "./api";
 import "./styles.css";
 
 const moeda = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" });
@@ -25,6 +25,20 @@ function App() {
     return () => pedido.abort();
   }, [tentativa]);
 
+  const [favoritos, setFavoritos] = useState<Favorito[] | null>(null);
+
+  function carregarFavoritos() {
+    obterFavoritos().then(setFavoritos).catch(() => setFavoritos(null));
+  }
+
+  useEffect(() => { carregarFavoritos(); }, []);
+
+  function alternarFavorito(edicao: number) {
+    const guardada = favoritos?.some(f => f.edicao === edicao);
+    const pedido = guardada ? removerFavorito(edicao) : guardarFavorito(edicao);
+    pedido.then(carregarFavoritos).catch(() => alert("Não foi possível atualizar os favoritos."));
+  }
+
   return (
     <>
       <header>Rota do Arraial</header>
@@ -43,8 +57,25 @@ function App() {
               <h2>{edicao.nome_festa}</h2>
               <p>{edicao.recinto}, {edicao.localidade}</p>
               <p>{Number(edicao.preco) === 0 ? "Entrada livre" : moeda.format(Number(edicao.preco))}</p>
+              {favoritos && (
+                <button onClick={() => alternarFavorito(edicao.id)}>
+                  {favoritos.some(f => f.edicao === edicao.id) ? "Remover dos favoritos" : "Guardar nos favoritos"}
+                </button>
+              )}
             </li>
           ))}</ul>
+        )}
+        {favoritos === null ? (
+          <p>Entra na tua conta para guardares edições favoritas.</p>
+        ) : (
+          <section>
+            <h2>Os meus favoritos</h2>
+            {favoritos.length === 0 ? (
+              <p>Ainda não guardaste nenhuma edição.</p>
+            ) : (
+              <ol>{favoritos.map(f => <li key={f.id}>{f.nome_festa}</li>)}</ol>
+            )}
+          </section>
         )}
       </main>
     </>
