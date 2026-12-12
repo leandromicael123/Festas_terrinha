@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { obterEdicoes, obterFavoritos, guardarFavorito, removerFavorito, type EdicaoFesta, type Favorito } from "./api";
+import EditarPerfil from "./EditarPerfil";
 import "./styles.css";
 
 const moeda = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" });
@@ -77,6 +78,7 @@ function App() {
             )}
           </section>
         )}
+        <EditarPerfil />
       </main>
     </>
   );

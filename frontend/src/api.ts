@@ -52,3 +52,41 @@ export async function removerFavorito(edicao: number) {
   });
   if (!resposta.ok) throw new Error("Falha ao remover o favorito.");
 }
+
+export interface Interesse {
+  id: number;
+  nome: string;
+}
+
+export interface Perfil {
+  id: number;
+  username: string;
+  nome_publico: string;
+  fotografia: string | null;
+  biografia: string;
+  localidade_preferida: string;
+  interesses: number[];
+  organizador_validado: boolean;
+}
+
+export async function obterInteresses(): Promise<Interesse[]> {
+  const resposta = await fetch("/api/contas/interesses/");
+  if (!resposta.ok) throw new Error("Falha na consulta dos interesses.");
+  return resposta.json();
+}
+
+export async function obterPerfil(): Promise<Perfil> {
+  const resposta = await fetch("/api/contas/perfil/");
+  if (!resposta.ok) throw new Error("Falha na consulta do perfil.");
+  return resposta.json();
+}
+
+export async function guardarPerfil(dados: FormData): Promise<Perfil> {
+  const resposta = await fetch("/api/contas/perfil/", {
+    method: "PUT",
+    headers: { "X-CSRFToken": obterCSRFToken() },
+    body: dados,
+  });
+  if (!resposta.ok) throw new Error("Falha ao guardar o perfil.");
+  return resposta.json();
+}
