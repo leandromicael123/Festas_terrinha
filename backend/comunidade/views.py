@@ -3,8 +3,8 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 
-from .models import Favorito, LikePost, Post
-from .serializers import FavoritoSerializer
+from .models import ComentarioPost, Favorito, LikePost, Post
+from .serializers import ComentarioSerializer, FavoritoSerializer
 
 
 @api_view(["GET", "POST"])
@@ -49,3 +49,30 @@ def gostos(request, post_id):
     total = post.gostos.count()
     gostei = request.user.is_authenticated and post.gostos.filter(user=request.user).exists()
     return Response({"total": total, "gostei": gostei})
+
+
+@api_view(["GET", "POST"])
+@permission_classes([IsAuthenticatedOrReadOnly])
+def comentarios(request, post_id):
+    post = Post.objects.filter(pk=post_id).first()
+    if post is None:
+        return Response({"msg": "publicação não encontrada"}, status=status.HTTP_404_NOT_FOUND)
+    if request.method == "GET":
+        lista = post.comentarios.order_by("data")
+        serializer = ComentarioSerializer(lista, many=True)
+        return Response(serializer.data)
+    serializer = ComentarioSerializer(data=request.data)
+    if not serializer.is_valid():
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    serializer.save(user=request.user, post=post)
+    return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+@api_view(["DELETE"])
+@permission_classes([IsAuthenticated])
+def remover_comentario(request, comentario_id):
+    comentario = ComentarioPost.objects.filter(pk=comentario_id, user=request.user).first()
+    if comentario is None:
+        return Response({"msg": "comentário não encontrado"}, status=status.HTTP_404_NOT_FOUND)
+    comentario.delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
