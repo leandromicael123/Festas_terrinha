@@ -6,6 +6,13 @@ from django.db import models
 NOTAS = [MinValueValidator(1), MaxValueValidator(5)]
 
 
+# nome público de uma conta; se a conta não tiver perfil, usa o username
+def nome_publico(user):
+    if hasattr(user, "perfil"):
+        return user.perfil.nome_publico
+    return user.username
+
+
 class Avaliacao(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     edicao = models.ForeignKey("catalogo.EdicaoFesta", on_delete=models.CASCADE, related_name="avaliacoes")
@@ -30,6 +37,18 @@ class Post(models.Model):
     edicao = models.ForeignKey("catalogo.EdicaoFesta", on_delete=models.CASCADE, related_name="publicacoes")
     texto = models.TextField()
     data = models.DateTimeField(auto_now_add=True)
+    # uma publicação oculta pela moderação deixa de aparecer na lista
+    oculto = models.BooleanField(default=False)
+
+    def autor_nome(self):
+        return nome_publico(self.user)
+
+    # endereços das fotografias da publicação
+    def lista_fotos(self):
+        lista = []
+        for media in self.fotos.all():
+            lista.append(media.fotografia.url)
+        return lista
 
 
 class MediaPost(models.Model):

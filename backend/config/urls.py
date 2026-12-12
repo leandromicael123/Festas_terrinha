@@ -13,5 +13,6 @@ router.register("edicoes", EdicaoPublicaViewSet, basename="edicao")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/contas/sessao/", sessao),
+    path("api/comunidade/", include("comunidade.urls")),
     path("api/catalogo/", include(router.urls)),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
