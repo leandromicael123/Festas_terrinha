@@ -25,11 +25,20 @@ class Avaliacao(models.Model):
     etiquetas = models.JSONField(default=list, blank=True)
     comentario = models.TextField(blank=True)
     fotografia = models.ImageField(upload_to="avaliacoes/", blank=True)
+    # resposta do organizador da edição
+    resposta = models.TextField(blank=True)
+    # uma avaliação oculta pela moderação deixa de aparecer e de contar para as médias
+    oculta = models.BooleanField(default=False)
 
     class Meta:
         constraints = [
             models.CheckConstraint(condition=models.Q(estrelas_globais__range=(1, 5)), name="avaliacao_global_1_a_5"),
+            # cada conta avalia uma edição uma só vez
+            models.UniqueConstraint(fields=["user", "edicao"], name="avaliacao_unica_por_conta"),
         ]
+
+    def autor_nome(self):
+        return nome_publico(self.user)
 
 
 class Post(models.Model):

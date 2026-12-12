@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import MediaPost, Post
+from .models import Avaliacao, MediaPost, Post
 
 
 class PostSerializer(serializers.ModelSerializer):
@@ -19,3 +19,21 @@ class MediaPostSerializer(serializers.ModelSerializer):
         model = MediaPost
         # a publicação a que a fotografia pertence é indicada pela view, ao gravar
         fields = ("id", "fotografia")
+
+
+class AvaliacaoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Avaliacao
+        fields = (
+            "id", "user", "edicao", "estrelas_globais", "musica", "gastronomia", "precos",
+            "organizacao", "acessos", "etiquetas", "comentario", "fotografia", "autor_nome", "resposta",
+        )
+        # o autor e a edição são indicados pela view ao gravar;
+        # a resposta é escrita pelo organizador, em pedido próprio
+        read_only_fields = ("user", "edicao", "resposta")
+
+
+class RespostaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Avaliacao
+        fields = ("resposta",)
