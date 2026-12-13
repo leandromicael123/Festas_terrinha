@@ -37,6 +37,36 @@ class EdicaoFesta(models.Model):
     def __str__(self):
         return f"{self.festa} ({self.ano})"
 
+    # média das estrelas globais das avaliações visíveis (None se não houver nenhuma)
+    def media_estrelas(self):
+        soma = 0
+        total = 0
+        for avaliacao in self.avaliacoes.filter(oculta=False):
+            soma = soma + avaliacao.estrelas_globais
+            total = total + 1
+        if total == 0:
+            return None
+        return soma / total
+
+    # média de cada aspeto; só contam as avaliações visíveis que deram nota a esse aspeto
+    def medias_aspetos(self):
+        # a lista é pedida uma só vez à base de dados e percorrida para cada aspeto
+        visiveis = self.avaliacoes.filter(oculta=False)
+        medias = {}
+        for aspeto in ["musica", "gastronomia", "precos", "organizacao", "acessos"]:
+            soma = 0
+            total = 0
+            for avaliacao in visiveis:
+                nota = getattr(avaliacao, aspeto)
+                if nota is not None:
+                    soma = soma + nota
+                    total = total + 1
+            if total == 0:
+                medias[aspeto] = None
+            else:
+                medias[aspeto] = soma / total
+        return medias
+
 
 class ItemCartaz(models.Model):
     edicao = models.ForeignKey(EdicaoFesta, on_delete=models.CASCADE, related_name="cartaz")
