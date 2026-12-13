@@ -1,0 +1,34 @@
+.cartaz, .galeria-edicao, .editor-cartaz, .editor-multimedia { margin-top: 2rem; }
+
+/* overflow-wrap: um nome muito comprido parte-se em vez de alargar a página */
+.cartaz-dia { padding: 1rem 1.2rem; margin-bottom: 1rem; background: white; border: 1px solid #deded9; overflow-wrap: anywhere; }
+.cartaz-dia h3 { margin: 0 0 .5rem; color: #155e63; }
+.cartaz-dia h3::first-letter { text-transform: uppercase; }
+.cartaz-atuacao { display: flex; gap: 1rem; margin: .35rem 0; }
+.cartaz-atuacao time { min-width: 3.2rem; }
+
+.galeria-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .5rem; }
+.galeria-fotos img { width: 100%; height: 10rem; object-fit: cover; display: block; }
+
+.editor-cartaz table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; background: white; overflow-wrap: anywhere; }
+.editor-cartaz th, .editor-cartaz td { padding: .45rem .6rem; border: 1px solid #deded9; text-align: left; }
+.editor-cartaz td button { white-space: nowrap; }
+/* num telemóvel a tabela não cabe: cada atuação passa a ocupar um bloco, com os campos uns por baixo dos outros */
+@media (max-width: 600px) {
+  .editor-cartaz thead { display: none; }
+  .editor-cartaz tr { display: block; padding: .4rem 0; border: 1px solid #deded9; }
+  .editor-cartaz tr + tr { border-top: 0; }
+  .editor-cartaz td { display: block; padding: .15rem .6rem; border: 0; }
+}
+.editor-cartaz form, .editor-multimedia form { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; padding: 1rem 1.2rem; margin-bottom: 1rem; background: white; border: 1px solid #deded9; }
+/* min-width e max-width: num telemóvel, um campo não fica mais largo do que o formulário */
+.editor-cartaz label, .editor-multimedia label { display: grid; gap: .3rem; min-width: 0; max-width: 100%; font-weight: 600; }
+.editor-cartaz input, .editor-multimedia input { min-width: 0; max-width: 100%; font: inherit; padding: .3rem .4rem; }
+.editor-cartaz form button[type="submit"], .editor-multimedia form button { padding: .4rem 1rem; background: #155e63; color: white; border: 0; }
+.editor-cartaz button:disabled, .editor-multimedia button:disabled { opacity: .6; cursor: default; }
+.editor-cartaz [role="alert"], .editor-multimedia [role="alert"] { flex-basis: 100%; margin: 0; color: #a6422c; }
+
+.editor-multimedia-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.editor-multimedia-lista div { display: grid; gap: .4rem; padding: .6rem; background: white; border: 1px solid #deded9; }
+.editor-multimedia-lista img { width: 100%; height: 7rem; object-fit: cover; }
+.editor-multimedia-lista span { overflow-wrap: anywhere; font-size: .9rem; }
