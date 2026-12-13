@@ -90,3 +90,54 @@ export async function guardarPerfil(dados: FormData): Promise<Perfil> {
   if (!resposta.ok) throw new Error("Falha ao guardar o perfil.");
   return resposta.json();
 }
+
+export interface Gostos {
+  total: number;
+  gostei: boolean;
+}
+
+export interface Comentario {
+  id: number;
+  post: number;
+  autor: string;
+  texto: string;
+  data: string;
+}
+
+export async function obterGostos(post: number): Promise<Gostos> {
+  const resposta = await fetch("/api/comunidade/publicacoes/" + post + "/gostos/");
+  if (!resposta.ok) throw new Error("Falha na consulta dos gostos.");
+  return resposta.json();
+}
+
+export async function alterarGosto(post: number, gostar: boolean): Promise<Gostos> {
+  const resposta = await fetch("/api/comunidade/publicacoes/" + post + "/gostos/", {
+    method: gostar ? "POST" : "DELETE",
+    headers: { "X-CSRFToken": obterCSRFToken() },
+  });
+  if (!resposta.ok) throw new Error("Falha ao alterar o gosto.");
+  return resposta.json();
+}
+
+export async function obterComentarios(post: number): Promise<Comentario[]> {
+  const resposta = await fetch("/api/comunidade/publicacoes/" + post + "/comentarios/");
+  if (!resposta.ok) throw new Error("Falha na consulta dos comentários.");
+  return resposta.json();
+}
+
+export async function comentar(post: number, texto: string) {
+  const resposta = await fetch("/api/comunidade/publicacoes/" + post + "/comentarios/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRFToken": obterCSRFToken() },
+    body: JSON.stringify({ texto }),
+  });
+  if (!resposta.ok) throw new Error("Falha ao comentar.");
+}
+
+export async function apagarComentario(id: number) {
+  const resposta = await fetch("/api/comunidade/comentarios/" + id + "/", {
+    method: "DELETE",
+    headers: { "X-CSRFToken": obterCSRFToken() },
+  });
+  if (!resposta.ok) throw new Error("Falha ao apagar o comentário.");
+}

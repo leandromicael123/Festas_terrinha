@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { EdicaoFesta } from "../api";
+import GostosComentarios from "../GostosComentarios";
 import Publicacoes from "../publicacoes/Publicacoes";
 import type { Utilizador } from "../utilizador";
 import EscolherEdicao from "./EscolherEdicao";
@@ -20,7 +21,15 @@ function Ensaio() {
         <EscolherEdicao aoEscolher={setEdicao} />
         <SessaoEnsaio aoMudar={setUtilizador} />
       </div>
-      <main>{edicao && <Publicacoes edicao={edicao} utilizador={utilizador} />}</main>
+      <main>
+        {edicao && (
+          <Publicacoes
+            edicao={edicao}
+            utilizador={utilizador}
+            rodape={publicacao => <GostosComentarios post={publicacao.id} utilizador={utilizador} />}
+          />
+        )}
+      </main>
     </>
   );
 }
