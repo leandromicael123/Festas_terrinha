@@ -99,7 +99,8 @@ export interface Gostos {
 export interface Comentario {
   id: number;
   post: number;
-  autor: string;
+  user: number;
+  autor_nome: string;
   texto: string;
   data: string;
 }

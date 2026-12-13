@@ -71,6 +71,9 @@ class ComentarioPost(models.Model):
     texto = models.TextField()
     data = models.DateTimeField(auto_now_add=True)
 
+    def autor_nome(self):
+        return nome_publico(self.user)
+
 
 class LikePost(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="gostos")

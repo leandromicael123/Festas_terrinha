@@ -57,8 +57,8 @@ function GostosComentarios({ post, utilizador }: Props) {
       ) : (
         comentarios.map(c => (
           <p key={c.id}>
-            <strong>{c.autor}:</strong> {c.texto}{" "}
-            {utilizador && utilizador.username === c.autor && (
+            <strong>{c.autor_nome}:</strong> {c.texto}{" "}
+            {utilizador && utilizador.id === c.user && (
               <button onClick={() => removerComentario(c.id)}>Apagar</button>
             )}
           </p>

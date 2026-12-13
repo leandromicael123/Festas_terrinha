@@ -48,9 +48,7 @@ class FavoritoSerializer(serializers.ModelSerializer):
 
 
 class ComentarioSerializer(serializers.ModelSerializer):
-    autor = serializers.CharField(source="user.username", read_only=True)
-
     class Meta:
         model = ComentarioPost
-        fields = ("id", "post", "autor", "texto", "data")
-        read_only_fields = ("post",)
+        fields = ("id", "post", "user", "autor_nome", "texto", "data")
+        read_only_fields = ("post", "user")
