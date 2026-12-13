@@ -1,0 +1,26 @@
+/* o mapa precisa de uma altura definida; sem ela fica com altura zero */
+.mapa-edicoes { height: 26rem; border: 1px solid #deded9; }
+.mapa-edicoes button { margin-top: .4rem; padding: .25rem .8rem; background: #155e63; color: white; border: 0; }
+/* várias edições no mesmo local: uma linha a separá-las dentro do popup */
+.mapa-edicao + .mapa-edicao { margin-top: .7rem; padding-top: .6rem; border-top: 1px solid #deded9; }
+
+.vistas-botoes { display: flex; gap: .4rem; margin-bottom: 1rem; }
+.vistas-botoes button { padding: .4rem 1.1rem; background: white; border: 1px solid #155e63; }
+.vistas-botoes button.ativa { background: #155e63; color: white; }
+
+.calendario-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
+.calendario-topo strong::first-letter { text-transform: uppercase; }
+.calendario-topo button { padding: .2rem .9rem; background: white; border: 1px solid #c9cec7; font-size: 1.2rem; }
+.calendario-edicoes table { width: 100%; border-collapse: collapse; table-layout: fixed; background: white; }
+.calendario-edicoes th { padding: .4rem; border: 1px solid #deded9; color: #5d6663; font-weight: 600; }
+.calendario-edicoes td { height: 5.5rem; padding: .3rem; border: 1px solid #deded9; vertical-align: top; }
+.calendario-dia { display: block; color: #5d6663; font-size: .9rem; }
+/* overflow-wrap: o nome da festa ocupa as linhas de que precisar, sem sair da célula */
+.calendario-edicao { display: block; width: 100%; margin-top: .2rem; padding: .15rem .3rem; background: #e6f0ee; border: 0; text-align: left; font-size: .85rem; overflow-wrap: anywhere; }
+/* num telemóvel as colunas são estreitas: letra mais pequena, para o nome não se partir a meio das palavras */
+@media (max-width: 600px) {
+  .calendario-edicoes th, .calendario-edicoes td { padding: .2rem .1rem; }
+  .calendario-edicao { padding: .15rem .1rem; font-size: .68rem; }
+}
+
+.como-chegar { display: inline-block; padding: .5rem 1.2rem; background: #155e63; color: white; text-decoration: none; }
