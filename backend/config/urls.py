@@ -16,5 +16,6 @@ urlpatterns = [
     path("api/contas/perfil/", perfil),
     path("api/contas/interesses/", interesses),
     path("api/catalogo/", include(router.urls)),
+    path("api/catalogo/", include("catalogo.urls_cartaz")),
     path("api/comunidade/", include("comunidade.urls")),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
