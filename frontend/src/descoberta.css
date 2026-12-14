@@ -66,11 +66,8 @@
 .carrossel .ver-opinioes { font-size: clamp(14px, 1vw, 16px); min-height: 36px }
 .pontuacao { display: inline-flex; gap: .28em; align-items: center; flex-wrap: wrap; color: var(--texto) }
 .pontuacao b { color: #141615 }
-.pontuacao svg, .opiniao-form fieldset label { color: #ba5a00 }
+.pontuacao svg, .opiniao-form fieldset label { color: var(--estrela) }
 .pontuacao small { font-size: max(.85em, 12px); margin-left: .25em }
-.seccoes-ficha { display: flex; gap: 22px; border-bottom: 1px solid var(--risco); margin-bottom: 16px }
-.seccoes-ficha button { border-bottom: 3px solid transparent }
-.seccoes-ficha [aria-pressed=true] { border-color: var(--vermelho); font-weight: 750 }
 .opinioes { display: grid; gap: 14px; line-height: 1.4; overflow-wrap: anywhere }
 .opinioes > .pontuacao { font-size: 20px }
 .opinioes > .principal { justify-self: start }
@@ -88,7 +85,7 @@
   height: 44px;
 }
 .opiniao-form input { position: absolute; inset: 0; cursor: pointer; margin: 0; opacity: 0 }
-.opiniao-form input:focus-visible + svg { outline: 3px solid #006cb1; outline-offset: 3px }
+.opiniao-form input:focus-visible + svg { outline: 3px solid var(--foco); outline-offset: 3px }
 .opiniao-form textarea {
   display: block;
   width: 100%;
@@ -106,22 +103,4 @@
   .carrossel { --colunas: 3 }
   .anterior { left: -12px }
   .seguinte { right: -12px }
-}
-@media (max-width: 620px) {
-  .destaques { margin: 14px 0 6px }
-  .destaques h2 { font-size: 21px; min-height: 44px; margin-bottom: 6px }
-  .carrossel { --espaco: 13px; --colunas: 2 }
-  .chamada { gap: 3px; font-size: 13px }
-  .chamada .foto { aspect-ratio: 1.52; margin-bottom: 4px }
-  .chamada time { top: calc((50cqw - 6.5px) / 1.52 - 26px); left: 5px; font-size: 12px }
-  .carrossel .ver-opinioes, .grelha .ver-opinioes { min-height: 44px; font-size: 13px }
-  .seta { top: -50px; border: 0; box-shadow: none }
-  .anterior { left: auto; right: 38px }
-  .seguinte { right: -6px }
-  .ver-opinioes .pontuacao small { margin: 0 }
-  .grelha { row-gap: 12px }
-}
-@media (max-width: 364px) {
-  .ver-opinioes .pontuacao small { width: 100%; text-align: left }
-  .seccoes-ficha { gap: 12px; font-size: 15px }
 }

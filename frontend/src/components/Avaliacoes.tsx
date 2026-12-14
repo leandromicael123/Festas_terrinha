@@ -1,23 +1,13 @@
+import { Botao } from "./ui/Botao";
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
-import { aspetos, type NotasAspetos, pedido, type Festa, type Notas, type Opinioes } from "../api";
+import { aspetos, type NotasAspetos, pedido, type Festa, type Opinioes } from "../api";
 import type { useConta } from "../useConta";
 
+import { media, Pontuacao } from "./Festa";
 import { Denunciar, Responder } from "./Moderacao";
 
 const chaves = Object.keys(aspetos) as (keyof typeof aspetos)[];
-const media = new Intl.NumberFormat("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-export function Pontuacao({ notas }: { notas: Notas }) {
-  return <span className="pontuacao">
-    <Star size={16} aria-hidden="true" fill={notas.total ? "currentColor" : "none"} />
-    {notas.media === null ? "Sem avaliações" : <>
-      <b>{media.format(notas.media)}</b> ({notas.total})
-      {notas.demonstracao && <small>Demonstração</small>}
-    </>}
-  </span>;
-}
-
 export function Avaliacoes({ festa, conta, entrar, atualizar }: {
   festa: Festa; conta: ReturnType<typeof useConta>; entrar: () => void; atualizar: () => void;
 }) {
@@ -73,7 +63,7 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
     {festa.notas.demonstracao && <p className="explicacao">Estas opiniões são exemplos fictícios do calendário de 2026.</p>}
     {erro && <p role="alert">{erro}</p>}
     {mensagem && <p role="status">{mensagem}</p>}
-    {!dados ? erro ? <button className="limpar" onClick={() => recarregar(n => n + 1)}>Tentar novamente</button> :
+    {!dados ? erro ? <Botao variante="texto" onClick={() => recarregar(n => n + 1)}>Tentar novamente</Botao> :
       <p role="status">A carregar avaliações…</p> : <>
       <div className="medias">
         {chaves.map(k => dados.aspetos[k] != null && <div key={k}>
@@ -81,7 +71,7 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
           <meter value={dados.aspetos[k]!} max={5} aria-label={aspetos[k]} />
         </div>)}
       </div>
-      {!conta.utilizador ? <button className="principal" onClick={entrar}>Entrar para avaliar</button> :
+      {!conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar para avaliar</Botao> :
         aEditar ? <form className="opiniao-form" onSubmit={e => { e.preventDefault(); enviar(); }}>
           <fieldset>
             <legend>Que nota dás à festa?</legend>
@@ -104,23 +94,23 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
             <textarea rows={3} maxLength={1000} value={texto} onChange={e => escrever(e.target.value)} />
           </label>
           <div className="acoes">
-            <button type="button" className="limpar" disabled={ocupado} onClick={() => editar(false)}>Cancelar</button>
-            <button className="principal" disabled={!nota || ocupado}>
+            <Botao variante="texto" disabled={ocupado} onClick={() => editar(false)}>Cancelar</Botao>
+            <Botao type="submit" variante="principal" disabled={!nota || ocupado}>
               {dados.minha ? "Guardar alterações" : "Publicar avaliação"}
-            </button>
+            </Botao>
           </div>
         </form> : <div className="acoes">
           {!confirmar ? <>
-            <button className="principal" onClick={() => {
+            <Botao variante="principal" onClick={() => {
               pontuar(dados.minha?.aspetos ?? {});
               avaliar(dados.minha?.estrelas ?? 0);
               escrever(dados.minha?.comentario ?? "");
               informar(""); avisar(""); editar(true);
-            }}>{dados.minha ? "Editar avaliação" : "Avaliar festa"}</button>
-            {dados.minha && <button className="limpar" onClick={() => pedirConfirmacao(true)}>Remover</button>}
+            }}>{dados.minha ? "Editar avaliação" : "Avaliar festa"}</Botao>
+            {dados.minha && <Botao variante="texto" onClick={() => pedirConfirmacao(true)}>Remover</Botao>}
           </> : <>
-            <button onClick={() => pedirConfirmacao(false)}>Cancelar</button>
-            <button className="limpar" disabled={ocupado} onClick={() => enviar(true)}>Confirmar remoção</button>
+            <Botao onClick={() => pedirConfirmacao(false)}>Cancelar</Botao>
+            <Botao variante="texto" disabled={ocupado} onClick={() => enviar(true)}>Confirmar remoção</Botao>
           </>}
         </div>}
       <div className="comentarios">
@@ -140,9 +130,9 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
       </article>)}
       </div>
       {dados.paginas > 1 && <div className="acoes">
-        <button disabled={pagina === 1} onClick={() => ir(pagina - 1)}>Anterior</button>
+        <Botao disabled={pagina === 1} onClick={() => ir(pagina - 1)}>Anterior</Botao>
         {pagina} de {dados.paginas}
-        <button disabled={pagina === dados.paginas} onClick={() => ir(pagina + 1)}>Seguinte</button>
+        <Botao disabled={pagina === dados.paginas} onClick={() => ir(pagina + 1)}>Seguinte</Botao>
       </div>}
     </>}
   </section>;

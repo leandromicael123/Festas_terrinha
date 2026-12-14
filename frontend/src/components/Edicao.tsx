@@ -1,11 +1,13 @@
+import { Botao } from "./ui/Botao";
 import { useState, useEffect } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, CalendarDays, MapPin, Ticket, ExternalLink, Images, Navigation, Share2 } from "lucide-react";
 import { pedido, type Ficha } from "../api";
 import { datas, preco } from "../pesquisa";
 import galeria from "../galeria.json";
 import type { useConta } from "../useConta";
-import { Avaliacoes, Pontuacao } from "./Avaliacoes";
-import { Dialogo, Guardar } from "./Dialogo";
+import { Guardar, Pontuacao } from "./Festa";
+import { Avaliacoes } from "./Avaliacoes";
+import { Dialogo } from "./ui/Dialogo";
 import { Denunciar } from "./Moderacao";
 
 function Galeria({f}: {f: Ficha}) {
@@ -18,16 +20,16 @@ function Galeria({f}: {f: Ficha}) {
   if (!fotos.length) return null;
   const foto = fotos[aberta ?? 0];
   return <div className="galeria" data-fotos={Math.min(3, fotos.length)}>
-    {fotos.slice(0,3).map((imagem,i) => <button key={imagem.src} onClick={() => abrir(i)}
+    {fotos.slice(0,3).map((imagem,i) => <Botao key={imagem.src} onClick={() => abrir(i)}
       aria-label={"Abrir fotografia " + (i + 1)}><img alt="" src={imagem.src} />
       {i === 0 && <span><Images size={17} />{fotos.length === 1 ? "Ver fotografia" : "Ver as " + fotos.length + " fotografias"}</span>}
-    </button>)}
+    </Botao>)}
     {aberta !== null && <Dialogo titulo={f.nome_festa} classe="ampliada" fechar={() => abrir(null)}>
       <img src={foto.src} alt={f.nome_festa + " em " + f.localidade} />
       <div className="acoes">
-        {fotos.length > 1 && <button aria-label="Fotografia anterior" onClick={() => abrir((aberta + fotos.length - 1) % fotos.length)}><ChevronLeft /></button>}
+        {fotos.length > 1 && <Botao aria-label="Fotografia anterior" onClick={() => abrir((aberta + fotos.length - 1) % fotos.length)}><ChevronLeft /></Botao>}
         <span>{aberta+1} / {fotos.length}</span>
-        {fotos.length > 1 && <button aria-label="Fotografia seguinte" onClick={() => abrir((aberta + 1) % fotos.length)}><ChevronRight /></button>}
+        {fotos.length > 1 && <Botao aria-label="Fotografia seguinte" onClick={() => abrir((aberta + 1) % fotos.length)}><ChevronRight /></Botao>}
       </div>
       <small>{foto.fonte ? <>Fotografia de <a href={foto.fonte}>{foto.autor}</a> <a href={foto.url}>{foto.licenca}</a> (recorte na galeria)</> : foto.autor}</small>
     </Dialogo>}
@@ -59,9 +61,9 @@ export function Edicao({conta, entrar, voltar}: {
     document.title = f.nome_festa + " " + f.ano + " — Festas da Terrinha";
     return () => { document.title = anterior; };
   }, [id, f?.nome_festa, f?.ano]);
-  const retroceder = <button className="voltar" onClick={voltar}><ArrowLeft size={18} />Voltar à pesquisa</button>;
+  const retroceder = <Botao className="voltar" onClick={voltar}><ArrowLeft size={18} />Voltar à pesquisa</Botao>;
   if (!f) return <main className="largura">{retroceder}
-    {erro ? <div role="alert">Edição indisponível. <button className="limpar" onClick={() => atualizar(n=>n+1)}>Tentar novamente</button></div>
+    {erro ? <div role="alert">Edição indisponível. <Botao variante="texto" onClick={() => atualizar(n=>n+1)}>Tentar novamente</Botao></div>
       : <p role="status">A abrir a festa…</p>}
   </main>;
   const url = location.origin + "/edicoes/" + f.id;
@@ -82,17 +84,17 @@ export function Edicao({conta, entrar, voltar}: {
       <span><MapPin size={18} />{f.localidade}</span>
       <div>
         <Guardar festa={f} conta={conta} texto />
-        <button onClick={async () => {
+        <Botao onClick={async () => {
           try {
             if (navigator.share) await navigator.share({ title:f.nome_festa, url });
             else { await navigator.clipboard.writeText(url); partilhar("Ligação copiada"); }
           } catch (e) { if ((e as Error).name !== "AbortError") partilhar(url); }
-        }}><Share2 size={19} />Partilhar</button>
+        }}><Share2 size={19} />Partilhar</Botao>
       </div>
     </div>
     {partilha && <p role="status">{partilha}</p>}
     {conta.erro && <p role="alert">{conta.erro}</p>}
-    {erro && <button className="limpar" onClick={() => atualizar(n=>n+1)}>Atualizar dados da edição</button>}
+    {erro && <Botao variante="texto" onClick={() => atualizar(n=>n+1)}>Atualizar dados da edição</Botao>}
     <div className="conteudo-edicao">
       <div className="apresentacao">
         <Galeria f={f} />

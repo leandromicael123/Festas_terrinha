@@ -1,0 +1,23 @@
+:root {
+  font-family: "Archivo Variable", Arial, sans-serif;
+  --tinta: #141615;
+  --branco: #ffffff;
+  --alerta: #a00010;
+  --linha: #d4dfd7;
+  color: var(--tinta);
+  --verde: #003e26;
+  --folha: #002d17;
+  --vermelho: #cb0013;
+  --risco: #bbbfba;
+  --texto: #404342;
+  --espaco: clamp(16px, 1.34vw, 24px);
+  --raio: 7px;
+  --toque: 44px;
+  --verde-claro: #edf5f0;
+  --hover: #005934;
+  --foco: #006cb1;
+  --estrela: #ba5a00;
+  --margem: 16px;
+  accent-color: var(--verde);
+  scrollbar-color: #627568 #f7faf7;
+}

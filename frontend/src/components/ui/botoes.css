@@ -1,0 +1,13 @@
+button { background: transparent; min-height: var(--toque) }
+button:disabled { opacity: .6; cursor: default }
+.principal {
+  color: var(--branco);
+  background: var(--verde);
+  padding: .6em 1.15em;
+  font-weight: 700;
+  border-radius: var(--raio);
+}
+.principal:hover { background: var(--hover) }
+.limpar { text-decoration: underline; text-underline-offset: 3px; font-weight: 600 }
+.botao-icone { min-width: var(--toque) }
+.botao-contorno { border: 1.4px solid; padding: .3em .78em; border-radius: 6px }

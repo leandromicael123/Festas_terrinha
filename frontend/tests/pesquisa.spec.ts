@@ -100,7 +100,7 @@ test("mapa agrupa festas próximas e amplia a área escolhida", async ({ page })
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.locator(".ver-mapa").click();
+  await page.getByRole("button", { name: "Mapa", exact: true }).click();
   await expect(page.locator(".locais button")).toHaveCount(12);
   const grupo = page.locator(".grupo").first();
   await expect(grupo).toBeVisible();
@@ -137,7 +137,7 @@ for (const largura of [320, 390, 412, 600, 768, 980, 981, 1024, 1536]) {
       flor: getComputedStyle(document.querySelector(".flor")!).objectPosition,
     }));
     expect(medidas.largura).toBe(largura);
-    expect(medidas.colunas).toBe(largura > 1060 ? 4 : largura > 800 ? 3 : 2);
+    expect(medidas.colunas).toBe(largura > 1060 ? 4 : largura > 800 ? 3 : largura > 620 ? 2 : 1);
     expect(medidas.cortes).toEqual([]);
     expect(medidas.flor).toBe("50% 18%");
     const categorias = page.getByRole("group", { name: "Categorias" });

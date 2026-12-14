@@ -1,3 +1,4 @@
+import { Botao } from "./ui/Botao";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster";
@@ -54,9 +55,9 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
     </div>
     <div className="locais">
       {erro && <p role="alert">Não foi possível carregar parte do mapa. Consulta a lista de localidades.</p>}
-      {festas.map((f, i) => <button key={f.id} onClick={() => abrir(f)}>
+      {festas.map((f, i) => <Botao key={f.id} onClick={() => abrir(f)}>
         <span>{i + 1}</span><div><b>{f.nome_festa}</b><br />{f.localidade}, {datas(f.data_inicio, f.data_fim)}</div>
-      </button>)}
+      </Botao>)}
     </div>
   </section>;
 }

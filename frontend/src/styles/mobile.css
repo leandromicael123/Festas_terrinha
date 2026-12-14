@@ -1,0 +1,189 @@
+.so-mobile, .escolher-local, .posicao, .preco-mobile, .titulo-mobile, .ordenar-mobile { display: none }
+
+@media (max-width: 620px) {
+  :root {
+    --base: calc(64px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(var(--base) + 10px);
+  }
+  body { padding-bottom: var(--base) }
+  .largura { width: calc(100% - 2 * var(--margem)) }
+  header::before { height: 8px; background-size: 46px 8px }
+  .barra { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding-top: 6px }
+  .marca { font-size: 23px }
+  .escolher-local {
+    display: flex;
+    color: var(--verde);
+    gap: 4px;
+    max-width: 100%;
+    justify-self: end;
+    font-weight: 650;
+    font-size: 15px;
+  }
+  .escolher-local span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .pesquisa {
+    background: var(--verde-claro);
+    height: 48px;
+    font-size: 16px;
+    border: 0;
+    border-radius: var(--raio);
+    grid-template-columns: 44px minmax(0,1fr) auto;
+  }
+  .pesquisa svg { width: 21px; height: 21px }
+  .pesquisa label { padding: 0 4px 0 0 }
+  .pesquisa input { background: transparent }
+  .pesquisa label svg { display: none }
+  .lupa { width: 100%; background: transparent; color: var(--verde); grid-area: 1/1 }
+  .lupa:hover { background: #dcebe1 }
+  .quando span { max-width: 130px }
+  .quando { gap: 6px; color: var(--verde); padding-inline: 10px; font-size: 15px }
+  .quando span { color: inherit; font-weight: 600 }
+  .interior .pesquisa { display: none }
+  .interior .barra { display: flex; justify-content: center; padding-bottom: 6px }
+  .interior .marca { font-size: 20px }
+  .edicao .galeria { aspect-ratio: 1.8 }
+
+  .navegacao {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1100;
+    height: var(--base);
+    padding: 2px 6px env(safe-area-inset-bottom, 0px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    color: #53625a;
+    background: var(--branco);
+    border-top: 1px solid var(--linha);
+  }
+  .navegacao button, .navegacao .conta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 550;
+    margin: 0;
+    padding: 0;
+  }
+  .navegacao .conta::before { display: none }
+  .navegacao span { display: block; max-width: 100% }
+  .navegacao svg { width: 23px; height: 23px; stroke-width: 1.8 }
+  .navegacao :is([aria-current], [aria-pressed=true]) { color: var(--verde); font-weight: 800 }
+  .navegacao [aria-current] svg { stroke-width: 2.4 }
+  .navegacao :is([aria-current], [aria-pressed=true])::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 40px;
+    height: 3px;
+    background: var(--verde);
+  }
+  .titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0 }
+  .ver-mapa { display: none }
+  .destaques { margin: 10px 0 2px }
+  .destaques h2, .titulo-mobile {
+    font: 800 clamp(20px,5.6vw,24px)/1.1 "Archivo Variable", Arial, sans-serif;
+    letter-spacing: -.035em;
+    color: var(--folha);
+    min-height: var(--toque);
+    display: flex;
+    align-items: center;
+  }
+  .destaques h2 { margin-bottom: 5px }
+  .carrossel { --colunas: 1 }
+  .carrossel ul { align-items: start }
+  .chamada { grid-template-columns: minmax(0,1fr) auto; gap: 4px 6px }
+  .chamada .foto { grid-column: 1 / -1; aspect-ratio: 2.15; max-height: 236px; margin-bottom: 6px }
+  .chamada time { top: 12px; left: 12px; font-size: 14px; padding: 5px 8px }
+  .chamada b { font-size: 19px; font-weight: 800; grid-area: 2/1 }
+  .chamada .terra { grid-area: 3/1; font-size: 15px }
+  .chamada .preco-mobile { grid-area: 2/2; display: block; color: var(--verde); font-size: 14px; font-weight: 700 }
+  .carrossel .coracao { top: 4px; right: 4px }
+  .carrossel .ver-opinioes, .grelha .ver-opinioes { min-height: var(--toque); font-size: 14px }
+  .seta { top: -49px; border: 0; box-shadow: none; color: var(--verde) }
+  .anterior { left: auto; right: 65px }
+  .seguinte { right: -9px }
+  .posicao {
+    position: absolute;
+    right: 35px;
+    top: -49px;
+    height: var(--toque);
+    width: 30px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--texto);
+  }
+  .controlos { font-size: 15px; gap: 6px; padding-top: 9px }
+  .destaques + .ferramentas { border-top: 1px solid var(--linha) }
+  .titulo-mobile { margin-right: auto }
+  .filtros svg { width: 19px; height: 19px }
+  .filtros { font-weight: 600; border: 0; padding: 0 6px; color: var(--verde) }
+  .ordem { min-width: var(--toque); color: var(--verde) }
+  .ordem svg, .ordem span { display: none }
+  .ordem .ordenar-mobile { display: block; width: 22px; height: 22px }
+  .ativos { font-size: 15px; padding-top: 0; column-gap: 12px }
+  #resultados:not(.edicao,.gestao) { margin-top: 6px }
+  .grelha { grid-template-columns: minmax(0,1fr); gap: 0 }
+  .grelha .cartao-festa {
+    --miniatura: clamp(100px,29vw,140px);
+    display: grid;
+    grid-template-columns: var(--miniatura) minmax(0,1fr);
+    column-gap: 13px;
+    padding: 14px 0 8px;
+    border-top: 1px solid #dce4df;
+  }
+  .grelha .cartao-festa:first-child { border: 0; padding-top: 0 }
+  .resultado {
+    grid-column: 1/-1;
+    position: relative;
+    padding-left: calc(var(--miniatura) + 13px);
+    gap: 4px;
+    font-size: 14px;
+    min-height: calc(var(--miniatura) - 36px);
+    justify-content: center;
+  }
+  .resultado .foto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--miniatura);
+    height: var(--miniatura);
+    border-radius: var(--raio);
+    margin: 0;
+  }
+  .resultado strong { font-size: 14px }
+  .nome { font-size: clamp(17px,4.7vw,20px); font-weight: 780; line-height: 1.13 }
+  .local { line-height: 1.2; text-align: left; align-items: start }
+  .local svg { margin-top: 1px }
+  .grelha .coracao { left: calc(var(--miniatura) - 44px); top: 14px; right: auto }
+  .grelha .cartao-festa:first-child .coracao { top: 0 }
+  .grelha .ver-opinioes { grid-column: 2; justify-self: start }
+  .coracao::before { inset: 6px }
+  .coracao svg { width: 19px; height: 19px }
+  .ver-opinioes .pontuacao small { margin: 0 }
+  dialog { width: 100%; margin: auto 0 0; border-radius: 12px 12px 0 0 }
+  .painel { padding: 0 var(--margem) max(20px, env(safe-area-inset-bottom)) }
+  .opcoes { gap: 14px }
+  .mapa .leaflet-container { height: min(52dvh, 480px) }
+  .locais button { min-height: 62px }
+}
+@media (max-width: 465px) {
+  .quando[data-ativo=true] span { display: none }
+  .quando[data-ativo=true] { width: 46px; justify-content: center }
+}
+@media (max-width: 379px) {
+  .quando span { display: none }
+  .quando { width: 46px; justify-content: center }
+  .datas { grid-template-columns: auto }
+}
+@media (max-width: 359px) {
+  .opcoes .radio { margin-right: 10px }
+  .marca { font-size: 21px }
+  .escolher-local { font-size: 14px }
+  .chamada b { font-size: 17px }
+  .chamada .preco-mobile { font-size: 13px }
+  .destaques h2, .titulo-mobile { font-size: 19px }
+  .destaques h2 { max-width: calc(100% - 104px) }
+  .grelha .ver-opinioes { font-size: 13px }
+}

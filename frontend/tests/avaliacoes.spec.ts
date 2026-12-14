@@ -7,9 +7,11 @@ for (const width of [390, 1440]) {
     const faixa = page.getByRole("region", { name: "Em destaque" });
     const items = faixa.getByRole("listitem");
     await expect(items).toHaveCount(8);
-    await expect(items.nth(width > 620 ? 4 : 1)).toBeInViewport({ ratio: .99 });
+    await expect(items.nth(width > 620 ? 4 : 0)).toBeInViewport({ ratio: .99 });
+    if (width <= 620) await expect(items.nth(1)).not.toBeInViewport();
     await faixa.getByLabel("Mais destaques").click();
     await expect(items.first()).not.toBeInViewport();
+    if (width <= 620) await expect(faixa.locator(".posicao")).toHaveText("2 / 8");
     await faixa.getByLabel("Destaques anteriores").click();
     await expect(items.first()).toBeInViewport({ ratio: .99 });
     await items.first().locator(".chamada").click();

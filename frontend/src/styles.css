@@ -1,20 +1,8 @@
-:root {
-  font-family: "Archivo Variable", Arial, sans-serif;
-  color: #141615;
-  --verde: #003e26;
-  --folha: #002d17;
-  --vermelho: #cb0013;
-  --risco: #bbbfba;
-  --texto: #404342;
-  --espaco: clamp(16px, 1.34vw, 24px);
-  accent-color: var(--verde);
-  scrollbar-color: #627568 #f7faf7;
-}
 * { box-sizing: border-box }
 body, h1, h2, p, ul { margin: 0 }
 body:has(dialog[open]) { overflow: hidden }
 ::selection { color: white; background: var(--verde) }
-button, input, select {
+:where(button), input, select {
   font: inherit;
   color: inherit;
   background: white;
@@ -23,17 +11,15 @@ button, input, select {
   min-width: 0;
 }
 button, select { cursor: pointer }
-button, .ordem, .principal, .local, .detalhe strong, .detalhe div, .acoes a {
+button, .ordem, .principal, .local, .acoes a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .55em;
 }
-button { background: transparent; min-height: 44px }
-button:disabled { opacity: .6; cursor: default }
 a { color: var(--verde); text-underline-offset: 3px }
 svg { flex-shrink: 0; stroke-width: 1.8 }
-:focus-visible, .ordem:focus-within { outline: 3px solid #006cb1; outline-offset: 2px }
+:focus-visible, .ordem:focus-within { outline: 3px solid var(--foco); outline-offset: 2px }
 .sr, .saltar:not(:focus) {
   position: absolute;
   width: 1px;
@@ -88,7 +74,7 @@ header::before { content: ""; display: block; height: 14px; background: url(/ban
 .quando { position: relative; white-space: nowrap; overflow: hidden }
 .quando span { overflow: hidden; text-overflow: ellipsis }
 .quando[data-ativo=true], .quando[data-ativo=true] span { color: var(--verde); font-weight: 650 }
-.quando::before, nav button + button::before {
+.quando::before, .navegacao .conta::before {
   content: "";
   position: absolute;
   left: 0;
@@ -98,15 +84,15 @@ header::before { content: ""; display: block; height: 14px; background: url(/ban
 .lupa { background: var(--vermelho); border-radius: 7px; height: 100%; width: 3.35em; color: white }
 .lupa svg { stroke-width: 2.6; width: 1.55em; height: 1.55em }
 .lupa:hover { background: #ad0010 }
-nav { display: flex; font-size: clamp(16px, 1.37vw, 23px); font-weight: 500 }
-nav button { position: relative }
-nav button + button { padding-left: 1.4em; margin-left: 1.4em }
-nav span { max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-nav svg { width: 1.68em; height: 1.68em; stroke-width: 1.6 }
+.navegacao { display: flex; font-size: clamp(16px, 1.37vw, 23px); font-weight: 500 }
+.navegacao button { position: relative }
+.navegacao .conta { padding-left: 1.4em; margin-left: 1.4em }
+.navegacao span { max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.navegacao svg { width: 1.68em; height: 1.68em; stroke-width: 1.6 }
 @media (min-width: 1061px) {
-  .pesquisa, nav { position: relative; top: .27vw }
+  .pesquisa, .navegacao { position: relative; top: .27vw }
 }
-nav button:hover, nav button[aria-pressed=true], .categorias button:hover, .coracao:hover,
+.navegacao button:hover, .navegacao button[aria-pressed=true], .categorias button:hover, .coracao:hover,
 .coracao[aria-pressed=true], .ativos button:hover { color: var(--vermelho) }
 .titulo, .ferramentas, .controlos, .categorias, .topo, .acoes, .ativos, .paginacao {
   display: flex;
@@ -119,16 +105,7 @@ h1 {
   color: var(--folha);
   letter-spacing: -.025em;
 }
-.principal {
-  color: white;
-  background: var(--verde);
-  padding: .6em 1.15em;
-  font-weight: 700;
-  border-radius: 7px;
-}
-.principal:hover { background: #005934 }
 .ver-mapa { flex: none; font-size: clamp(18px, 1.67vw, 28px); padding-block: .5em; white-space: nowrap }
-.ver-mapa b { display: none }
 .ver-mapa svg { width: 1.48em; height: 1.48em; stroke-width: 1.5 }
 .ferramentas {
   border-bottom: 1px solid var(--risco);
@@ -155,14 +132,13 @@ h1 {
   background: var(--vermelho);
 }
 .controlos { flex: none; gap: clamp(18px, 2.1vw, 40px); white-space: nowrap }
-.filtros { border: 1.4px solid; padding: .3em .78em; border-radius: 6px; min-height: max(44px, 1.95em) }
+.filtros { min-height: max(44px, 1.95em) }
 .filtros svg, .ordem svg { width: 1.1em; height: 1.1em }
-.ordem { position: relative; min-height: 44px }
+.ordem { position: relative; min-height: var(--toque) }
 .ordem select { position: absolute; inset: 0; opacity: 0; width: 100% }
 .ordem:hover, .filtros:hover { color: var(--verde); text-decoration: underline; text-underline-offset: 4px }
 .ativos { justify-content: flex-start; flex-wrap: wrap; column-gap: 1.3rem; padding-top: .65rem }
 .ativos button { overflow-wrap: anywhere; max-width: 100% }
-.limpar { text-decoration: underline; text-underline-offset: 3px; font-weight: 600 }
 #resultados { margin-block: clamp(20px, 1.65vw, 32px) 3rem; min-height: 35vh }
 .grelha {
   display: grid;
@@ -197,7 +173,7 @@ h1 {
 .foto.joao { filter: brightness(1.24) saturate(1.12) }
 .foto.antonio { filter: brightness(1.14) }
 .resultado .foto { margin-bottom: .18em }
-.resultado strong, .detalhe strong { color: var(--vermelho); font-size: 1.07em; font-weight: 750 }
+.resultado strong { color: var(--vermelho); font-size: 1.07em; font-weight: 750 }
 .nome { font-size: 1.36em; font-weight: 800; letter-spacing: -.025em }
 .resultado:hover .nome { text-decoration: underline; text-underline-offset: .12em }
 .local { color: var(--texto); gap: .27em; line-height: 1.06 }
@@ -206,8 +182,8 @@ h1 {
   position: absolute;
   right: 7px;
   top: 7px;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--toque);
+  min-height: var(--toque);
   color: #111;
   isolation: isolate;
 }
@@ -215,7 +191,7 @@ h1 {
 .coracao svg { width: 23px; height: 23px; stroke-width: 2 }
 .paginacao { justify-content: center; gap: 1.5em; margin-top: 20px }
 .estado { padding: 2rem 0; display: grid; justify-items: start; gap: 1rem }
-[role=alert] { color: #a00010; margin-block: .7em; line-height: 1.4 }
+[role=alert] { color: var(--alerta); margin-block: .7em; line-height: 1.4 }
 footer { border-top: 1px solid var(--risco); padding: 1.35rem 0 2rem; color: var(--texto) }
 dialog {
   width: min(470px, 95%);
@@ -230,9 +206,9 @@ dialog {
 dialog::backdrop { background: rgb(0 20 9 / 48%) }
 .painel { padding: 0 24px 24px }
 .topo { position: sticky; top: 0; padding-block: 12px; background: white; z-index: 1; gap: 10px }
-.topo button { min-width: 44px; margin-right: -10px }
+.topo button { min-width: var(--toque); margin-right: -10px }
 h2 { font-size: 1.6rem; letter-spacing: -.025em }
-.opcoes, .detalhe { display: grid; gap: 20px; line-height: 1.45 }
+.opcoes { display: grid; gap: 20px; line-height: 1.45 }
 .opcoes .acoes { position: sticky; bottom: 0; background: white; padding-block: 10px; margin-bottom: -10px }
 .opcoes label, .opcoes legend { display: block; font-weight: 650; padding: 0 }
 .opcoes legend { margin-bottom: 8px }
@@ -260,15 +236,10 @@ h2 { font-size: 1.6rem; letter-spacing: -.025em }
   font-weight: 400;
 }
 .data-civil:focus-within span { display: none }
-.opcoes .radio { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-weight: 400; margin-right: 16px }
+.opcoes .radio { display: inline-flex; gap: 6px; align-items: center; min-height: var(--toque); font-weight: 400; margin-right: 16px }
 .radio input { width: 19px; height: 19px; margin: 0 }
-.ficha { width: min(540px, 95%) }
-.detalhe { gap: 14px; grid-template-columns: minmax(0, 1fr) }
-.detalhe .foto { aspect-ratio: 1.85 }
-.detalhe small { margin-top: -8px; color: var(--texto) }
-.detalhe strong, .detalhe div { justify-content: flex-start }
-.detalhe .acoes, .acoes { justify-content: space-between; flex-wrap: wrap }
-.acoes a { min-height: 44px }
+.acoes { justify-content: space-between; flex-wrap: wrap }
+.acoes a { min-height: var(--toque) }
 .mapa { display: grid; grid-template-columns: 2fr 1fr; height: min(70vh, 690px); gap: 20px }
 .cartografia { position: relative; min-height: 0 }
 .cartografia .leaflet-container { height: 100% }
@@ -297,13 +268,13 @@ h2 { font-size: 1.6rem; letter-spacing: -.025em }
   .barra { gap: 2.4vw; padding-inline: 0 }
   .categorias { gap: 1.7vw }
   .controlos { gap: 1.5vw }
-  nav button + button { margin-left: 1em; padding-left: 1em }
+  .navegacao .conta { margin-left: 1em; padding-left: 1em }
 }
 @media (max-width: 1060px) {
-  nav span { display: none }
-  nav button { min-width: 44px }
-  nav button + button { margin-left: 6px; padding-left: 10px }
   .grelha { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .navegacao span { display: none }
+  .navegacao button { min-width: var(--toque) }
+  .navegacao .conta { margin-left: 6px; padding-left: 10px }
   .ferramentas { gap: 12px; font-size: 16px }
 }
 @media (max-width: 980px) {
@@ -316,75 +287,12 @@ h2 { font-size: 1.6rem; letter-spacing: -.025em }
   .mapa .leaflet-container { height: 48dvh }
 }
 @media (max-width: 800px) {
+  .grelha { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .barra { grid-template-columns: 1fr auto; row-gap: 12px; border: none; padding-bottom: 0 }
   .pesquisa { grid-area: 2 / 1 / 3 / -1 }
-  nav span { display: block }
-  .grelha { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .navegacao span { display: block }
   .titulo { padding-bottom: 4px }
   .marca { font-size: 30px }
-  h1 { font-size: clamp(32px, 5.45vw, 42px) }
   .ver-mapa { font-size: 16px; padding-inline: .75em }
-}
-@media (max-width: 620px) {
-  header::before { background-size: 54px 10px; height: 10px }
-  .largura { width: calc(100% - 32px) }
-  nav span { display: none }
-  nav svg { height: 26px; width: 26px }
-  .marca { font-size: 27px }
-  .barra { padding-top: 5px; row-gap: 9px }
-  .pesquisa { grid-template-columns: minmax(0, 1fr) auto 46px; height: 48px; font-size: 16px }
-  .pesquisa label, .quando { padding-inline: 9px; gap: 6px }
-  .lupa { width: 100% }
-  .quando span { max-width: 130px }
-  .pesquisa svg { width: 21px; height: 21px }
-  .titulo { padding-top: 17px }
-  h1 { max-width: 10.1em; font-size: clamp(30px, 8.1vw, 40px); line-height: 1.1; text-wrap: balance }
-  .ver-mapa { gap: 6px; padding: 0 10px; font-size: 15px }
-  .ver-mapa b { display: inline }
-  .ver-mapa span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%) }
-  .ver-mapa svg { width: 19px; height: 19px }
-  .controlos { font-size: 15px; padding-top: 10px }
-  .filtros { padding-inline: 12px }
-  .filtros svg { width: 19px; height: 19px }
-  .grelha { gap: 20px 13px }
-  .resultado { font-size: 14px; gap: 4px }
-  .resultado .foto { aspect-ratio: 1.17; border-radius: 6px; margin-bottom: 3px }
-  .resultado strong { font-size: 14px }
-  .nome { font-size: clamp(17px, 4.4vw, 21px); line-height: 1.1 }
-  .local { align-items: start; line-height: 1.25 }
-  .local svg { margin-top: 1px }
-  .coracao { top: 0; right: 0 }
-  .coracao::before { inset: 6px }
-  .coracao svg { width: 19px; height: 19px }
-  dialog, .ficha { width: 100%; margin: auto 0 0; border-radius: 12px 12px 0 0 }
-  .painel { padding: 0 16px max(20px, env(safe-area-inset-bottom)) }
-  .opcoes { gap: 14px }
-  .ativos { font-size: 15px; column-gap: 15px }
-}
-@media (min-width: 510px) and (max-width: 620px) {
-  h1 { max-width: none; font-size: 6vw }
-  .resultado .foto { aspect-ratio: 1.42 }
-}
-@media (max-width: 465px) {
-  .quando[data-ativo=true] span { display: none }
-  .quando[data-ativo=true] { width: 46px; justify-content: center }
-}
-@media (max-width: 399px) {
-  .pesquisa label, .quando { padding-inline: 7px; gap: 5px }
-  .ver-mapa { font-size: 14px; gap: 4px; padding: 0 8px }
-  .detalhe .acoes { flex-direction: column-reverse; align-items: stretch }
-}
-@media (max-width: 379px) {
-  .quando span { display: none }
-  .quando { width: 46px; justify-content: center }
-  .datas { grid-template-columns: auto }
-}
-@media (max-width: 359px) {
-  .pesquisa label { padding-inline: 5px 0 }
-  .ver-mapa b { display: none }
-  .ver-mapa { min-width: 44px }
-  .resultado strong { font-size: 13px }
-  .grelha { column-gap: 10px }
-  .ordem { gap: 4px; font-size: 14px }
-  .opcoes .radio { margin-right: 10px }
+  h1 { font-size: clamp(32px, 5.45vw, 42px) }
 }

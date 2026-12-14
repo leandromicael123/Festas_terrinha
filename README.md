@@ -56,6 +56,7 @@ Os testes TypeScript iniciam Vite na porta 15173 e Django na 18000 com SQLite em
 
 ## Guias
 
+- [Identidade visual, paleta de cores e componentes](DESIGN.md)
 - [Pesquisa, origem dos dados e decisões de desenho](docs/pesquisa.md)
 - [Backend e sessão](backend/docs/arranque.md)
 - [Frontend e filtros](frontend/docs/arranque.md)

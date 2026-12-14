@@ -7,6 +7,10 @@ colors:
   vermelho: "#cb0013"
   tinta: "#141615"
   texto: "#404342"
+  verde-claro: "#edf5f0"
+  hover: "#005934"
+  estrela: "#ba5a00"
+  linha: "#d4dfd7"
   risco: "#bbbfba"
   branco: "#ffffff"
   foco: "#006cb1"
@@ -82,57 +86,130 @@ components:
 
 # Sistema de design de Festas da Terrinha
 
-## Overview
+Quem abre a pesquisa precisa de responder a três perguntas. Que festa é esta? Quando se realiza? Onde fica? O nome, a data e a localidade devem ser legíveis antes de abrir a ficha.
 
-**O cartaz de arraial**
+[Paleta](#paleta-de-cores) · [Tipografia](#tipografia) · [Disposição](#disposição) · [Componentes](#componentes) · [Verificação](#verificação)
 
-As bandeirinhas, o manjerico e a letra condensada do título evocam os cartazes das festas populares portuguesas. Abaixo do cabeçalho, o fundo branco deixa ver as cores de cada festa.
+## Identidade portuguesa
 
-A data ocupa sempre a primeira linha sob a fotografia. Assim, quem já escolheu um fim de semana pode percorrer a grelha e comparar localidades sem abrir cada ficha.
+O [manjerico](frontend/public/manjerico.svg) acompanha o nome do site. As [bandeirinhas](frontend/public/bandeiras.svg) marcam o topo e a letra condensada do título lembra um cartaz de arraial. O resto da página usa fundo branco para que as cores das festas venham das fotografias.
 
-- Pesquisa por festa ou localidade junto à escolha das datas.
-- Fotografia, data, nome e localidade alinhados à esquerda.
-- Acesso ao mapa junto ao título da lista.
+A pesquisa e a organização das fichas seguem a referência do [GetYourGuide](https://www.getyourguide.com/pt-pt/lisboa-l42/). A descoberta por localização e fotografia no telemóvel inspira-se na [Too Good To Go](https://www.toogoodtogo.com/en-gb/how-does-the-app-work). A escolha dos motivos e o vocabulário de festas e romarias têm como referência [A Romaria de Portugal](https://aromariadeportugal.pt/).
 
-## Colors
+## Paleta de cores
 
-O verde de folha identifica a marca e o título. O verde dos botões assinala ações como «Ver no mapa» e «Aplicar filtros». O vermelho destaca a data, a lupa, o coração preenchido e o traço da categoria selecionada. A localidade usa cinzento escuro. Reserva o azul para o foco do teclado e o vermelho mais escuro para alertas.
+![Amostras de verde, vermelho, âmbar, neutros e cores de estado](docs/paleta.svg)
 
-## Typography
+Os valores usados pela aplicação estão em [tema.css](frontend/src/styles/tema.css). Ao mudar uma cor, começa pela variável CSS e atualiza esta tabela e a ilustração.
 
-Usa Bree Serif na marca de duas linhas e Anton no título principal. Usa Archivo Variable nos controlos e resultados. O nome da festa pode ocupar várias linhas. Até 620 px, o nome mede entre 17 e 21 px e a data mede 14 px, passando a 13 px até 359 px.
+| Cor | HEX | Variável CSS | Utilização |
+|---|---|---|---|
+| Folha | `#002D17` | `--folha` | Marca e títulos |
+| Verde | `#003E26` | `--verde` | Botões principais, ligações e navegação ativa |
+| Verde vivo | `#005934` | `--hover` | Botão principal sob o ponteiro |
+| Verde claro | `#EDF5F0` | `--verde-claro` | Fundo da pesquisa no telemóvel |
+| Vermelho | `#CB0013` | `--vermelho` | Datas da lista, favoritos e categoria selecionada |
+| Âmbar | `#BA5A00` | `--estrela` | Estrelas de avaliação |
+| Tinta | `#141615` | `--tinta` | Nomes de festas e texto principal |
+| Cinza | `#404342` | `--texto` | Localidade e informação secundária |
+| Branco | `#FFFFFF` | `--branco` | Fundo e texto sobre botões verdes |
+| Linha | `#D4DFD7` | `--linha` | Separação da navegação e dos destaques |
+| Contorno | `#BBBFBA` | `--risco` | Divisórias e contornos secundários |
+| Foco | `#006CB1` | `--foco` | Contorno de teclado |
+| Erro | `#A00010` | `--alerta` | Mensagens de erro |
 
-## Layout
+As bandeirinhas usam verde `#007337`, vermelho `#E10118` e amarelo `#FFB800`. O amarelo fica reservado à ilustração. Na interface, o âmbar identifica as estrelas.
 
-Centra o conteúdo em 94,4% da largura disponível, até 1620 px. A grelha passa de quatro para três colunas até 1060 px e para duas até 800 px. A pesquisa ocupa a segunda linha até 800 px. Até 620 px, as margens laterais medem 16 px. Abaixo de 510 px, a fotografia passa da proporção 1,42 para 1,17.
+### Contraste
 
-Até 980 px, mantém apenas Filtros e a ordenação na mesma linha. A categoria é o primeiro campo do painel de filtros e a seleção pode ser removida acima dos resultados. No mapa, a lista de localidades passa da direita para baixo da cartografia.
+| Combinação | Contraste calculado |
+|---|---:|
+| Branco sobre o verde dos botões | 12,23:1 |
+| Texto secundário sobre branco | 10,00:1 |
+| Data vermelha sobre branco | 5,92:1 |
+| Foco azul sobre branco | 5,56:1 |
+| Estrela âmbar sobre branco | 4,62:1 |
 
-## Elevation & Depth
+Uma avaliação inclui o valor e a contagem. Os favoritos combinam preenchimento do coração e estado `aria-pressed`. A categoria ativa tem negrito e sublinhado. Estas indicações continuam a funcionar quando a pessoa tem dificuldade em distinguir as cores.
 
-Separa os resultados com espaço e as ferramentas com linhas finas. Os diálogos escurecem a página por trás e mantêm o botão de fechar visível durante a deslocação. Até 620 px, abrem junto à base do ecrã.
+## Tipografia
 
-## Shapes
+| Família | Função | Aplicação |
+|---|---|---|
+| Bree Serif | Marca | Duas linhas, entre 32 e 54 px em ecrãs largos, 21 a 23 px na pesquisa móvel |
+| Anton | Título da pesquisa no computador e nome da edição | Entre 42 e 82 px na pesquisa e 36 px na ficha móvel |
+| Archivo Variable | Formulários, navegação, resultados e avaliações | Peso 400 para leitura, 600 a 700 para ações, 780 a 800 para nomes e títulos de secção |
 
-Usa cantos ligeiramente arredondados nas fotografias, nos controlos retangulares e nos diálogos. Sobre a fotografia, o coração tem fundo branco circular e uma área de toque de 44 × 44 px. Nas categorias, o contorno de foco de 3 px fica no interior do botão.
+As famílias são servidas localmente através de Fontsource. No telemóvel, o campo de pesquisa usa 16 px e o nome da festa na lista varia entre 17 e 20 px. Os nomes longos podem ocupar duas ou mais linhas. Mantém as datas e as localidades legíveis.
 
-## Components
+## Disposição
 
-- Na descoberta, mostra cinco destaques em ecrãs largos e dois no telemóvel. Usa a data em fundo verde sobre a fotografia, com acesso direto à ficha, aos favoritos e às avaliações. Identifica as classificações fictícias com «Demonstração».
+| Largura da janela | Resultados | Destaques visíveis | Navegação |
+|---|---|---|---|
+| Até 620 px | Lista vertical com fotografia à esquerda | 1 | Barra inferior fixa |
+| 621 a 800 px | 2 colunas | 3 | Cabeçalho em duas linhas |
+| 801 a 1060 px | 3 colunas | 4 | Cabeçalho compacto |
+| A partir de 1061 px | 4 colunas | 5 | Cabeçalho com texto e ícones |
 
-- **Pesquisa.** Mantém a lupa à direita. Até 379 px, o calendário conserva o nome acessível quando o texto «Quando?» fica oculto.
-- **Filtros.** Realça a categoria ativa com negrito e sublinhado. Apresenta as datas como dia, mês e ano. Se o intervalo estiver invertido, explica o erro e desativa a aplicação dos filtros.
-- **Resultados.** Ao passar o ponteiro, sublinha o nome. Separa o botão de guardar do botão que abre a ficha. Na ficha, indica o ano, a fonte da edição, o autor da fotografia e a licença.
-- **Estados.** Anuncia o carregamento. Quando a pesquisa falha, oferece «Tentar novamente». Quando não há correspondências, sugere outra localidade ou outras datas e permite «Ver todas».
+**Computador.** O conteúdo ocupa 94,4% da janela, com o máximo de 1620 px. A pesquisa fica entre a marca e a conta. A grelha começa pela data, seguida do nome, da localidade e da avaliação. A ficha de uma edição tem galeria à esquerda e informação prática à direita.
 
-## Do's and Don'ts
+**Telemóvel.** A zona fica junto à marca e a pesquisa ocupa a linha seguinte. O destaque mostra uma fotografia panorâmica, a data, o nome, a localidade e o preço quando conhecido. Pode ser percorrido com o dedo ou com as setas. Na lista, a fotografia quadrada mede entre 100 e 140 px. A barra inferior dá acesso a Explorar, Mapa, Favoritos e à conta.
 
-### Do
+Até 980 px, a categoria abre no painel de filtros. Ao escolher uma zona, o visitante pode corrigir o concelho antes de aplicar. O filtro de datas mantém-se quando se muda a zona.
 
-- **Mantém** a data e a localidade legíveis fora da fotografia na grelha principal.
-- **Usa** o manjerico quando falta a fotografia ou o carregamento falha.
+### Espaçamento e formas
 
-### Don't
+| Elemento | Medida |
+|---|---|
+| Margem lateral no telemóvel | `--margem` de 16 px |
+| Espaço entre colunas | `--espaco` de 16 a 24 px |
+| Área de toque de referência | `--toque` de 44 × 44 px |
+| Barra inferior | 64 px mais a área segura do dispositivo |
+| Raio dos campos, botões e fotos da grelha | 5, 7 e 9 px, respetivamente |
+| Foco de teclado | Contorno de 3 px com afastamento de 2 px |
 
-- **Evita** sombras, gradientes e molduras em torno de cada resultado.
-- **Não atribuas** à fotografia o ano da edição sem confirmação.
+Usa espaço e divisórias finas para separar os resultados. Reserva o círculo para controlos como o coração sobre a fotografia. Evita cartões aninhados, sombras fortes, gradientes decorativos, efeitos de vidro, emojis e animações automáticas.
+
+## Componentes
+
+| Componente | Onde usar |
+|---|---|
+| [Botao](frontend/src/components/ui/Botao.tsx) | Ações principais, secundárias, com contorno ou apenas com ícone |
+| [Dialogo](frontend/src/components/ui/Dialogo.tsx) | Filtros, conta, galeria e denúncias. Abre na base do telemóvel |
+| [Cabecalho](frontend/src/components/Cabecalho.tsx) | Marca, pesquisa, localização e navegação |
+| [BarraFiltros](frontend/src/components/BarraFiltros.tsx) | Categorias, ordenação e remoção de filtros ativos |
+| [EscolherFiltros](frontend/src/components/EscolherFiltros.tsx) | Seleção de datas, de zona ou de todos os critérios |
+| [CartaoFesta](frontend/src/components/CartaoFesta.tsx) | Um único componente para os destaques e os resultados |
+| [Foto, Guardar e Pontuacao](frontend/src/components/Festa.tsx) | Fotografia, favoritos e avaliação reutilizáveis |
+| [Avaliacoes](frontend/src/components/Avaliacoes.tsx) | Médias por aspeto, comentários e formulário de avaliação |
+
+### Botões
+
+Usa a variante `principal` para a ação que conclui a tarefa. A variante `texto` serve para limpar ou cancelar, `contorno` para destacar uma ferramenta e `icone` para uma ação compacta. A variante predefinida é `simples`. Os estilos estão em [botoes.css](frontend/src/components/ui/botoes.css).
+
+```tsx
+<Botao variante="texto" onClick={limpar}>Limpar</Botao>
+<Botao variante="principal" type="submit" disabled={invalido}>
+  Aplicar filtros
+</Botao>
+<Botao variante="icone" aria-label="Fechar" onClick={fechar}>
+  <X />
+</Botao>
+```
+
+Por defeito, `Botao` usa `type="button"`. Indica `type="submit"` apenas para submeter um formulário. Usa ícones de Lucide e dá um nome acessível a cada ação sem texto.
+
+## Fotografia e linguagem
+
+- Confirma o programa, o local e o ano antes de publicar uma edição. Guarda os créditos e a licença no [calendário](backend/catalogo/calendario2026.json) e na [galeria](frontend/src/galeria.json).
+- Escolhe fotografias reais. Verifica o enquadramento panorâmico, quadrado e de galeria. A data e o coração devem deixar o motivo principal visível.
+- Usa português europeu e verbos diretos como «Guardar nos favoritos» e «Como chegar». Escreve as datas como «12 e 13 jun» ou «29 jul a 9 ago». Indica o ano na ficha e no calendário.
+- Mostra «Entrada livre» apenas quando o preço confirmado é zero. Identifica as opiniões fictícias com «Demonstração». Quando há avaliações reais, só essas aparecem e contam para a média.
+
+## Verificação
+
+- [ ] Rever a pesquisa, os destaques, o mapa e uma ficha em ecrãs pequenos e grandes. Verificar os limites de 620 e 621 px.
+- [ ] Percorrer os controlos com o teclado, fechar os diálogos com Escape e confirmar que o foco regressa à ação inicial.
+- [ ] Confirmar que o último resultado pode ser lido acima da barra inferior e que a rotação do ecrã preserva a pesquisa.
+- [ ] Testar o carregamento, a falha de ligação, os resultados vazios e a recuperação da pesquisa.
+- [ ] Executar `npm run build` e `npm test` em `frontend/`. Consultar os [casos de teste mobile](frontend/tests/mobile.spec.ts) e o [guia de arranque](README.md).

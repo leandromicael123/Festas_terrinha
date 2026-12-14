@@ -18,3 +18,17 @@ Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media par
 A resposta inclui total, distritos e resultados. Os tipos vivem em `src/api.ts`. Uma consulta inválida devolve 400. Ao mudar os filtros, a interface cancela o pedido anterior e atualiza o histórico. O parâmetro favoritos=1 é local à página, sem expor os identificadores na barra de endereços.
 
 As fichas mostram a fonte do programa e atribuição fotográfica na galeria. Os mosaicos do mapa são externos e a lista continua disponível se falharem. Os testes estão em `tests/pesquisa.spec.ts`, `tests/edicao.spec.ts` e `tests/avaliacoes.spec.ts`.
+
+## Componentes e estilos
+
+- `src/components/ui/` reúne os controlos partilhados. O componente `Botao` usa o tipo `button` por defeito. Indicar `type="submit"` para submeter um formulário. As variantes são `principal`, `texto`, `icone`, `contorno` e `simples`. Usar `aria-label` quando só houver um ícone.
+- `Dialogo` usa o elemento nativo do navegador para gerir foco e Escape. No telemóvel abre na base do ecrã.
+- `Cabecalho` gere a apresentação da pesquisa e da navegação. `EscolherFiltros` aceita os modos `datas`, `local` e `filtros`. Os três recebem o mesmo estado de pesquisa.
+- `CartaoFesta` serve a lista e o carrossel. Os componentes `Foto`, `Guardar` e `Pontuacao` vivem em `Festa.tsx` e podem ser usados separadamente.
+- `src/styles/tema.css` define cores, espaços e dimensão mínima de toque. `src/components/ui/botoes.css` implementa as variantes. `src/styles/mobile.css` adapta a mesma árvore React até 620 px.
+- `tests/mobile.spec.ts` verifica a zona e os filtros, os favoritos, a navegação inferior e a transição entre tamanhos de ecrã.
+
+```tsx
+<Botao variante="texto" onClick={fechar}>Cancelar</Botao>
+<Botao variante="principal" type="submit">Guardar</Botao>
+```

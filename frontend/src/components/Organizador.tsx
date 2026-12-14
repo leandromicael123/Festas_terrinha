@@ -1,8 +1,9 @@
+import { Botao } from "./ui/Botao";
 import { useEffect, useState } from "react";
 import { pedido, type Festa } from "../api";
 import { categorias, datas } from "../pesquisa";
 import type { useConta } from "../useConta";
-import { Dialogo } from "./Dialogo";
+import { Dialogo } from "./ui/Dialogo";
 
 const base = "/api/catalogo/gestao/";
 
@@ -27,17 +28,17 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
   }
   return <main className="largura gestao" id="resultados">
     <h1>Área do organizador</h1>
-    {!conta.utilizador ? <button className="principal" onClick={entrar}>Entrar</button> :
+    {!conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar</Botao> :
       !conta.utilizador.organizador ? <p>É preciso ter a validação de organizador para criar edições.</p> :
       !lista ? <p role="status">{erro || "A carregar edições…"}</p> : <>
-      <button className="principal" onClick={() => abrir(null)}>Criar festa</button>
+      <Botao variante="principal" onClick={() => abrir(null)}>Criar festa</Botao>
       {lista.length === 0 && <p>Ainda não criaste nenhuma edição.</p>}
       {lista.map(item => <article key={item.id}>
         <h2>{item.nome_festa} {item.ano}</h2>
         <p>{datas(item.data_inicio,item.data_fim)} em {item.localidade}</p>
         <p>{item.aprovada ? <a href={"/edicoes/"+item.id}>Ver edição publicada</a> : "A aguardar aprovação"}</p>
-        <button className="limpar" onClick={() => abrir(item)}>Editar edição</button>
-        <button className="limpar" onClick={() => abrir(null,item)}>Criar edição de outro ano</button>
+        <Botao variante="texto" onClick={() => abrir(item)}>Editar edição</Botao>
+        <Botao variante="texto" onClick={() => abrir(null,item)}>Criar edição de outro ano</Botao>
       </article>)}
       {edicao !== undefined && <Dialogo titulo={edicao ? "Editar edição" : anterior?.nome_festa ?? "Criar festa"} fechar={() => editar(undefined)}>
         <form className="opcoes" onSubmit={async e => {
@@ -74,7 +75,7 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
           <label>Preço em euros (0 para entrada livre)<input type="number" step="0.01" min="0" name="preco" defaultValue={edicao?.preco ?? ""} /></label>
           <p>Depois de guardar, a edição fica em análise até ser aprovada.</p>
           {erro && <p role="alert">{erro}</p>}
-          <button disabled={ocupado} className="principal">Enviar para aprovação</button>
+          <Botao type="submit" disabled={ocupado} variante="principal">Enviar para aprovação</Botao>
         </form>
       </Dialogo>}
     </>}

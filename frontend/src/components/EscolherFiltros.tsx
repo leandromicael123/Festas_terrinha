@@ -1,31 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Heart, MapPin, X } from "lucide-react";
+import { Botao } from "./ui/Botao";
+import { useState } from "react";
 import { categorias, type Filtros } from "../pesquisa";
-import type { Area, Festa } from "../api";
-import type { useConta } from "../useConta";
-
-type Conta = ReturnType<typeof useConta>;
-
-export function Dialogo({ titulo, fechar, children, classe = "" }: {
-  titulo: string; fechar: () => void; children: ReactNode; classe?: string;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const janela = ref.current!;
-    janela.showModal();
-    return () => janela.close();
-  }, []);
-  return <dialog ref={ref} aria-label={titulo} className={classe} onCancel={fechar}
-    onClick={e => { if (e.target === e.currentTarget) fechar(); }}>
-    <div className="painel">
-      <div className="topo">
-        <h2>{titulo}</h2>
-        <button aria-label="Fechar" onClick={fechar}><X /></button>
-      </div>
-      {children}
-    </div>
-  </dialog>;
-}
+import type { Area } from "../api";
 
 function DataCivil({ nome, valor, mudar, ano }: {
   ano: string; nome: string; valor: string; mudar: (data: string) => void;
@@ -48,10 +24,12 @@ const mesesDoAno = (ano: string) => Array.from({ length: 12 }, (_, i) => {
   };
 });
 
-export function EscolherFiltros({ atuais, distritos, soData, aplicar, areas, anos, localidade }: {
+export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos, localidade }: {
   areas: Area[]; anos: number[]; localidade?: string;
-  atuais: Filtros; distritos: string[]; soData: boolean; aplicar: (v: Partial<Filtros>) => void;
+  atuais: Filtros; distritos: string[]; modo: "datas" | "filtros" | "local"; aplicar: (v: Partial<Filtros>) => void;
 }) {
+  const soData = modo === "datas";
+  const soLocal = modo === "local";
   const [ano, mudarAno] = useState(atuais.ano);
   const [nota, avaliar] = useState(atuais.nota);
   const [concelho, selecionar] = useState(atuais.concelho);
@@ -87,19 +65,19 @@ export function EscolherFiltros({ atuais, distritos, soData, aplicar, areas, ano
     e.preventDefault();
     if (!invalido) aplicar({ inicio, fim, distrito, entrada, categoria, nota, ano, concelho });
   }}>
-    {!soData && <label>Categoria
+    {modo === "filtros" && <label>Categoria
       <select value={categoria} onChange={e => escolher(e.target.value)}>
         <option value="">Todas as categorias</option>
         {categorias.map(c => <option key={c}>{c}</option>)}
       </select>
     </label>}
-    <fieldset>
+    {!soLocal && <fieldset>
       <legend>Datas de {ano}</legend>
       <div className="atalhos">
-        <button type="button" className="limpar" onClick={() => {
+        <Botao variante="texto" onClick={() => {
           const hoje = new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Lisbon"});
           mudarAno(hoje.slice(0,4)); desde(hoje); ate(hoje);
-        }}>Hoje</button>
+        }}>Hoje</Botao>
         {anos.length > 1 && <select aria-label="Ano" value={ano} onChange={e => {
           mudarAno(e.target.value); desde(""); ate(""); selecionar(""); zona("");
         }}>{anos.map(a => <option key={a}>{a}</option>)}</select>}
@@ -117,7 +95,7 @@ export function EscolherFiltros({ atuais, distritos, soData, aplicar, areas, ano
         <option value="">Escolher mês</option>
         {meses.map(m => <option key={m.valor} value={m.valor}>{m.nome}</option>)}
       </select></label>
-    </fieldset>
+    </fieldset>}
     {!soData && <>
       <label>Distrito ou região autónoma
         <select value={distrito} onChange={e => {zona(e.target.value); selecionar(""); aviso("");}}>
@@ -130,9 +108,11 @@ export function EscolherFiltros({ atuais, distritos, soData, aplicar, areas, ano
           <option value="">Todos os concelhos</option>
           {municipios.map(m => <option key={m}>{m}</option>)}
         </select></label>
-        <button type="button" className="limpar" onClick={naArea}>Na minha área</button>
+        <Botao variante="texto" onClick={naArea}>Na minha área</Botao>
         {info && <p role="status">{info}</p>}
       </div>
+    </>}
+    {modo === "filtros" && <>
       <label>Avaliação mínima<select value={nota} onChange={e => avaliar(e.target.value)}>
         <option value="">Todas as avaliações</option>
         {[3,4,4.5,5].map(n => <option key={n} value={n}>{n.toLocaleString("pt-PT")} ou mais</option>)}
@@ -145,69 +125,12 @@ export function EscolherFiltros({ atuais, distritos, soData, aplicar, areas, ano
       </fieldset>
     </>}
     <div className="acoes">
-      <button type="button" className="limpar" onClick={() => {
-        desde(""); ate(""); mudarAno("2026");
-        if (!soData) { selecionar(""); avaliar(""); aviso(""); }
-        if (!soData) { zona(""); custo(""); escolher(""); }
-      }}>Limpar</button>
-      <button className="principal" disabled={invalido}>{soData ? "Aplicar datas" : "Aplicar filtros"}</button>
+      <Botao variante="texto" onClick={() => {
+        if (!soLocal) { desde(""); ate(""); mudarAno("2026"); }
+        if (!soData) { selecionar(""); zona(""); aviso(""); }
+        if (modo === "filtros") { avaliar(""); custo(""); escolher(""); }
+      }}>Limpar</Botao>
+      <Botao type="submit" variante="principal" disabled={invalido}>{soLocal ? "Aplicar zona" : soData ? "Aplicar datas" : "Aplicar filtros"}</Botao>
     </div>
   </form>;
-}
-
-export function ContaForm({ conta, fechar }: { conta: Conta; fechar: () => void }) {
-  const [erro, avisar] = useState("");
-  const [registo, registar] = useState(false);
-  return <form className="opcoes" onSubmit={async e => {
-    e.preventDefault();
-    const campos = new FormData(e.currentTarget);
-    try {
-      await conta.autenticar(conta.utilizador ? undefined : {
-        organizador: campos.has("organizador"),
-        nome: registo ? String(campos.get("nome")) : undefined,
-        username: String(campos.get("username")), password: String(campos.get("password"))
-      });
-      fechar();
-    } catch (e) {
-      avisar(e instanceof Error ? e.message : "Não foi possível aceder à conta.");
-    }
-  }}>
-    {conta.utilizador ? <>
-      <p>Sessão iniciada como <strong>{conta.utilizador.username}</strong></p>
-      {conta.utilizador.admin && <a href="/admin/">Administração</a>}
-      {conta.utilizador.organizador ? <a href="/organizador">Área do organizador</a> :
-        conta.utilizador.pendente ? <p>A validação de organizador está pendente.</p> :
-          <button type="button" className="limpar" onClick={() => conta.pedirValidacao()
-            .catch(() => avisar("Não foi possível pedir a validação."))}>Pedir acesso de organizador</button>}
-    </> : <>
-      {registo && <label>Nome público nas avaliações<input name="nome" maxLength={60} required /></label>}
-      <label>Nome de utilizador<input name="username" autoComplete="username" maxLength={150} required /></label>
-      <label>Palavra-passe<input name="password" type="password" minLength={registo ? 8 : undefined}
-        autoComplete={registo ? "new-password" : "current-password"} required /></label>
-      {registo && <label className="radio"><input type="checkbox" name="organizador" />Quero organizar festas</label>}
-      <p>Os favoritos guardados neste dispositivo ficam separados dos da conta.</p>
-    </>}
-    {erro && <p role="alert">{erro}</p>}
-    <button className="principal" disabled={conta.ocupado}>{conta.utilizador ? "Sair" : registo ? "Criar conta" : "Entrar"}</button>
-    {!conta.utilizador && <button type="button" className="limpar" onClick={() => {
-      registar(!registo); avisar("");
-    }}>{registo ? "Já tenho conta" : "Criar uma conta"}</button>}
-  </form>;
-}
-
-export function Guardar({ festa, conta, texto = false }: { festa: Festa; conta: Conta; texto?: boolean }) {
-  const ativo = conta.ids.includes(festa.id);
-  const nome = ativo ? "Retirar dos favoritos" : "Guardar nos favoritos";
-  return <button aria-label={nome + " — " + festa.nome_festa} aria-pressed={ativo}
-    className={texto ? "principal" : "coracao"} disabled={conta.ocupado}
-    onClick={() => conta.alternar(festa.id)}>
-    <Heart fill={ativo ? "currentColor" : "none"} />{texto && nome}
-  </button>;
-}
-
-export function Foto({ festa }: { festa: Festa }) {
-  const [falhou, erro] = useState(false);
-  return <img className={"foto " + festa.capa} alt="" loading="lazy"
-    src={festa.capa && !falhou ? "/festas/" + festa.capa + ".webp" : "/manjerico.svg"}
-    onError={() => erro(true)} />;
 }
