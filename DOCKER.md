@@ -1,12 +1,12 @@
 # Docker para desenvolvimento
 
-Na raiz, `compose.yaml` define dois contentores: backend Django e frontend React. O backend inclui as três apps e aplica as migrações antes de abrir a porta 8000.
+Na raiz, `compose.yaml` define dois contentores. O Django aplica as migrações e carrega o calendário de 2026 antes de abrir a porta interna 8000, publicada no computador em `127.0.0.1:8001` por defeito. A variável `DJANGO_PORT` muda a porta do computador.
 
 | Ação | Comando |
 |---|---|
 | Validar a configuração | `docker compose config --quiet` |
 | Construir e iniciar | `docker compose up --build -d` |
-| Carregar os exemplos | `docker compose exec backend python manage.py carregar_demo` |
+| Repor edições em falta | `docker compose exec backend python manage.py carregar_2026` |
 | Ver o estado e os registos | `docker compose ps` e `docker compose logs backend frontend` |
 | Executar os testes | `docker compose exec backend python manage.py test` |
 | Criar um administrador local | `docker compose exec backend python manage.py createsuperuser` |

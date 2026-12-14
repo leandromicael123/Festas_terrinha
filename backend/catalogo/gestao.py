@@ -1,0 +1,162 @@
+from django.db import transaction
+from django.shortcuts import get_object_or_404
+from django.utils.timezone import localdate
+from django.views.decorators.cache import never_cache
+from rest_framework import serializers
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+
+from comunidade.views import com_notas, publicacoes
+
+from .models import EdicaoFesta, Festa
+from .serializers import ResultadoSerializer
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def ficha(request, pk, por_festa=False):
+    base = EdicaoFesta.objects.filter(aprovada=True).select_related("festa")
+    if por_festa:
+        opcoes = base.filter(festa_id=pk)
+        edicao = (
+            opcoes.filter(data_fim__gte=localdate()).first() or opcoes.last()
+        )
+        if not edicao:
+            return Response(status=404)
+        pk = edicao.pk
+    edicao = get_object_or_404(com_notas(base), pk=pk)
+    dados = ResultadoSerializer(edicao).data
+    dados["historico"] = list(
+        base.filter(festa_id=edicao.festa_id)
+        .order_by("-data_inicio")
+        .values("id", "ano", "data_inicio")
+    )
+    dados["cartaz"] = list(
+        edicao.cartaz.values("artista", "atividade", "inicio")
+    )
+    dados["publicacoes"] = publicacoes(edicao)
+    dados["fotos"] = [
+        m.fotografia.url for m in edicao.multimedia.all() if m.fotografia
+    ]
+    return Response(dados)
+
+
+@never_cache
+@api_view(["GET"])
+def sugestoes(request):
+    user = request.user
+    perfil = getattr(user, "perfil", None)
+    interesses = (
+        set(perfil.interesses.values_list("nome", flat=True))
+        if perfil
+        else set()
+    )
+    guardadas = user.favoritos.filter(edicao__aprovada=True)
+    apreciadas = user.avaliacao_set.filter(
+        oculto=False,
+        demonstracao=False,
+        estrelas_globais__gte=4,
+        edicao__aprovada=True,
+    )
+    anteriores = set()
+    for grupo in (guardadas, apreciadas):
+        anteriores.update(grupo.values_list("edicao__festa_id", flat=True))
+        interesses.update(
+            grupo.values_list("edicao__festa__categoria", flat=True)
+        )
+    categorias = {nome.casefold() for nome in interesses}
+    futuras = com_notas(
+        EdicaoFesta.objects.filter(
+            aprovada=True, data_inicio__gt=localdate()
+        ).select_related("festa")
+    )
+
+    def prioridade(edicao):
+        pontos = 2 * (edicao.festa_id in anteriores)
+        pontos += edicao.festa.categoria.casefold() in categorias
+        return -pontos, edicao.data_inicio, edicao.pk
+
+    return Response(
+        ResultadoSerializer(
+            sorted(futuras, key=prioridade)[:8], many=True
+        ).data
+    )
+
+
+class DadosFesta(serializers.ModelSerializer):
+    class Meta:
+        model = Festa
+        fields = (
+            "nome",
+            "categoria",
+            "distrito",
+            "concelho",
+            "localidade",
+            "descricao",
+        )
+
+
+class DadosEdicao(serializers.ModelSerializer):
+    class Meta:
+        model = EdicaoFesta
+        fields = (
+            "data_inicio",
+            "data_fim",
+            "recinto",
+            "preco",
+            "latitude",
+            "longitude",
+        )
+
+    def validate(self, attrs):
+        if attrs["data_inicio"] > attrs["data_fim"]:
+            raise serializers.ValidationError("Confirma as datas.")
+        return attrs
+
+
+@never_cache
+@api_view(["GET", "POST", "PUT"])
+@transaction.atomic
+def gestao(request, pk=None):
+    if not getattr(
+        getattr(request.user, "perfil", None), "organizador_validado", False
+    ):
+        return Response(status=403)
+    edicoes = EdicaoFesta.objects.filter(
+        organizador=request.user
+    ).select_related("festa")
+    if request.method == "GET":
+        return Response(
+            ResultadoSerializer(com_notas(edicoes), many=True).data
+        )
+    if bool(pk) != (request.method == "PUT"):
+        return Response(status=405)
+    antiga = get_object_or_404(edicoes, pk=pk) if pk else None
+    dados = DadosEdicao(antiga, data=request.data)
+    dados.is_valid(raise_exception=True)
+    if antiga:
+        festa = antiga.festa
+    elif request.data.get("festa"):
+        referencia = serializers.IntegerField(min_value=1).run_validation(
+            request.data["festa"]
+        )
+        festa = get_object_or_404(
+            Festa.objects.filter(edicoes__organizador=request.user).distinct(),
+            pk=referencia,
+        )
+    else:
+        nova = DadosFesta(data=request.data)
+        nova.is_valid(raise_exception=True)
+        festa = nova.save()
+    ano = dados.validated_data["data_inicio"].year
+    if edicoes.filter(festa=festa, ano=ano).exclude(pk=pk).exists():
+        return Response(
+            {"detail": "Já existe uma edição nesse ano."}, status=400
+        )
+    edicao = dados.save(
+        festa=festa, ano=ano, organizador=request.user, aprovada=False
+    )
+    return Response(
+        {"id": edicao.pk, "aprovada": False}, status=200 if pk else 201
+    )

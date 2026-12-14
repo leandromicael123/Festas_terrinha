@@ -5,17 +5,24 @@ Executar em `backend/`, com o ambiente Python 3.12 ativo. A preparação do ambi
 ```sh
 python -m pip install -r requirements.txt
 python manage.py migrate
-python manage.py carregar_demo
+python manage.py carregar_2026
+python manage.py carregar_avaliacoes_demo
 python manage.py runserver
 ```
 
-Django ouve em **http://127.0.0.1:8000**. Para abrir a administração em `/admin/`, criar uma conta local com `python manage.py createsuperuser`. A conta dos dados fictícios serve apenas para relacionar os registos.
+Django ouve por defeito em **http://127.0.0.1:8000**. Se a porta estiver reservada, usar a configuração alternativa do README. Para abrir a administração em `/admin/`, criar uma conta local com `python manage.py createsuperuser`. A conta de arquivo está inativa.
 
 ## API disponível
 
 | Método | Caminho | Resultado |
 |---|---|---|
 | GET | `/api/catalogo/edicoes/` | Lista pública de edições aprovadas, ordenadas por data e id. |
+| GET | `/api/catalogo/edicoes/pesquisa/` | Calendário de 2026 com filtros, total, distritos e 12 resultados por página. |
+| POST | `/api/contas/registo/` | Cria a conta com username, password e nome público no campo nome. Inicia sessão e devolve o novo token CSRF. |
+| GET | `/api/catalogo/edicoes/<id>/avaliacoes/` | Opiniões públicas, oito por página, e a do próprio utilizador autenticado. |
+| PUT, DELETE | `/api/catalogo/edicoes/<id>/avaliacoes/` | Guarda ou remove a opinião da conta com sessão ativa. PUT recebe estrelas_globais de 1 a 5 e comentario até 1000 caracteres, que pode ficar vazio. |
+| GET | `/api/contas/favoritos/` | Identificadores das edições aprovadas de 2026 guardadas na conta. |
+| PUT ou DELETE | `/api/contas/favoritos/<id>/` | Guarda ou retira a edição da conta com sessão e CSRF. |
 | GET | `/api/catalogo/edicoes/<id>/` | Dados de uma edição aprovada. Uma edição inexistente ou pendente devolve 404. |
 | GET | `/api/contas/sessao/` | Devolve `user` (ou `null`) e `csrfToken`. Inicializa a proteção CSRF. |
 | POST | `/api/contas/sessao/` | Recebe JSON com `username` e `password`. Devolve a conta e o novo token CSRF. |
@@ -23,7 +30,7 @@ Django ouve em **http://127.0.0.1:8000**. Para abrir a administração em `/admi
 
 No React, usar caminhos relativos a `/api/`. O Vite encaminha o pedido para o Django. O navegador envia o cookie de sessão no mesmo domínio. Nos pedidos de escrita, enviar o token mais recente no cabeçalho `X-CSRFToken`. Após entrar, usar o token devolvido pelo POST. O backend identifica o autor por `request.user`.
 
-Um pedido de escrita sem CSRF válido é recusado com 403. No início de sessão, dados malformados devolvem 400 e credenciais inválidas devolvem 401. As funcionalidades de escrita de publicações, avaliações e cartaz pertencem às respetivas branches. Na edição do cartaz, verificar no servidor o organizador da edição e a sua validação.
+Um pedido de escrita sem CSRF válido é recusado com 403. No início de sessão, dados malformados devolvem 400 e credenciais inválidas devolvem 401. A escrita de publicações e do cartaz pertence às respetivas branches.
 
 ## Após alterar modelos
 

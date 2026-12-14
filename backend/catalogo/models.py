@@ -16,22 +16,57 @@ class Festa(models.Model):
 
 
 class EdicaoFesta(models.Model):
-    festa = models.ForeignKey(Festa, on_delete=models.CASCADE, related_name="edicoes")
-    organizador = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="edicoes_organizadas")
+    festa = models.ForeignKey(
+        Festa, on_delete=models.CASCADE, related_name="edicoes"
+    )
+    organizador = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="edicoes_organizadas",
+    )
     ano = models.PositiveSmallIntegerField()
     data_inicio = models.DateField()
     data_fim = models.DateField()
     recinto = models.CharField(max_length=180)
-    latitude = models.DecimalField(max_digits=8, decimal_places=6, validators=[MinValueValidator(-90), MaxValueValidator(90)])
-    longitude = models.DecimalField(max_digits=9, decimal_places=6, validators=[MinValueValidator(-180), MaxValueValidator(180)])
-    preco = models.DecimalField(max_digits=7, decimal_places=2, validators=[MinValueValidator(0)])
+    latitude = models.DecimalField(
+        max_digits=8,
+        decimal_places=6,
+        validators=[MinValueValidator(-90), MaxValueValidator(90)],
+    )
+    longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        validators=[MinValueValidator(-180), MaxValueValidator(180)],
+    )
+    preco = models.DecimalField(
+        max_digits=7,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(0)],
+    )
+    destaque = models.PositiveSmallIntegerField(default=1000)
+    fonte = models.URLField(blank=True, max_length=500)
+    capa = models.SlugField(blank=True)
+    autor_foto = models.CharField(max_length=180, blank=True)
+    fonte_foto = models.URLField(blank=True, max_length=600)
+    licenca = models.CharField(max_length=60, blank=True)
+    url_licenca = models.URLField(blank=True)
     aprovada = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["data_inicio", "pk"]
+        indexes = [
+            models.Index(fields=["ano", "aprovada", "data_inicio"]),
+        ]
         constraints = [
-            models.CheckConstraint(condition=models.Q(data_fim__gte=models.F("data_inicio")), name="edicao_datas_validas"),
-            models.CheckConstraint(condition=models.Q(preco__gte=0), name="edicao_preco_valido"),
+            models.CheckConstraint(
+                condition=models.Q(data_fim__gte=models.F("data_inicio")),
+                name="edicao_datas_validas",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(preco__gte=0), name="edicao_preco_valido"
+            ),
         ]
 
     def __str__(self):
@@ -39,7 +74,9 @@ class EdicaoFesta(models.Model):
 
 
 class ItemCartaz(models.Model):
-    edicao = models.ForeignKey(EdicaoFesta, on_delete=models.CASCADE, related_name="cartaz")
+    edicao = models.ForeignKey(
+        EdicaoFesta, on_delete=models.CASCADE, related_name="cartaz"
+    )
     artista = models.CharField(max_length=160, blank=True)
     atividade = models.CharField(max_length=180)
     inicio = models.DateTimeField()
@@ -49,6 +86,8 @@ class ItemCartaz(models.Model):
 
 
 class MediaEdicao(models.Model):
-    edicao = models.ForeignKey(EdicaoFesta, on_delete=models.CASCADE, related_name="multimedia")
+    edicao = models.ForeignKey(
+        EdicaoFesta, on_delete=models.CASCADE, related_name="multimedia"
+    )
     fotografia = models.ImageField(upload_to="edicoes/", blank=True)
     video_url = models.URLField(blank=True)

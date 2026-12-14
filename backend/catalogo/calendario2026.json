@@ -1,0 +1,254 @@
+[
+  {
+    "nome": "Romaria d’Agonia",
+    "localidade": "Viana do Castelo",
+    "distrito": "Viana do Castelo",
+    "categoria": "Romarias",
+    "descricao": "As mordomas saem à rua com os trajes e o ouro do Minho. Na Ribeira, os moradores fazem tapetes de sal para a procissão que acompanha a Senhora da Agonia até ao Lima.",
+    "edicao": {
+      "capa": "agonia",
+      "data_inicio": "2026-08-15",
+      "data_fim": "2026-08-23",
+      "recinto": "Campo da Agonia",
+      "latitude": "41.693400",
+      "longitude": "-8.836700",
+      "preco": 0,
+      "fonte": "https://festasdagonia.com/programa/",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Mordoma_34.jpg",
+      "autor_foto": "António Tedim",
+      "licenca": "CC BY-SA 4.0",
+      "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "nome": "São João do Porto",
+    "localidade": "Porto",
+    "distrito": "Porto",
+    "categoria": "Festas populares",
+    "descricao": "Na noite de 23 para 24 de junho, os martelinhos e o alho-porro passam de mão em mão. À meia-noite, as duas margens do Douro juntam-se para ver o fogo de artifício.",
+    "edicao": {
+      "capa": "joao",
+      "data_inicio": "2026-06-23",
+      "data_fim": "2026-06-24",
+      "recinto": "Ribeira",
+      "latitude": "41.140600",
+      "longitude": "-8.612100",
+      "preco": 0,
+      "fonte": "https://aromariadeportugal.pt/l/sao-joao-do-porto/",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Ponte_D._Lu%C3%ADs_e_rabelos_no_S%C3%A3o_Jo%C3%A3o_(15).jpg",
+      "autor_foto": "Lachlan Heasman",
+      "licenca": "CC BY-SA 2.0",
+      "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "nome": "Santo António",
+    "localidade": "Lisboa",
+    "distrito": "Lisboa",
+    "categoria": "Festas populares",
+    "descricao": "As marchas dos bairros descem a Avenida da Liberdade na noite de 12 de junho. Em Alfama, na Mouraria e na Bica, as coletividades montam os arraiais e acendem os grelhadores.",
+    "edicao": {
+      "capa": "antonio",
+      "data_inicio": "2026-06-12",
+      "data_fim": "2026-06-13",
+      "recinto": "Avenida da Liberdade e bairros históricos",
+      "latitude": "38.720700",
+      "longitude": "-9.145100",
+      "preco": 0,
+      "fonte": "https://www.visitlisboa.com/pt-pt/eventos/noite-de-santo-antonio-12-13-de-junho?date=2026-06-12",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Arraial_durante_Santos_Populares_em_Lisboa.jpg",
+      "autor_foto": "Daniellopes24",
+      "licenca": "CC0",
+      "url_licenca": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "nome": "Festa da Flor",
+    "localidade": "Funchal",
+    "distrito": "Madeira",
+    "categoria": "Festas populares",
+    "descricao": "Os tapetes de flores ocupam a Avenida Arriaga. Na marginal, os grupos do cortejo desfilam com os carros alegóricos. Os lugares sentados são pagos.",
+    "edicao": {
+      "capa": "flor",
+      "data_inicio": "2026-04-30",
+      "data_fim": "2026-05-31",
+      "recinto": "Avenida Arriaga e marginal",
+      "latitude": "32.647700",
+      "longitude": "-16.910100",
+      "preco": 0,
+      "fonte": "https://visitmadeira.com/media/xxzmwfqk/calendario-animacao-turistica_-srtc-drt_-pt_2026-2028-final.pdf#page=2",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Avenida_Arriaga_Festa_da_Flores_(54541723097).jpg",
+      "autor_foto": "Michael Gaylard from Horsham, UK",
+      "licenca": "CC BY 2.0",
+      "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "nome": "Mercado Medieval",
+    "localidade": "Óbidos",
+    "distrito": "Leiria",
+    "categoria": "Feiras",
+    "descricao": "Dentro da cerca do castelo há tendas de ofícios, tabernas e torneios. Quem vai trajado à época tem um bilhete próprio.",
+    "edicao": {
+      "capa": "obidos",
+      "data_inicio": "2026-07-16",
+      "data_fim": "2026-07-26",
+      "recinto": "Cerca do Castelo",
+      "latitude": "39.363300",
+      "longitude": "-9.157300",
+      "preco": 12,
+      "fonte": "https://mercadomedievalobidos.pt/horarios-precos/",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Castelo_de_%C3%93bidos_1.jpg",
+      "autor_foto": "Alexa Pinto",
+      "licenca": "CC BY-SA 3.0",
+      "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "nome": "Festival da Sardinha",
+    "localidade": "Portimão",
+    "distrito": "Faro",
+    "categoria": "Gastronomia",
+    "descricao": "Na margem do Arade, as associações locais servem sardinha assada no pão ou no prato. A entrada nos concertos é livre e as refeições são pagas à parte.",
+    "edicao": {
+      "capa": "sardinha",
+      "data_inicio": "2026-08-04",
+      "data_fim": "2026-08-09",
+      "recinto": "Zona ribeirinha",
+      "latitude": "37.136400",
+      "longitude": "-8.533900",
+      "preco": 0,
+      "fonte": "https://www.vivaportimao.pt/a-nao-perder/evento?idEvento=2936",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Sardinhas_(2).jpg",
+      "autor_foto": "Joseolgon",
+      "licenca": "CC BY-SA 4.0",
+      "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "nome": "Festas Gualterianas",
+    "localidade": "Guimarães",
+    "distrito": "Braga",
+    "categoria": "Festas populares",
+    "descricao": "A Feira de Artesanato abre o programa a 24 de julho. O fim de semana principal começa a 31 de julho e termina na segunda-feira, com a Marcha Gualteriana a atravessar a cidade.",
+    "edicao": {
+      "capa": "gualterianas",
+      "data_inicio": "2026-07-24",
+      "data_fim": "2026-08-03",
+      "recinto": "Largo do Toural e Alameda de São Dâmaso",
+      "latitude": "41.441800",
+      "longitude": "-8.296100",
+      "preco": 0,
+      "fonte": "https://aromariadeportugal.pt/l/festas-gualterianas-em-guimaraes/",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Gualterianas_2023_(53097606259).jpg",
+      "autor_foto": "Feliciano Guimarães from Guimarães, Portugal",
+      "licenca": "CC BY 2.0",
+      "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "nome": "Feira de São Mateus",
+    "localidade": "Viseu",
+    "distrito": "Viseu",
+    "categoria": "Feiras",
+    "descricao": "Entre as bancas de artesanato e os divertimentos do Campo de Viriato, há farturas e concertos. O preço da entrada varia com o dia e a hora.",
+    "edicao": {
+      "capa": "mateus",
+      "data_inicio": "2026-08-06",
+      "data_fim": "2026-09-06",
+      "recinto": "Campo de Viriato",
+      "latitude": "40.664200",
+      "longitude": "-7.914300",
+      "preco": null,
+      "fonte": "https://feirasaomateus.pt/feira",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Feira_de_S._Mateus.jpg",
+      "autor_foto": "Fernando de Sousa",
+      "licenca": "CC BY-SA 2.0",
+      "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "nome": "Viagem Medieval",
+    "localidade": "Santa Maria da Feira",
+    "distrito": "Aveiro",
+    "categoria": "Feiras",
+    "descricao": "O cortejo passa pelo centro histórico e os espetáculos estendem-se até ao castelo. O preço do bilhete diário depende do dia da semana.",
+    "edicao": {
+      "capa": "viagem",
+      "data_inicio": "2026-07-29",
+      "data_fim": "2026-08-09",
+      "recinto": "Castelo e centro histórico",
+      "latitude": "40.920700",
+      "longitude": "-8.542800",
+      "preco": 6,
+      "fonte": "https://www.viagemmedieval.com/bilhetes-pulseiras/",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Viagem.Medieval.2024.jpg",
+      "autor_foto": "Feira Viva",
+      "licenca": "CC BY-SA 4.0",
+      "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "nome": "Festa das Cruzes",
+    "localidade": "Barcelos",
+    "distrito": "Braga",
+    "categoria": "Romarias",
+    "descricao": "Os arcos de romaria das freguesias enchem as ruas de Barcelos. No Templo do Bom Jesus da Cruz, os tapetes de pétalas são feitos à mão.",
+    "edicao": {
+      "capa": "cruzes",
+      "data_inicio": "2026-04-30",
+      "data_fim": "2026-05-03",
+      "recinto": "Largo da Porta Nova",
+      "latitude": "41.532400",
+      "longitude": "-8.618200",
+      "preco": 0,
+      "fonte": "https://www.cm-barcelos.pt/wp-content/uploads/2026/03/Programa_Festa-das-Cruzes-2026-1.pdf",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Barcelos_(7133644791).jpg",
+      "autor_foto": "Feliciano Guimarães from Guimarães, Portugal",
+      "licenca": "CC BY 2.0",
+      "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "nome": "Paredes de Coura",
+    "localidade": "Paredes de Coura",
+    "distrito": "Viana do Castelo",
+    "categoria": "Festivais",
+    "descricao": "O palco principal fica na encosta junto ao rio Coura. Durante os quatro dias do festival, a praia fluvial do Taboão serve de ponto de encontro entre concertos.",
+    "edicao": {
+      "capa": "coura",
+      "data_inicio": "2026-08-12",
+      "data_fim": "2026-08-15",
+      "recinto": "Praia fluvial do Taboão",
+      "latitude": "41.916600",
+      "longitude": "-8.565300",
+      "preco": 60,
+      "fonte": "https://fluxmedia.pt/vodafone-paredes-de-coura-2026-cartaz-por-dias-e-precos-dos-bilhetes/",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:The_Rakes_en_Paredes_de_Coura.jpg",
+      "autor_foto": "Bene Riobó",
+      "licenca": "CC BY-SA 4.0",
+      "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "nome": "Festas dos Remédios",
+    "localidade": "Lamego",
+    "distrito": "Viseu",
+    "categoria": "Romarias",
+    "descricao": "Na Procissão do Triunfo, a 8 de setembro, os andores seguem em carros puxados por juntas de bois. É o dia grande da Romaria de Portugal.",
+    "edicao": {
+      "capa": "remedios",
+      "data_inicio": "2026-08-27",
+      "data_fim": "2026-09-09",
+      "recinto": "Avenida Dr. Alfredo de Sousa",
+      "latitude": "41.095900",
+      "longitude": "-7.810600",
+      "preco": 0,
+      "fonte": "https://cimdouro.pt/eventos/xiv-lagarada-tradicional-247-545-832/",
+      "fonte_foto": "https://commons.wikimedia.org/wiki/File:Prociss%C3%A3o_do_Triunfo,_nas_festas_da_Nossa_Senhora_dos_Rem%C3%A9dios_em_Lamego_(2017).jpg",
+      "autor_foto": "Mind Booster Noori",
+      "licenca": "CC0",
+      "url_licenca": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  }
+]

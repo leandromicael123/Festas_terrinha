@@ -1,0 +1,56 @@
+import { useState } from "react";
+import { Flag } from "lucide-react";
+import { pedido } from "../api";
+import type { useConta } from "../useConta";
+import { Dialogo } from "./Dialogo";
+
+type Props = {id: number; conta: ReturnType<typeof useConta>};
+
+function Mensagem({id, conta, tipo, entrar, atualizar}: Props & {
+  tipo?: string; entrar?: () => void; atualizar?: () => void;
+}) {
+  const [aberta, abrir] = useState(false);
+  const [enviada, confirmar] = useState(false);
+  const [erro, avisar] = useState(false);
+  const [ocupado, bloquear] = useState(false);
+  const titulo = tipo ? "Denunciar" : "Responder";
+  if (enviada) return <small role="status">Denúncia enviada para análise</small>;
+  return <>
+    <button className="denunciar" onClick={() => abrir(true)}>
+      {tipo && <Flag size={14} />}{titulo}
+    </button>
+    {aberta && <Dialogo titulo={titulo} fechar={() => abrir(false)}>
+      {!conta.utilizador ? <button className="principal" onClick={() => {
+        abrir(false); entrar?.();
+      }}>Entrar para denunciar</button> : <form className="opiniao-form" onSubmit={async e => {
+        e.preventDefault();
+        const texto = String(new FormData(e.currentTarget).get("texto")).trim();
+        bloquear(true);
+        try {
+          await pedido(tipo ? "/api/denuncias/" + tipo + "/" + id + "/" : "/api/avaliacoes/" + id + "/resposta/", {
+            method: tipo ? "POST" : "PUT",
+            headers: { "Content-Type": "application/json", "X-CSRFToken": conta.csrf! },
+            body: JSON.stringify(tipo ? { motivo: texto } : { texto }),
+          });
+          abrir(false);
+          confirmar(Boolean(tipo));
+          atualizar?.();
+        } catch { avisar(true); } finally { bloquear(false); }
+      }}>
+        <label>{tipo ? "Motivo da denúncia" : "Resposta da organização"}
+          <textarea rows={4} name="texto" required maxLength={tipo ? 500 : 1000} />
+        </label>
+        {erro && <p role="alert">Verifica o texto e tenta novamente.</p>}
+        <button className="principal" disabled={ocupado}>{tipo ? "Enviar denúncia" : "Publicar resposta"}</button>
+      </form>}
+    </Dialogo>}
+  </>;
+}
+
+export function Denunciar(props: Props & {tipo: string; entrar: () => void}) {
+  return <Mensagem {...props} />;
+}
+
+export function Responder(props: Props & {atualizar: () => void}) {
+  return <Mensagem {...props} />;
+}

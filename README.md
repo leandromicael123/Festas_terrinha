@@ -1,60 +1,65 @@
-# Rota do Arraial
+# Festas da Terrinha
 
-Website de festas populares com React e TypeScript e uma API Django REST Framework. As apps `contas`, `catalogo` e `comunidade` usam a mesma base SQLite.
+Pesquisa de festas e romarias em Portugal. A demonstração mostra 12 edições reais de 2026 com fotografias, fontes, mapa e favoritos. A ordenação inicial é editorial. As edições passadas continuam visíveis para permitir consultar todo o ano.
 
-## Primeiro arranque com Docker
+## Arranque com Docker
 
-Na raiz do repositório:
-
-```sh
-docker compose up --build -d
-docker compose exec backend python manage.py carregar_demo
-```
-
-Abrir **http://localhost:5173**. A página inicial mostra duas edições fictícias. A API está em **http://localhost:8000/api/catalogo/edicoes/**. O Compose aplica as migrações e guarda a base de trabalho em `backend/db.sqlite3`.
+Na raiz do projeto, executar `docker compose up --build -d` e abrir [Festas da Terrinha](http://127.0.0.1:5173). O Compose aplica migrações e carrega o calendário e as avaliações de demonstração. A API fica disponível na porta 8001 do computador.
 
 ## Arranque local
 
-Usar Python 3.12 e Node 22.12 ou posterior. No primeiro terminal, a partir da raiz:
+Usar Python 3.12 e Node 22.12 ou posterior. No primeiro terminal, em PowerShell, executar a partir da raiz do projeto.
 
-```sh
-cd backend
+```powershell
+Set-Location backend
 python -m venv .venv
-```
-
-Ativar o ambiente: no PowerShell, `.\.venv\Scripts\Activate.ps1`; em macOS ou Linux, `source .venv/bin/activate`. A seguir:
-
-```sh
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python manage.py migrate
-python manage.py carregar_demo
-python manage.py runserver
+python manage.py carregar_2026
+python manage.py carregar_avaliacoes_demo
+python manage.py runserver 127.0.0.1:8001
 ```
 
-No segundo terminal, a partir da raiz:
+Num segundo terminal, executar a partir da raiz.
+
+```powershell
+Set-Location frontend
+npm ci
+$env:BACKEND_URL="http://127.0.0.1:8001"
+npm run dev -- --host 127.0.0.1
+```
+
+Abrir [a pesquisa](http://127.0.0.1:5173/) ou [os resultados de junho](http://127.0.0.1:5173/?inicio=2026-06-01&fim=2026-06-30). A porta 8001 evita a reserva de portas do Windows neste computador. Para a porta padrão 8000, usar `python manage.py runserver` e omitir a variável BACKEND_URL. Em Linux ou macOS ativar o ambiente com `source .venv/bin/activate` e usar `export BACKEND_URL=http://127.0.0.1:8001`.
+
+A base de trabalho fica em `backend/db.sqlite3`. O comando `carregar_2026` preserva edições existentes e decisões de moderação. O comando opcional `carregar_avaliacoes_demo` acrescenta exemplos fictícios identificados na interface.
+
+Em «Entrar», escolher «Criar uma conta» para guardar favoritos e avaliar festas. Quem visita sem conta pode ler as avaliações e guardar favoritos no navegador. Cada pessoa pode publicar, editar e apagar a sua avaliação de cada edição.
+
+## Organização e moderação
+
+Uma conta pode pedir acesso de organizador no registo ou no menu da conta. Para administrar o projeto localmente, criar um administrador com `python manage.py createsuperuser` no ambiente do backend e abrir a [administração Django](http://127.0.0.1:5173/admin/). Na lista de perfis, selecionar os pedidos confirmados e escolher «Validar organizadores». Após a validação, atualizar a página para ver a [área do organizador](http://127.0.0.1:5173/organizador).
+
+Cada criação ou alteração de edição precisa de aprovação. Na administração, selecionar a edição e escolher «Aprovar edições». Na lista de denúncias, rever o texto e escolher «Ocultar conteúdo» ou «Manter conteúdo». A [arquitetura](docs/arquitetura.md) descreve as regras de acesso e a pesquisa.
+
+## Verificação
+
+Em `backend/`, com o ambiente ativo, executar `python manage.py test` e `python manage.py makemigrations --check --dry-run`. Em `frontend/`, executar os seguintes comandos.
 
 ```sh
-cd frontend
-npm ci
-npm run dev
+npx playwright install chromium
+npm run build
+npm test
 ```
 
-Nos arranques seguintes bastam `python manage.py runserver` em `backend/` com o ambiente ativo e `npm run dev` em `frontend/`. Após receber novas migrações, executar `python manage.py migrate`.
-
-## O que já funciona
-
-| Componente | Disponível |
-|---|---|
-| Django e SQLite | 12 modelos da proposta, migrações e administração Django. As contas usam o modelo User do Django. |
-| API pública | Lista e detalhe das edições aprovadas, com datas, preço, coordenadas e organizador. |
-| Sessão | Consultar a sessão, entrar e sair com cookie e proteção CSRF. |
-| React | Página inicial que consulta a API e apresenta as edições. Os filtros, mapa, calendário e formulários serão desenvolvidos nas branches da equipa. |
-| Dados de exemplo | Duas festas, duas edições, duas atuações e um organizador fictício sem acesso à sessão. |
+Os testes TypeScript iniciam Vite na porta 15173 e Django na 18000 com SQLite em memória. Os testes cobrem pesquisa, datas, filtros, ordenação, falhas de rede, favoritos, registo, sessão, destaques, avaliações, mapa e nove larguras de ecrã. O servidor de teste só deve ser usado localmente.
 
 ## Guias
 
+- [Pesquisa, origem dos dados e decisões de desenho](docs/pesquisa.md)
 - [Backend e sessão](backend/docs/arranque.md)
-- [Frontend e dados das edições](frontend/docs/arranque.md)
-- [Base de dados, cópia inicial e ZIP de entrega](database/docs/arranque.md)
-- [Arranque e alterações em Docker](DOCKER.md)
-- [Arquitetura e responsabilidades das três apps](docs/arquitetura.md)
+- [Frontend e filtros](frontend/docs/arranque.md)
+- [Base de dados](database/docs/arranque.md)
+- [Docker](DOCKER.md)
+- [Arquitetura](docs/arquitetura.md)
+- [Orientações para Codex](AGENTS.md) e [Claude](.claude/rules/projeto.md)

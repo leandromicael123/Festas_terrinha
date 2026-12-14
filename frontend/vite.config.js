@@ -7,6 +7,8 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
+      "/admin": { target: backend, changeOrigin: false },
+      "/static": { target: backend, changeOrigin: false },
       "/api": { target: backend, changeOrigin: false },
       "/media": { target: backend, changeOrigin: false }
     }

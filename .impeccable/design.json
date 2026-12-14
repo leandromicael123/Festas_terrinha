@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:53:14.5025312Z",
+  "title": "Sistema de design de Festas da Terrinha",
+  "extensions": {
+    "colorMeta": {
+      "folha": {
+        "role": "primary",
+        "displayName": "Verde de folha",
+        "canonical": "#002d17",
+        "tonalRamp": [
+          "oklch(15% 0.012 156)",
+          "oklch(26% 0.025 156)",
+          "oklch(38% 0.044 156)",
+          "oklch(49% 0.060 156)",
+          "oklch(61% 0.054 156)",
+          "oklch(72% 0.040 156)",
+          "oklch(84% 0.023 156)",
+          "oklch(95% 0.006 156)"
+        ]
+      },
+      "verde": {
+        "role": "primary",
+        "displayName": "Verde dos botões",
+        "canonical": "#003e26",
+        "tonalRamp": [
+          "oklch(15% 0.014 160)",
+          "oklch(26% 0.029 160)",
+          "oklch(38% 0.051 160)",
+          "oklch(49% 0.069 160)",
+          "oklch(61% 0.062 160)",
+          "oklch(72% 0.046 160)",
+          "oklch(84% 0.026 160)",
+          "oklch(95% 0.007 160)"
+        ]
+      },
+      "vermelho": {
+        "role": "secondary",
+        "displayName": "Vermelho das datas",
+        "canonical": "#cb0013",
+        "tonalRamp": [
+          "oklch(15% 0.041 27)",
+          "oklch(26% 0.086 27)",
+          "oklch(38% 0.151 27)",
+          "oklch(49% 0.205 27)",
+          "oklch(61% 0.184 27)",
+          "oklch(72% 0.136 27)",
+          "oklch(84% 0.078 27)",
+          "oklch(95% 0.022 27)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#141615",
+        "tonalRamp": [
+          "oklch(15% 0.001 165)",
+          "oklch(26% 0.001 165)",
+          "oklch(38% 0.003 165)",
+          "oklch(49% 0.004 165)",
+          "oklch(61% 0.003 165)",
+          "oklch(72% 0.002 165)",
+          "oklch(84% 0.001 165)",
+          "oklch(95% 0.000 165)"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Texto secundário",
+        "canonical": "#404342",
+        "tonalRamp": [
+          "oklch(15% 0.001 174)",
+          "oklch(26% 0.002 174)",
+          "oklch(38% 0.003 174)",
+          "oklch(49% 0.004 174)",
+          "oklch(61% 0.004 174)",
+          "oklch(72% 0.003 174)",
+          "oklch(84% 0.002 174)",
+          "oklch(95% 0.000 174)"
+        ]
+      },
+      "risco": {
+        "role": "neutral",
+        "displayName": "Separadores",
+        "canonical": "#bbbfba",
+        "tonalRamp": [
+          "oklch(15% 0.002 139)",
+          "oklch(26% 0.003 139)",
+          "oklch(38% 0.006 139)",
+          "oklch(49% 0.008 139)",
+          "oklch(61% 0.007 139)",
+          "oklch(72% 0.005 139)",
+          "oklch(84% 0.003 139)",
+          "oklch(95% 0.001 139)"
+        ]
+      },
+      "branco": {
+        "role": "neutral",
+        "displayName": "Fundo branco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "foco": {
+        "role": "secondary",
+        "displayName": "Foco do teclado",
+        "canonical": "#006cb1",
+        "tonalRamp": [
+          "oklch(15% 0.026 247)",
+          "oklch(26% 0.054 247)",
+          "oklch(38% 0.095 247)",
+          "oklch(49% 0.129 247)",
+          "oklch(61% 0.116 247)",
+          "oklch(72% 0.086 247)",
+          "oklch(84% 0.049 247)",
+          "oklch(95% 0.014 247)"
+        ]
+      },
+      "alerta": {
+        "role": "secondary",
+        "displayName": "Erro",
+        "canonical": "#a00010",
+        "tonalRamp": [
+          "oklch(15% 0.034 27)",
+          "oklch(26% 0.072 27)",
+          "oklch(38% 0.127 27)",
+          "oklch(49% 0.172 27)",
+          "oklch(61% 0.154 27)",
+          "oklch(72% 0.114 27)",
+          "oklch(84% 0.065 27)",
+          "oklch(95% 0.018 27)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "Identifica o sítio ao lado do manjerico."
+      },
+      "titulo": {
+        "displayName": "Título da página",
+        "purpose": "Identifica a lista em consulta."
+      },
+      "resultado": {
+        "displayName": "Resultado",
+        "purpose": "Define a escala do texto abaixo da fotografia."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Permite comparar as datas das edições."
+      },
+      "nome": {
+        "displayName": "Nome da festa",
+        "purpose": "Distingue a festa da localidade."
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "cabecalho",
+        "value": "1200px"
+      },
+      {
+        "name": "tres-colunas",
+        "value": "1060px"
+      },
+      {
+        "name": "categorias",
+        "value": "980px"
+      },
+      {
+        "name": "duas-colunas",
+        "value": "800px"
+      },
+      {
+        "name": "telemovel",
+        "value": "620px"
+      },
+      {
+        "name": "calendario",
+        "value": "379px"
+      },
+      {
+        "name": "mapa",
+        "value": "359px"
+      }
+    ],
+    "focus": {
+      "outline": "3px solid #006cb1",
+      "offset": "2px",
+      "categoryOffset": "-3px"
+    },
+    "backdrop": "rgb(0 20 9 / 48%)"
+  },
+  "components": [
+    {
+      "name": "Aplicar filtros",
+      "kind": "button",
+      "refersTo": "principal",
+      "description": "Confirma a seleção no diálogo.",
+      "html": "<button class=\"ds-principal\">Aplicar filtros</button>",
+      "css": ".ds-principal{box-sizing:border-box;font:400 16px \"Archivo Variable\",Arial,sans-serif;color:#141615;cursor:pointer;min-height:44px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;padding:0;background:var(--verde,#003e26);color:white;border-radius:7px;padding:.6em 1.15em;font-weight:700} .ds-principal:focus-visible{outline:3px solid #006cb1;outline-offset:2px} .ds-principal:hover,.ds-principal:active{background:#005934} .ds-principal:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "Pesquisar",
+      "kind": "button",
+      "refersTo": "lupa",
+      "description": "Envia a pesquisa por festa ou localidade.",
+      "html": "<button class=\"ds-lupa\" aria-label=\"Pesquisar\"><svg width=\"1.55em\" height=\"1.55em\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5\"/></svg></button>",
+      "css": ".ds-lupa{box-sizing:border-box;font:400 16px \"Archivo Variable\",Arial,sans-serif;color:#141615;cursor:pointer;min-height:44px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;padding:0;background:var(--vermelho,#cb0013);color:white;border-radius:7px;width:3.35em;height:46px} .ds-lupa:focus-visible{outline:3px solid #006cb1;outline-offset:2px} .ds-lupa:hover,.ds-lupa:active{background:#ad0010} .ds-lupa:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "Filtros",
+      "kind": "button",
+      "refersTo": "filtros",
+      "description": "Abre as opções de data, distrito ou região autónoma e entrada.",
+      "html": "<button class=\"ds-filtros\"><svg width=\"1.1em\" height=\"1.1em\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11M8 4v4m7 2v4m-7 2v4\"/></svg>Filtros</button>",
+      "css": ".ds-filtros{box-sizing:border-box;font:400 16px \"Archivo Variable\",Arial,sans-serif;color:#141615;cursor:pointer;min-height:44px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;padding:0;border:1.4px solid;border-radius:6px;padding:.3em .78em;font-weight:500} .ds-filtros:focus-visible{outline:3px solid #006cb1;outline-offset:2px} .ds-filtros:hover,.ds-filtros:active{color:var(--verde,#003e26);text-decoration:underline;text-underline-offset:4px} .ds-filtros:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "Nome de utilizador",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Identifica a conta ao iniciar sessão.",
+      "html": "<input class=\"ds-campo\" aria-label=\"Nome de utilizador\" autocomplete=\"username\">",
+      "css": ".ds-campo{box-sizing:border-box;font:400 16px \"Archivo Variable\",Arial,sans-serif;color:#141615;background:white;border:1px solid #939d97;border-radius:5px;width:100%;height:46px;padding:0 9px} .ds-campo:focus-visible{outline:3px solid #006cb1;outline-offset:2px} .ds-campo:hover,.ds-campo:active{border-color:#939d97}"
+    },
+    {
+      "name": "Categoria selecionada",
+      "kind": "nav",
+      "refersTo": "categoria",
+      "description": "A categoria ativa fica a negrito com um traço vermelho.",
+      "html": "<button class=\"ds-categoria\" aria-pressed=\"true\">Romarias</button>",
+      "css": ".ds-categoria{box-sizing:border-box;font:400 16px \"Archivo Variable\",Arial,sans-serif;color:#141615;cursor:pointer;min-height:44px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;padding:0;position:relative;min-height:2.8em;padding-inline:2px;font-weight:500} .ds-categoria:focus-visible{outline:3px solid #006cb1;outline-offset:-3px} .ds-categoria:hover,.ds-categoria:active{color:var(--vermelho,#cb0013)} .ds-categoria[aria-pressed=true]{font-weight:800} .ds-categoria[aria-pressed=true]::after{content:\"\";position:absolute;inset:auto 0 6px;height:4px;background:var(--vermelho,#cb0013)} .ds-categoria:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "Guardar nos favoritos",
+      "kind": "button",
+      "refersTo": "favorito",
+      "description": "Guarda a edição sem abrir a ficha.",
+      "html": "<button class=\"ds-favorito\" aria-label=\"Guardar nos favoritos\" aria-pressed=\"false\"><svg width=\"23\" height=\"23\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21 3.6 12.5a5.8 5.8 0 0 1 8.4-8 5.8 5.8 0 0 1 8.4 8Z\"/></svg></button>",
+      "css": ".ds-favorito{box-sizing:border-box;font:400 16px \"Archivo Variable\",Arial,sans-serif;color:#141615;cursor:pointer;min-height:44px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;padding:0;position:relative;isolation:isolate;min-width:44px;color:#111} .ds-favorito:focus-visible{outline:3px solid #006cb1;outline-offset:2px} .ds-favorito::before{content:\"\";position:absolute;inset:3px;background:white;border-radius:50%;z-index:-1} .ds-favorito:hover,.ds-favorito:active,.ds-favorito[aria-pressed=true]{color:var(--vermelho,#cb0013)} .ds-favorito[aria-pressed=true] svg{fill:currentColor} .ds-favorito:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "Identificação da festa",
+      "kind": "card",
+      "refersTo": "resultado",
+      "description": "Sob a fotografia, a data precede o nome e a localidade.",
+      "html": "<button class=\"ds-resultado\"><strong>23 e 24 jun</strong><span class=\"ds-nome\">São João do Porto</span><span class=\"ds-local\"><svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0\"/></svg>Porto</span></button>",
+      "css": ".ds-resultado{box-sizing:border-box;font:400 16px \"Archivo Variable\",Arial,sans-serif;color:#141615;cursor:pointer;min-height:44px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;padding:0;flex-direction:column;justify-content:flex-start;align-items:start;gap:.19em;width:100%;text-align:left;font-size:clamp(16px,1.25vw,22px);line-height:1.15;overflow-wrap:anywhere} .ds-resultado:focus-visible{outline:3px solid #006cb1;outline-offset:2px} .ds-resultado strong{color:var(--vermelho,#cb0013);font-size:1.07em;font-weight:750} .ds-resultado .ds-nome{font-size:1.36em;font-weight:800;letter-spacing:-.025em} .ds-resultado .ds-local{color:var(--texto,#404342);display:inline-flex;align-items:center;gap:.27em} .ds-resultado:hover .ds-nome,.ds-resultado:active .ds-nome{text-decoration:underline;text-underline-offset:.12em} .ds-resultado:disabled{opacity:.6;cursor:default}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O cartaz de arraial",
+    "overview": "As bandeirinhas, o manjerico e a letra condensada do título evocam os cartazes das festas populares portuguesas. Abaixo do cabeçalho, o fundo branco deixa ver as cores de cada festa.\n\nA data ocupa sempre a primeira linha sob a fotografia. Assim, quem já escolheu um fim de semana pode percorrer a grelha e comparar localidades sem abrir cada ficha.",
+    "keyCharacteristics": [
+      "Pesquisa por festa ou localidade junto à escolha das datas.",
+      "Fotografia, data, nome e localidade alinhados à esquerda.",
+      "Acesso ao mapa junto ao título da lista."
+    ],
+    "rules": [],
+    "dos": [
+      "Mantém a data e a localidade legíveis fora da fotografia.",
+      "Usa o manjerico quando falta a fotografia ou o carregamento falha."
+    ],
+    "donts": [
+      "Evita sombras, gradientes e molduras em torno de cada resultado.",
+      "Não atribuas à fotografia o ano da edição sem confirmação."
+    ]
+  }
+}

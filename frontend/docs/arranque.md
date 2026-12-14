@@ -1,26 +1,20 @@
-# Arrancar o frontend
+# Pesquisa em React
 
-Com Node 22.12 ou posterior, executar em `frontend/`:
+Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media para o Django através de BACKEND_URL. A página inicial lê GET `/api/catalogo/edicoes/pesquisa/`. A lista anterior `/api/catalogo/edicoes/` continua disponível para as outras páginas.
 
-```sh
-npm ci
-npm run dev
-```
+## Contrato de pesquisa
 
-Abrir **http://localhost:5173** com o [backend](../../backend/docs/arranque.md) em execução. Para verificar TypeScript e compilar a aplicação, executar `npm run build`.
-
-## Dados para os componentes
-
-O tipo comum está em `src/api.ts`. A página inicial pede `GET /api/catalogo/edicoes/`. Cada resultado tem `id`, `festa` e `organizador` (identificadores numéricos), `nome_festa`, `localidade`, `ano`, `data_inicio`, `data_fim`, `recinto`, `latitude`, `longitude`, `preco` e `aprovada`. As coordenadas são números, o preço é uma cadeia decimal e as datas têm o formato AAAA-MM-DD.
-
-| Página prevista | Dados de entrada |
+| Parâmetro | Significado |
 |---|---|
-| P1, Explorar festas | O mapa e o calendário recebem a mesma lista de resultados. |
-| P3, Edição da festa | O cartaz recebe a edição selecionada. |
-| P7, Editor de edição | O editor recebe a edição a alterar. A API tem de verificar a permissão de escrita. |
+| q | Até 100 caracteres e 12 palavras. Procura no nome, localidade, concelho, distrito e recinto sem distinguir maiúsculas, acentos ou apóstrofos. |
+| ano, inicio, fim | Ano por defeito de 2026 e datas civis inclusivas em AAAA-MM-DD. Aceita limites independentes e festas que atravessam o intervalo. |
+| concelho, nota | Concelho exato e média mínima de 1 a 5. |
+| categoria, distrito | Valores exatos, incluindo regiões autónomas no campo distrito. |
+| entrada | livre ou paga. Um preço nulo indica uma tarifa variável ou desconhecida e fica de fora dos dois filtros. |
+| ordem | destaques, data, nome ou preco. Desempate pelo identificador. |
+| pagina | Número a partir de 1. O mapa e a lista apresentam a mesma página de 12 edições. |
+| ids | Até 100 identificadores separados por vírgula. A interface obtém os favoritos da conta ou do navegador. |
 
-A página inicial já distingue carregamento, lista vazia e falha do pedido. Para a testar com dados, correr `python manage.py carregar_demo` no backend. A documentação da sessão descreve como enviar os cookies e o cabeçalho CSRF.
+A resposta inclui total, distritos e resultados. Os tipos vivem em `src/api.ts`. Uma consulta inválida devolve 400. Ao mudar os filtros, a interface cancela o pedido anterior e atualiza o histórico. O parâmetro favoritos=1 é local à página, sem expor os identificadores na barra de endereços.
 
-## Ligação ao Django
-
-Em desenvolvimento local, Vite encaminha `/api` e `/media` para `http://127.0.0.1:8000`. Em Docker, o Compose define `BACKEND_URL=http://backend:8000` para o servidor Vite. Os componentes usam sempre caminhos relativos.
+As fichas mostram a fonte do programa e atribuição fotográfica na galeria. Os mosaicos do mapa são externos e a lista continua disponível se falharem. Os testes estão em `tests/pesquisa.spec.ts`, `tests/edicao.spec.ts` e `tests/avaliacoes.spec.ts`.

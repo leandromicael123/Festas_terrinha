@@ -1,0 +1,36 @@
+"""Servidor local Playwright com base SQLite em memória, isolada da equipa."""
+
+import os
+
+import django
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.management import call_command
+
+
+def main():
+    os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
+    settings.DATABASES["default"]["NAME"] = ":memory:"
+    django.setup()
+    call_command("migrate", interactive=False, verbosity=0)
+    call_command("carregar_2026")
+    call_command("carregar_avaliacoes_demo")
+    from contas.models import PerfilUtilizador
+
+    gestor = get_user_model().objects.create_user(
+        "organizador_teste", password="so-para-teste"
+    )
+    PerfilUtilizador.objects.create(
+        user=gestor, nome_publico="Organização", organizador_validado=True
+    )
+    get_user_model().objects.create_user("visitante", password="so-para-teste")
+    call_command(
+        "runserver",
+        "127.0.0.1:18000",
+        use_reloader=False,
+        use_threading=False,
+    )
+
+
+if __name__ == "__main__":
+    main()

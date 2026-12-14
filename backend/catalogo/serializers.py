@@ -5,13 +5,96 @@ from .models import EdicaoFesta
 
 class EdicaoSerializer(serializers.ModelSerializer):
     nome_festa = serializers.CharField(source="festa.nome", read_only=True)
-    localidade = serializers.CharField(source="festa.localidade", read_only=True)
+    localidade = serializers.CharField(
+        source="festa.localidade", read_only=True
+    )
     latitude = serializers.FloatField(read_only=True)
     longitude = serializers.FloatField(read_only=True)
 
     class Meta:
         model = EdicaoFesta
         fields = (
-            "id", "festa", "nome_festa", "localidade", "organizador", "ano",
-            "data_inicio", "data_fim", "recinto", "latitude", "longitude", "preco", "aprovada",
+            "id",
+            "festa",
+            "nome_festa",
+            "localidade",
+            "organizador",
+            "ano",
+            "data_inicio",
+            "data_fim",
+            "recinto",
+            "latitude",
+            "longitude",
+            "preco",
+            "aprovada",
         )
+
+
+class ResultadoSerializer(EdicaoSerializer):
+    notas = serializers.SerializerMethodField()
+
+    def get_notas(self, edicao):
+        exemplo = not edicao.reais and bool(edicao.exemplos)
+        return {
+            "media": edicao.media_demo if exemplo else edicao.media_real,
+            "total": edicao.reais or edicao.exemplos,
+            "demonstracao": exemplo,
+        }
+
+    categoria = serializers.CharField(source="festa.categoria")
+    distrito = serializers.CharField(source="festa.distrito")
+    concelho = serializers.CharField(source="festa.concelho")
+    descricao = serializers.CharField(source="festa.descricao")
+
+    class Meta(EdicaoSerializer.Meta):
+        fields = EdicaoSerializer.Meta.fields + (
+            "notas",
+            "categoria",
+            "distrito",
+            "concelho",
+            "descricao",
+            "fonte",
+            "capa",
+            "autor_foto",
+            "fonte_foto",
+            "licenca",
+            "url_licenca",
+        )
+
+
+class PesquisaSerializer(serializers.Serializer):
+    ano = serializers.IntegerField(
+        min_value=1900, max_value=2200, default=2026
+    )
+    concelho = serializers.CharField(max_length=120, required=False)
+    nota = serializers.FloatField(min_value=1, max_value=5, required=False)
+    q = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    categoria = serializers.CharField(max_length=80, required=False)
+    distrito = serializers.CharField(max_length=120, required=False)
+    inicio = serializers.DateField(required=False)
+    fim = serializers.DateField(required=False)
+    entrada = serializers.ChoiceField(
+        choices=["livre", "paga"],
+        required=False,
+    )
+    ordem = serializers.ChoiceField(
+        choices=["destaques", "data", "nome", "preco"],
+        default="destaques",
+    )
+    ids = serializers.RegexField(
+        r"^[0-9]{1,15}(,[0-9]{1,15}){0,99}$", required=False
+    )
+    pagina = serializers.IntegerField(min_value=1, max_value=10000, default=1)
+
+    def validate(self, attrs):
+        if len(attrs.get("q", "").split()) > 12:
+            raise serializers.ValidationError("Indique até 12 palavras.")
+        for campo in ("inicio", "fim"):
+            if campo in attrs and attrs[campo].year != attrs["ano"]:
+                raise serializers.ValidationError(
+                    "Escolha datas do ano selecionado."
+                )
+        if "inicio" in attrs and "fim" in attrs:
+            if attrs["fim"] < attrs["inicio"]:
+                raise serializers.ValidationError("Intervalo inválido.")
+        return attrs

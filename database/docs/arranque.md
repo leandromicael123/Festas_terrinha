@@ -1,4 +1,4 @@
-# Base SQLite da Rota do Arraial
+# Base SQLite de Festas da Terrinha
 
 A base de trabalho é `backend/db.sqlite3`. O Git guarda os modelos, as migrações e uma cópia de demonstração em `database/db_demo.sqlite3`. Cada elemento da equipa altera apenas a sua base local.
 
@@ -8,13 +8,13 @@ Com o ambiente Python ativo, executar em `backend/`:
 
 ```sh
 python manage.py migrate
-python manage.py carregar_demo
+python manage.py carregar_2026
 python manage.py showmigrations contas catalogo comunidade
 ```
 
-As migrações criam as tabelas e as chaves estrangeiras. O comando de demonstração acrescenta duas edições fictícias aprovadas e duas atuações. Pode ser repetido numa base de desenvolvimento. O utilizador fictício não permite iniciar sessão.
+As migrações criam as tabelas, índices e chaves estrangeiras. O comando `carregar_2026` acrescenta 12 edições reais com fontes e fotografias e preserva as edições já existentes. O comando legado `carregar_demo` acrescenta duas edições fictícias de 2027 para testes. As duas contas de importação não permitem iniciar sessão.
 
-A cópia pronta a usar está em `database/db_demo.sqlite3`. Numa extração nova do ZIP, também podes copiar esse ficheiro para `backend/db.sqlite3` antes de ligar o Django. Se já tiveres uma base de trabalho, usa as migrações para a atualizar. O comando `carregar_demo` é opcional quando usas a cópia pronta.
+A cópia em `database/db_demo.sqlite3` é anterior à pesquisa. Se a usares numa instalação nova, executa igualmente os comandos acima. Preserva sempre a base de trabalho existente.
 
 ## Relações que a equipa vai usar
 
