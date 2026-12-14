@@ -85,5 +85,9 @@ export function useConta() {
     }));
   }
 
-  return { pedirValidacao, utilizador: sessao?.user, csrf: sessao?.csrfToken, ids, ocupado, erro, autenticar, alternar };
+  function atualizarPerfil(localidade: string) {
+    definir(s => s?.user ? {...s, user: {...s.user, localidade}} : s);
+  }
+
+  return { atualizarPerfil, pedirValidacao, utilizador: sessao?.user, csrf: sessao?.csrfToken, ids, ocupado, erro, autenticar, alternar };
 }

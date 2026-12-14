@@ -36,6 +36,14 @@ A base de trabalho fica em `backend/db.sqlite3`. O comando `carregar_2026` prese
 
 Em «Entrar», escolher «Criar uma conta» para guardar favoritos e avaliar festas. Quem visita sem conta pode ler as avaliações e guardar favoritos no navegador. Cada pessoa pode publicar, editar e apagar a sua avaliação de cada edição.
 
+## Perfil, calendário e comunidade
+
+Na pesquisa, o botão Calendário identifica os dias com festas e permite abrir a ficha sem perder os filtros. No telemóvel fica junto de Filtros. Para atualizar o concelho e os interesses, abre o menu da conta e escolhe «Editar perfil e interesses». Nesse menu também tens acesso às edições guardadas.
+
+Na ficha podes partilhar texto e fotografias, comentar, colocar gostos e denunciar conteúdo. As avaliações aceitam notas por aspeto, etiquetas e uma fotografia. O organizador pode responder e gerir o programa em «Cartaz e multimédia».
+
+Se já tiveres uma base do branch mobile ou da comunidade, consulta [como atualizar a base](database/docs/arranque.md) antes de executar as migrações.
+
 ## Organização e moderação
 
 Uma conta pode pedir acesso de organizador no registo ou no menu da conta. Para administrar o projeto localmente, criar um administrador com `python manage.py createsuperuser` no ambiente do backend e abrir a [administração Django](http://127.0.0.1:5173/admin/). Na lista de perfis, selecionar os pedidos confirmados e escolher «Validar organizadores». Após a validação, atualizar a página para ver a [área do organizador](http://127.0.0.1:5173/organizador).

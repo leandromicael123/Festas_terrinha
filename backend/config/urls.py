@@ -5,14 +5,19 @@ from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
 from catalogo.gestao import ficha, gestao, sugestoes
-from catalogo.views import EdicaoPublicaViewSet, favorito, favoritos
+from catalogo.views import EdicaoPublicaViewSet
+from comunidade.interacoes import favorito, favoritos
 from comunidade.views import avaliacoes, denunciar, responder
-from contas.views import pedir_validacao, registo, sessao
+from contas.views import interesses, pedir_validacao, perfil, registo, sessao
 
 router = SimpleRouter()
 router.register("edicoes", EdicaoPublicaViewSet, basename="edicao")
 
 urlpatterns = [
+    path("api/contas/perfil/", perfil),
+    path("api/contas/interesses/", interesses),
+    path("api/catalogo/", include("catalogo.urls_cartaz")),
+    path("api/comunidade/", include("comunidade.urls")),
     path("api/contas/validacao/", pedir_validacao),
     path("api/catalogo/gestao/", gestao),
     path("api/catalogo/gestao/<int:pk>/", gestao),
@@ -21,8 +26,8 @@ urlpatterns = [
     path("api/catalogo/festas/<int:pk>/", ficha, {"por_festa": True}),
     path("api/denuncias/<str:tipo>/<int:pk>/", denunciar),
     path("api/avaliacoes/<int:pk>/resposta/", responder),
-    path("api/contas/favoritos/", favoritos),
-    path("api/contas/favoritos/<int:pk>/", favorito),
+    path("api/contas/favoritos/", favoritos, {"ids": True}),
+    path("api/contas/favoritos/<int:edicao_id>/", favorito),
     path("admin/", admin.site.urls),
     path("api/contas/sessao/", sessao),
     path("api/contas/registo/", registo),

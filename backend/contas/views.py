@@ -8,8 +8,18 @@ from django.middleware.csrf import get_token
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods
+from rest_framework import status
+from rest_framework.decorators import (
+    api_view,
+    parser_classes,
+    permission_classes,
+)
+from rest_framework.parsers import MultiPartParser
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
 
-from .models import PerfilUtilizador
+from .models import Interesse, PerfilUtilizador
+from .serializers import InteresseSerializer, PerfilSerializer
 
 
 @never_cache
@@ -115,3 +125,28 @@ def pedir_validacao(request):
     perfil.pediu_validacao = True
     perfil.save(update_fields=["pediu_validacao"])
     return resposta_sessao(request)
+
+
+@api_view(["GET", "PUT"])
+@permission_classes([IsAuthenticated])
+@parser_classes([MultiPartParser])
+def perfil(request):
+    perfil, _ = PerfilUtilizador.objects.get_or_create(
+        user=request.user, defaults={"nome_publico": "Participante"}
+    )
+    if request.method == "GET":
+        serializer = PerfilSerializer(perfil)
+        return Response(serializer.data)
+    serializer = PerfilSerializer(perfil, data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def interesses(request):
+    lista = Interesse.objects.order_by("nome")
+    serializer = InteresseSerializer(lista, many=True)
+    return Response(serializer.data)

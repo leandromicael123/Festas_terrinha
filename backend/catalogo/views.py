@@ -1,12 +1,13 @@
 from django.db.models import Case, Exists, F, Func, OuterRef, Q, Value, When
 from django.db.models.functions import Concat
-from django.shortcuts import get_object_or_404
-from rest_framework.decorators import action, api_view
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
+from rest_framework.decorators import action
+from rest_framework.exceptions import NotAuthenticated
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
-from comunidade.models import Favorito
 from comunidade.views import com_notas
 
 from .apps import normalizar
@@ -84,12 +85,19 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
     @action(detail=False)
+    @method_decorator(never_cache)
     def pesquisa(self, request):
         filtros = PesquisaSerializer(data=request.query_params)
         filtros.is_valid(raise_exception=True)
         params = filtros.validated_data
         base = self.get_queryset().filter(ano=params["ano"])
-        resultados = filtrar(com_notas(base), params)
+        publicas = base
+        if params["favoritos"]:
+            if not request.user.is_authenticated:
+                raise NotAuthenticated()
+            ids = request.user.favoritos.values("edicao_id")
+            publicas = base.filter(pk__in=ids)
+        resultados = filtrar(com_notas(publicas), params)
         inicio = (params["pagina"] - 1) * POR_PAGINA
         pagina = resultados[inicio : inicio + POR_PAGINA]
         distritos = (
@@ -124,21 +132,3 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
                 "destaques": ResultadoSerializer(destaques, many=True).data,
             }
         )
-
-
-@api_view(["GET"])
-def favoritos(request):
-    ids = request.user.favoritos.filter(
-        edicao__aprovada=True,
-    ).values_list("edicao_id", flat=True)
-    return Response(list(ids))
-
-
-@api_view(["PUT", "DELETE"])
-def favorito(request, pk):
-    edicao = get_object_or_404(EdicaoFesta, pk=pk, aprovada=True)
-    if request.method == "PUT":
-        Favorito.objects.get_or_create(user=request.user, edicao=edicao)
-    else:
-        request.user.favoritos.filter(edicao=edicao).delete()
-    return Response(status=204)

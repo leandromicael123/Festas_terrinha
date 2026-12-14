@@ -1,3 +1,4 @@
+import { EditarPerfil } from "../perfil/EditarPerfil";
 import { Botao } from "./ui/Botao";
 import { useState } from "react";
 import type { useConta } from "../useConta";
@@ -7,6 +8,8 @@ type Conta = ReturnType<typeof useConta>;
 export function ContaForm({ conta, fechar }: { conta: Conta; fechar: () => void }) {
   const [erro, avisar] = useState("");
   const [registo, registar] = useState(false);
+  const [perfil, abrir] = useState(false);
+  if (perfil && conta.utilizador) return <EditarPerfil conta={conta} voltar={() => abrir(false)} />;
   return <form className="opcoes" onSubmit={async e => {
     e.preventDefault();
     const campos = new FormData(e.currentTarget);
@@ -23,6 +26,8 @@ export function ContaForm({ conta, fechar }: { conta: Conta; fechar: () => void 
   }}>
     {conta.utilizador ? <>
       <p>Sessão iniciada como <strong>{conta.utilizador.username}</strong></p>
+      <Botao variante="contorno" onClick={() => abrir(true)}>Editar perfil e interesses</Botao>
+      <a href="/?favoritos=1">Os meus favoritos ({conta.ids.length})</a>
       {conta.utilizador.admin && <a href="/admin/">Administração</a>}
       {conta.utilizador.organizador ? <a href="/organizador">Área do organizador</a> :
         conta.utilizador.pendente ? <p>A validação de organizador está pendente.</p> :

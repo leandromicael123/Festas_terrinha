@@ -182,6 +182,10 @@ Usa espaço e divisórias finas para separar os resultados. Reserva o círculo p
 | [CartaoFesta](frontend/src/components/CartaoFesta.tsx) | Um único componente para os destaques e os resultados |
 | [Foto, Guardar e Pontuacao](frontend/src/components/Festa.tsx) | Fotografia, favoritos e avaliação reutilizáveis |
 | [Avaliacoes](frontend/src/components/Avaliacoes.tsx) | Médias por aspeto, comentários e formulário de avaliação |
+| [Calendário](frontend/src/mapa/CalendarioEdicoes.tsx) | No computador, as festas do dia ficam junto ao mês. No telemóvel, ficam por baixo dos dias. |
+| [DataCivil](frontend/src/components/ui/DataCivil.tsx) | Datas da pesquisa e das atuações com dia, mês e ano |
+| [Fotografias](frontend/src/components/ui/Fotografias.tsx) | Seleção de imagens no perfil, no cartaz, nas publicações e nas avaliações |
+| [Imagem](frontend/src/components/ui/Imagem.tsx) | Miniatura com ampliação por teclado ou toque |
 
 ### Botões
 

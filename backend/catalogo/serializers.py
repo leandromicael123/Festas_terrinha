@@ -81,6 +81,7 @@ class PesquisaSerializer(serializers.Serializer):
         choices=["destaques", "data", "nome", "preco"],
         default="destaques",
     )
+    favoritos = serializers.BooleanField(default=False)
     ids = serializers.RegexField(
         r"^[0-9]{1,15}(,[0-9]{1,15}){0,99}$", required=False
     )

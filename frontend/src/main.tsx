@@ -1,7 +1,7 @@
 import { Botao } from "./components/ui/Botao";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { List, Map as MapaIcone } from "lucide-react";
+import { CalendarDays, List, Map as MapaIcone } from "lucide-react";
 import { pedido, pesquisar, type Festa, type Resultados } from "./api";
 import { datas, inicial, lerFiltros, parametros, type Filtros } from "./pesquisa";
 import { useConta } from "./useConta";
@@ -23,6 +23,7 @@ import "./styles.css";
 import "./descoberta.css";
 import "./edicao.css";
 import "./styles/mobile.css";
+import CalendarioEdicoes from "./mapa/CalendarioEdicoes";
 
 const Mapa = lazy(() => import("./components/Mapa"));
 
@@ -40,13 +41,22 @@ function App() {
     window.scrollTo(0,0);
   }, []);
   const [sugestoes, sugerir] = useState<Festa[]>([]);
-  const [mapa, verMapa] = useState(false);
+  type Vista = "lista" | "mapa" | "calendario";
+  const [vista, escolherVista] = useState<Vista>(() => history.state?.vista ?? "lista");
+  function mudarVista(valor: Vista) {
+    history.replaceState({...history.state, vista:valor}, "");
+    escolherVista(valor);
+  }
+  const mapa = vista === "mapa";
+  const calendario = vista === "calendario";
+  const completa = vista !== "lista";
   const [dados, receber] = useState<Resultados>();
   const [erro, avisar] = useState("");
   const [tentativa, repetir] = useState(0);
   const conta = useConta();
-  const consulta = parametros(f, conta.ids);
+  const consulta = parametros(f, conta.utilizador ? undefined : conta.ids);
   const favoritas = Boolean(f.favoritos);
+  const selecao = favoritas ? conta.ids : null;
 
   useEffect(() => {
     function voltar() {
@@ -54,6 +64,7 @@ function App() {
       definir(filtros);
       escrever(filtros.q);
       navegar(location.pathname);
+      escolherVista(history.state?.vista ?? "lista");
       mostrar(null);
     }
     window.addEventListener("popstate", voltar);
@@ -68,24 +79,24 @@ function App() {
       .then(valor => { if (!c.signal.aborted) sugerir(valor); })
       .catch(() => { if (!c.signal.aborted) sugerir([]); });
     return () => c.abort();
-  }, [conta.utilizador?.id, conta.ids, detalhe, painel, consulta]);
+  }, [conta.utilizador, conta.ids, detalhe, painel, consulta]);
 
-  useEffect(() => receber(undefined), [consulta]);
+  useEffect(() => receber(undefined), [consulta, completa]);
 
   useEffect(() => {
     if (detalhe || painel) return;
     const pedido = new AbortController();
     avisar("");
-    pesquisar(consulta, pedido.signal)
+    pesquisar(consulta, pedido.signal, completa)
       .then(valor => { if (!pedido.signal.aborted) receber(valor); })
       .catch(e => { if (!pedido.signal.aborted) avisar(e.message); });
     return () => pedido.abort();
-  }, [consulta, tentativa, detalhe, painel]);
+  }, [consulta, tentativa, detalhe, painel, completa, selecao]);
 
   function aplicar(alteracoes: Partial<Filtros>) {
     const novos = { ...f, pagina: "1", ...alteracoes };
     const nova = parametros(novos);
-    if (caminho !== "/" || nova !== location.search.slice(1)) history.pushState(null, "", "/" + (nova ? "?" + nova : ""));
+    if (caminho !== "/" || nova !== location.search.slice(1)) history.pushState({vista}, "", "/" + (nova ? "?" + nova : ""));
     navegar("/");
     if (detalhe || painel) window.scrollTo(0,0);
     definir(novos);
@@ -98,7 +109,7 @@ function App() {
     if (destino === "favoritos" || sairFavoritos) {
       aplicar({ ...inicial, favoritos: destino === "favoritos" && !favoritas ? "1" : "" });
     } else if (detalhe || painel) aplicar({});
-    verMapa(destino === "mapa");
+    mudarVista(destino === "mapa" ? "mapa" : "lista");
     window.scrollTo(0, 0);
   }
 
@@ -119,20 +130,27 @@ function App() {
       local={f.concelho || f.distrito || "Todo o país"} data={data} comData={Boolean(f.inicio || f.fim)}
       pesquisar={() => aplicar({ q: texto.trim() })} />
     {detalhe ? <Edicao key={caminho} conta={conta} entrar={() => mostrar("conta")} voltar={voltar} /> :
-      painel ? <Organizador conta={conta} entrar={() => mostrar("conta")} /> :
+      painel ? <Organizador key={conta.utilizador?.id} conta={conta} entrar={() => mostrar("conta")} /> :
     <main className="largura">
       <div className="titulo">
         <h1>{favoritas ? "Favoritos" : "Festas e romarias em Portugal"}</h1>
-        <Botao variante="principal" className="ver-mapa" onClick={() => verMapa(!mapa)}>
+        <div className="vistas">
+        <Botao className="ver-calendario" onClick={() => mudarVista(calendario ? "lista" : "calendario")}>
+          {calendario ? <List /> : <CalendarDays />}
+          <span>{calendario ? "Ver lista" : "Calendário"}</span>
+        </Botao>
+        <Botao variante="principal" className="ver-mapa" onClick={() => mudarVista(mapa ? "lista" : "mapa")}>
           {mapa ? <List /> : <MapaIcone />}
           <span>{mapa ? "Ver lista" : "Ver no mapa"}</span>
         </Botao>
+        </div>
       </div>
-      {!mapa && !favoritas && !consulta && destaques.length > 0 &&
+      {!completa && !favoritas && !consulta && destaques.length > 0 &&
         <Destaques pessoal={!!sugestoes.length} festas={destaques} conta={conta} abrir={abrir} />}
       <BarraFiltros filtros={f} total={dados?.total} aplicar={aplicar} limpar={limpar}
         abrir={() => mostrar("filtros")}
-        titulo={mapa ? "Mapa" : favoritas ? "Favoritos" : consulta ? "Resultados" : "Festas em " + f.ano} />
+        calendario={calendario} alternar={() => mudarVista(calendario ? "lista" : "calendario")}
+        titulo={calendario ? "Calendário" : mapa ? "Mapa" : favoritas ? "Favoritos" : consulta ? "Resultados" : "Festas em " + f.ano} />
       {conta.erro && <p role="alert">{conta.erro}</p>}
       <div id="resultados" tabIndex={-1}>
         {erro ? <div className="estado" role="alert">
@@ -151,11 +169,13 @@ function App() {
             </>}
           </div> : <>
             <span className="sr" role="status">{dados.total} resultados em {f.ano}</span>
-            {mapa ? <Suspense fallback={<p>A abrir o mapa…</p>}><Mapa festas={dados.resultados} abrir={abrir} /></Suspense> :
+            {calendario ? <CalendarioEdicoes edicoes={dados.resultados} aoAbrir={abrir}
+              key={consulta} inicio={f.inicio} fim={f.fim} /> :
+            mapa ? <Suspense fallback={<p>A abrir o mapa…</p>}><Mapa festas={dados.resultados} abrir={abrir} /></Suspense> :
               <ul className="grelha">
                 {dados.resultados.map(item => <CartaoFesta key={item.id} festa={item} conta={conta} abrir={abrir} />)}
               </ul>}
-            {paginas > 1 && <div className="paginacao">
+            {!completa && paginas > 1 && <div className="paginacao">
               <Botao disabled={pagina === 1} onClick={() => aplicar({ pagina: String(pagina - 1) })}>Anterior</Botao>
               {pagina} de {paginas}
               <Botao disabled={pagina === paginas} onClick={() => aplicar({ pagina: String(pagina + 1) })}>Seguinte</Botao>

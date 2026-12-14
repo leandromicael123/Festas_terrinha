@@ -84,7 +84,7 @@
   width: 44px;
   height: 44px;
 }
-.opiniao-form input { position: absolute; inset: 0; cursor: pointer; margin: 0; opacity: 0 }
+.opiniao-form input[type=radio] { position: absolute; inset: 0; cursor: pointer; margin: 0; opacity: 0 }
 .opiniao-form input:focus-visible + svg { outline: 3px solid var(--foco); outline-offset: 3px }
 .opiniao-form textarea {
   display: block;

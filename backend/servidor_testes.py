@@ -1,6 +1,7 @@
 """Servidor local Playwright com base SQLite em memória, isolada da equipa."""
 
 import os
+import tempfile
 
 import django
 from django.conf import settings
@@ -11,6 +12,8 @@ from django.core.management import call_command
 def main():
     os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
     settings.DATABASES["default"]["NAME"] = ":memory:"
+    pasta = tempfile.TemporaryDirectory()
+    settings.MEDIA_ROOT = pasta.name
     django.setup()
     call_command("migrate", interactive=False, verbosity=0)
     call_command("carregar_2026")

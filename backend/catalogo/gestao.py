@@ -13,6 +13,7 @@ from .models import EdicaoFesta, Festa
 from .serializers import ResultadoSerializer
 
 
+@never_cache
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def ficha(request, pk, por_festa=False):
@@ -35,7 +36,12 @@ def ficha(request, pk, por_festa=False):
     dados["cartaz"] = list(
         edicao.cartaz.values("artista", "atividade", "inicio")
     )
-    dados["publicacoes"] = publicacoes(edicao)
+    dados["publicacoes"] = publicacoes(edicao, request.user)
+    dados["videos"] = list(
+        edicao.multimedia.exclude(video_url="").values_list(
+            "video_url", flat=True
+        )
+    )
     dados["fotos"] = [
         m.fotografia.url for m in edicao.multimedia.all() if m.fotografia
     ]
@@ -136,6 +142,16 @@ def gestao(request, pk=None):
     dados = DadosEdicao(antiga, data=request.data)
     dados.is_valid(raise_exception=True)
     if antiga:
+        if antiga.cartaz.exclude(
+            inicio__date__range=(
+                dados.validated_data["data_inicio"],
+                dados.validated_data["data_fim"],
+            )
+        ).exists():
+            return Response(
+                {"detail": "Revê as atuações fora das novas datas."},
+                status=400,
+            )
         festa = antiga.festa
     elif request.data.get("festa"):
         referencia = serializers.IntegerField(min_value=1).run_validation(

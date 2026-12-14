@@ -1,3 +1,5 @@
+import EditorCartaz from "../cartaz/EditorCartaz";
+import EditorMultimedia from "../cartaz/EditorMultimedia";
 import { Botao } from "./ui/Botao";
 import { useEffect, useState } from "react";
 import { pedido, type Festa } from "../api";
@@ -8,6 +10,7 @@ import { Dialogo } from "./ui/Dialogo";
 const base = "/api/catalogo/gestao/";
 
 export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useConta>; entrar: () => void }) {
+  const [programa, escolherPrograma] = useState<Festa>();
   const [lista, definir] = useState<Festa[]>();
   const [edicao, editar] = useState<Festa | null>();
   const [anterior, escolher] = useState<Festa>();
@@ -15,7 +18,7 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
   const [ocupado, bloquear] = useState(false);
   const [versao, atualizar] = useState(0);
   useEffect(() => {
-    definir(undefined);
+    definir(undefined); avisar("");
     if (!conta.utilizador?.organizador) return;
     const c = new AbortController();
     pedido<Festa[]>(base, {signal:c.signal})
@@ -30,7 +33,9 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
     <h1>Área do organizador</h1>
     {!conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar</Botao> :
       !conta.utilizador.organizador ? <p>É preciso ter a validação de organizador para criar edições.</p> :
-      !lista ? <p role="status">{erro || "A carregar edições…"}</p> : <>
+      !lista ? erro ? <div role="alert">{erro}
+        <Botao variante="texto" onClick={() => atualizar(n=>n+1)}>Tentar novamente</Botao>
+      </div> : <p role="status">A carregar edições…</p> : <>
       <Botao variante="principal" onClick={() => abrir(null)}>Criar festa</Botao>
       {lista.length === 0 && <p>Ainda não criaste nenhuma edição.</p>}
       {lista.map(item => <article key={item.id}>
@@ -38,8 +43,15 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
         <p>{datas(item.data_inicio,item.data_fim)} em {item.localidade}</p>
         <p>{item.aprovada ? <a href={"/edicoes/"+item.id}>Ver edição publicada</a> : "A aguardar aprovação"}</p>
         <Botao variante="texto" onClick={() => abrir(item)}>Editar edição</Botao>
+        <Botao variante="texto" onClick={() => escolherPrograma(item)}>Cartaz e multimédia</Botao>
         <Botao variante="texto" onClick={() => abrir(null,item)}>Criar edição de outro ano</Botao>
       </article>)}
+      {programa && <Dialogo titulo={programa.nome_festa + " " + programa.ano}
+        classe="programa" fechar={() => { escolherPrograma(undefined); atualizar(n=>n+1); }}>
+        <p>{datas(programa.data_inicio,programa.data_fim)} em {programa.localidade} · Hora de Lisboa</p>
+        <EditorCartaz edicao={programa} csrf={conta.csrf!} />
+        <EditorMultimedia edicao={programa} csrf={conta.csrf!} />
+      </Dialogo>}
       {edicao !== undefined && <Dialogo titulo={edicao ? "Editar edição" : anterior?.nome_festa ?? "Criar festa"} fechar={() => editar(undefined)}>
         <form className="opcoes" onSubmit={async e => {
           e.preventDefault();
@@ -52,7 +64,7 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
               body: JSON.stringify({ ...campos, preco: campos.preco || null, festa: anterior?.festa }),
             });
             editar(undefined); atualizar(n=>n+1);
-          } catch { avisar("Não foi possível guardar. Confirma os dados e se já existe uma edição para esse ano."); }
+          } catch (e) { avisar(e instanceof Error ? e.message : "Não foi possível guardar. Confirma os dados."); }
           finally { bloquear(false); }
         }}>
           {!edicao && !anterior && <>

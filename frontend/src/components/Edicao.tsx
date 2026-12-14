@@ -8,7 +8,7 @@ import type { useConta } from "../useConta";
 import { Guardar, Pontuacao } from "./Festa";
 import { Avaliacoes } from "./Avaliacoes";
 import { Dialogo } from "./ui/Dialogo";
-import { Denunciar } from "./Moderacao";
+import Publicacoes from "../publicacoes/Publicacoes";
 
 function Galeria({f}: {f: Ficha}) {
   const [aberta, abrir] = useState<number | null>(null);
@@ -52,7 +52,7 @@ export function Edicao({conta, entrar, voltar}: {
       .then(valor => { if (!c.signal.aborted) definir(valor); })
       .catch(() => { if (!c.signal.aborted) avisar(true); });
     return () => c.abort();
-  }, [versao]);
+  }, [versao, conta.utilizador]);
   const id = f?.id;
   useEffect(() => {
     if (id && location.hash === "#avaliacoes") document.getElementById("avaliacoes")?.scrollIntoView();
@@ -114,13 +114,15 @@ export function Edicao({conta, entrar, voltar}: {
         {!!f.cartaz.length && <section><h2>Cartaz</h2>{f.cartaz.map((item,i) => <p key={i}>
           <b>{new Date(item.inicio).toLocaleString("pt-PT",{timeZone:"Europe/Lisbon",dateStyle:"medium",timeStyle:"short"})}</b> {item.atividade} {item.artista}
         </p>)}</section>}
-        <Avaliacoes festa={f} conta={conta} entrar={entrar} atualizar={() => atualizar(n => n+1)} />
-        {!!f.publicacoes.length && <section><h2>Publicações</h2>{f.publicacoes.map(p => <article key={p.id}>
-          <b>{p.autor}</b><p>{p.texto}</p><Denunciar conta={conta} entrar={entrar} id={p.id} tipo="post" />
-          {p.comentarios.map(c => <blockquote key={c.id}><b>{c.autor}</b><p>{c.texto}</p>
-            <Denunciar conta={conta} entrar={entrar} id={c.id} tipo="comentario" />
-          </blockquote>)}
-        </article>)}</section>}
+        {f.videos.length > 0 && <section className="videos">
+          <h2>Vídeos da organização</h2>
+          {f.videos.map((url,i) => <a key={i} href={url} target="_blank" rel="noreferrer">
+            Ver vídeo {i+1} <ExternalLink size={16} />
+          </a>)}
+        </section>}
+        <Avaliacoes key={conta.utilizador?.id} festa={f} conta={conta} entrar={entrar} atualizar={() => atualizar(n => n+1)} />
+        <Publicacoes key={"posts-" + conta.utilizador?.id} edicao={f} conta={conta} entrar={entrar}
+          atualizar={() => atualizar(n => n+1)} />
       </div>
     </div>
   </main>;

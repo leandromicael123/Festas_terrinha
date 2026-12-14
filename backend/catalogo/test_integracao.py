@@ -175,7 +175,7 @@ class PercursosTests(TestCase):
             ]
 
         self.assertEqual(ordem(), ["joao", "cruzes"])
-        self.perfil.interesses.add(Interesse.objects.create(nome="Romarias"))
+        self.perfil.interesses.add(Interesse.objects.get(nome="Romarias"))
         self.assertEqual(ordem()[0], "cruzes")
         self.perfil.interesses.clear()
         self.user.favoritos.create(edicao=self.e)

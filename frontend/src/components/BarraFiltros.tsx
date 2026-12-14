@@ -1,4 +1,4 @@
-import { ArrowDownUp, ChevronDown, SlidersHorizontal, X } from "lucide-react";
+import { CalendarDays, List, ArrowDownUp, ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { categorias, datas, inicial, ordens, type Filtros } from "../pesquisa";
 import { Botao } from "./ui/Botao";
 
@@ -6,12 +6,14 @@ type Props = {
   filtros: Filtros;
   total?: number;
   titulo: string;
+  calendario: boolean;
+  alternar: () => void;
   aplicar: (v: Partial<Filtros>) => void;
   limpar: () => void;
   abrir: () => void;
 };
 
-export function BarraFiltros({ filtros: f, total, titulo, aplicar, limpar, abrir }: Props) {
+export function BarraFiltros({ filtros: f, total, titulo, calendario, alternar, aplicar, limpar, abrir }: Props) {
   const favoritas = Boolean(f.favoritos);
   const data = datas(f.inicio, f.fim);
   const ativos: [string, Partial<Filtros>][] = [
@@ -32,6 +34,10 @@ export function BarraFiltros({ filtros: f, total, titulo, aplicar, limpar, abrir
       </div>
       <div className="controlos">
         <h2 className="titulo-mobile">{titulo}</h2>
+        <Botao variante="icone" className="agenda-mobile" onClick={alternar}
+          aria-label={calendario ? "Ver lista" : "Calendário"}>
+          {calendario ? <List /> : <CalendarDays />}
+        </Botao>
         <Botao variante="contorno" className="filtros" onClick={abrir}><SlidersHorizontal />Filtros</Botao>
         <label className="ordem">
           <ArrowDownUp className="ordenar-mobile" />

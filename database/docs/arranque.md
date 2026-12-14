@@ -16,7 +16,15 @@ As migrações criam as tabelas, índices e chaves estrangeiras. O comando `carr
 
 A cópia em `database/db_demo.sqlite3` é anterior à pesquisa. Se a usares numa instalação nova, executa igualmente os comandos acima. Preserva sempre a base de trabalho existente.
 
-## Relações que a equipa vai usar
+## Atualizar a partir de qualquer dos dois branches
+
+Antes de mudar uma base com dados, para o servidor e guarda uma cópia da base SQLite e da pasta de imagens. No branch de integração executa `python manage.py migrate` até ao fim. Confirma com `python manage.py showmigrations` que `comunidade.0005_integracao` e `contas.0003_interesses` estão aplicadas. Não é preciso importar outra base nem usar `--fake`.
+
+A equipa tinha duas sequências de migrações divergentes após `comunidade.0001_initial`. Os nomes intermédios foram mantidos como marcadores para reconhecer os dois históricos. As operações estão consolidadas em `0005_integracao`, específica de SQLite. Esta migração reconhece as colunas existentes, converte `oculta` em `oculto`, mantém respostas e denúncias e normaliza a unicidade por conta e edição. Uma base antiga com pares duplicados requer revisão dos dados antes de concluir a migração. Não se apagam avaliações automaticamente.
+
+A migração de integração não é reversível pelo Django. Para regressar a um branch antigo, trabalhar a partir da respetiva cópia anterior. A migração de interesses acrescenta as cinco categorias da pesquisa, mantendo os interesses existentes.
+
+## Relações entre aplicações
 
 | Origem | Relação |
 |---|---|

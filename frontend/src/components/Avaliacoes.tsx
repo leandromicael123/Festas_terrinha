@@ -1,3 +1,5 @@
+import { Fotografias } from "../components/ui/Fotografias";
+import { Imagem } from "./ui/Imagem";
 import { Botao } from "./ui/Botao";
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
@@ -34,16 +36,30 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
     return () => c.abort();
   }, [url, pagina, revisao, conta.utilizador?.id]);
 
-  async function enviar(remover = false) {
+  async function enviar(remover = false, form?: HTMLFormElement) {
     if (!conta.csrf || ocupado) return;
     bloquear(true);
     avisar("");
     informar("");
     try {
+      const campos = new FormData();
+      if (form) {
+        const dados = new FormData(form);
+        campos.set("estrelas_globais",String(nota));
+        campos.set("comentario",texto.trim());
+        campos.set("etiquetas", JSON.stringify(dados.getAll("etiqueta")));
+        for (const k of chaves) campos.set(k, parciais[k] == null ? "" : String(parciais[k]));
+        const foto = dados.get("fotografia") as File;
+        if (foto.size > 5 * 1024 * 1024) {
+          avisar("Escolhe uma fotografia até 5 MB.");
+          return;
+        }
+        if (foto.name) campos.set("fotografia",foto);
+      }
       await pedido(url, {
         method: remover ? "DELETE" : "PUT",
-        headers: { "Content-Type": "application/json", "X-CSRFToken": conta.csrf },
-        body: remover ? undefined : JSON.stringify({ ...parciais, estrelas_globais: nota, comentario: texto.trim() }),
+        headers: {"X-CSRFToken": conta.csrf},
+        body: remover ? undefined : campos,
       });
       informar(remover ? "Avaliação removida" : "Avaliação guardada");
       editar(false);
@@ -72,7 +88,7 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
         </div>)}
       </div>
       {!conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar para avaliar</Botao> :
-        aEditar ? <form className="opiniao-form" onSubmit={e => { e.preventDefault(); enviar(); }}>
+        festa.organizador === conta.utilizador.id ? null : aEditar ? <form className="opiniao-form" onSubmit={e => { e.preventDefault(); enviar(false, e.currentTarget); }}>
           <fieldset>
             <legend>Que nota dás à festa?</legend>
             {[1, 2, 3, 4, 5].map(i => <label key={i}>
@@ -90,6 +106,14 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
               </select>
             </label>)}
           </fieldset>
+          <fieldset className="etiquetas">
+            <legend>O que se destacou?</legend>
+            {dados.etiquetas_possiveis.map(nome => <label key={nome}>
+              <input type="checkbox" name="etiqueta" value={nome} defaultChecked={dados.minha?.etiquetas.includes(nome)}/>
+              {nome}
+            </label>)}
+          </fieldset>
+          <Fotografias titulo={dados.minha?.fotografia ? "Substituir fotografia" : "Fotografia (opcional, até 5 MB)"} />
           <label>Comentário (opcional)
             <textarea rows={3} maxLength={1000} value={texto} onChange={e => escrever(e.target.value)} />
           </label>
@@ -119,6 +143,8 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
           <span className="pontuacao">{[1,2,3,4,5].map(i => <Star aria-hidden="true" size={16} key={i} fill={a.estrelas >= i ? "currentColor" : "none"} />)}<span className="sr">{a.estrelas} / 5</span></span>
         </div>
         {a.demonstracao && <small>Demonstração</small>}
+        {a.fotografia && <Imagem src={a.fotografia} alt={"Fotografia da avaliação de " + a.nome}/>}
+        {a.etiquetas.length > 0 && <p className="atributos">{a.etiquetas.join(" · ")}</p>}
         {a.comentario && <p>{a.comentario}</p>}
         <dl>{chaves.map(k => a.aspetos[k] != null && <div key={k}>
           <dt>{aspetos[k]}</dt><dd>{a.aspetos[k]}/5</dd>

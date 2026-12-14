@@ -72,6 +72,16 @@ class EdicaoFesta(models.Model):
     def __str__(self):
         return f"{self.festa} ({self.ano})"
 
+    def notas_visiveis(self):
+        notas = self.avaliacoes.filter(oculto=False)
+        reais = notas.filter(demonstracao=False)
+        return reais if reais.exists() else notas
+
+    def media_estrelas(self):
+        return self.notas_visiveis().aggregate(
+            media=models.Avg("estrelas_globais")
+        )["media"]
+
 
 class ItemCartaz(models.Model):
     edicao = models.ForeignKey(

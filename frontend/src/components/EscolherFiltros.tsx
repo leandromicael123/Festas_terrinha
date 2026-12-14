@@ -3,17 +3,7 @@ import { useState } from "react";
 import { categorias, type Filtros } from "../pesquisa";
 import type { Area } from "../api";
 
-function DataCivil({ nome, valor, mudar, ano }: {
-  ano: string; nome: string; valor: string; mudar: (data: string) => void;
-}) {
-  return <label>{nome}
-    <span className="data-civil">
-      <input type="date" min={ano+"-01-01"} max={ano+"-12-31"} aria-label={nome}
-        value={valor} onChange={e => mudar(e.target.value)} />
-      <span aria-hidden="true">{valor ? valor.split("-").reverse().join("/") : "dd/mm/aaaa"}</span>
-    </span>
-  </label>;
-}
+import { DataCivil } from "./ui/DataCivil";
 
 const mesesDoAno = (ano: string) => Array.from({ length: 12 }, (_, i) => {
   const valor = String(i + 1).padStart(2, "0");
