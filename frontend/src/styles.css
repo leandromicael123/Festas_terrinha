@@ -209,6 +209,7 @@ dialog::backdrop { background: rgb(0 20 9 / 48%) }
 .topo button { min-width: var(--toque); margin-right: -10px }
 h2 { font-size: 1.6rem; letter-spacing: -.025em }
 .opcoes { display: grid; gap: 20px; line-height: 1.45 }
+.opcoes p { overflow-wrap: anywhere }
 .opcoes .acoes { position: sticky; bottom: 0; background: white; padding-block: 10px; margin-bottom: -10px }
 .opcoes label, .opcoes legend { display: block; font-weight: 650; padding: 0 }
 .opcoes legend { margin-bottom: 8px }

@@ -60,6 +60,19 @@ class PercursosTests(TestCase):
         self.client.force_login(self.admin)
         self.acao(PerfilUtilizador, "validar", self.perfil.pk)
         self.client.force_login(self.user)
+        estado = self.client.post("/api/contas/validacao/").json()["user"]
+        self.assertTrue(estado["organizador"])
+        self.assertFalse(estado["pendente"])
+        self.perfil.refresh_from_db()
+        self.assertFalse(self.perfil.pediu_validacao)
+        for ano in (1899, 2201):
+            fora = dict(
+                dados,
+                data_inicio=f"{ano}-09-01",
+                data_fim=f"{ano}-09-02",
+            )
+            resposta = self.client.post(GESTAO, fora, JSON)
+            self.assertEqual(resposta.status_code, 400)
         resposta = self.client.post(GESTAO, dados, JSON)
         self.assertEqual(resposta.status_code, 201)
         pk = resposta.json()["id"]
@@ -97,6 +110,22 @@ class PercursosTests(TestCase):
         self.assertEqual(
             [i["ano"] for i in historico["historico"]], [2027, 2026]
         )
+        self.client.force_login(self.user)
+        repetida = self.client.post(GESTAO, dados, JSON)
+        self.assertEqual(repetida.status_code, 400)
+        # A edição de 2027 pode ter passado a outra organização.
+        EdicaoFesta.objects.filter(pk=novo["id"]).update(
+            organizador=self.outro
+        )
+        for resposta in (
+            self.client.post(GESTAO, dados, JSON),
+            self.client.put(url, dados, JSON),
+        ):
+            self.assertEqual(resposta.status_code, 400)
+            self.assertIn("Já existe uma edição", resposta.json()["detail"])
+        original = EdicaoFesta.objects.get(pk=pk)
+        self.assertEqual(original.ano, 2026)
+        self.assertTrue(original.aprovada)
 
     def test_moderacao_recalcula_medias_e_pesquisa(self):
         alta = Avaliacao.objects.create(

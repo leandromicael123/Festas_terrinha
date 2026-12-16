@@ -10,12 +10,12 @@ type Props = {
   conta: ReturnType<typeof useConta>;
   abrir: (item: Festa, opinioes?: boolean) => void;
   destaque?: boolean;
-  pessoal?: boolean;
+  mostrarAno?: boolean;
 };
 
-export function CartaoFesta({ festa, conta, abrir, destaque = false, pessoal }: Props) {
+export function CartaoFesta({ festa, conta, abrir, destaque = false, mostrarAno }: Props) {
   const nome = festa.nome_festa;
-  const data = datas(festa.data_inicio, festa.data_fim) + (pessoal ? " " + festa.ano : "");
+  const data = datas(festa.data_inicio, festa.data_fim) + (mostrarAno ? " " + festa.ano : "");
   return <li className="cartao-festa">
     <Botao className={destaque ? "chamada" : "resultado"} onClick={() => abrir(festa)}>
       <Foto festa={festa} />

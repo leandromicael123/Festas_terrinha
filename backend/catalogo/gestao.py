@@ -10,7 +10,7 @@ from rest_framework.response import Response
 from comunidade.views import com_notas, publicacoes
 
 from .models import EdicaoFesta, Festa
-from .serializers import ResultadoSerializer
+from .serializers import ANO_MAXIMO, ANO_MINIMO, ResultadoSerializer
 
 
 @never_cache
@@ -118,6 +118,10 @@ class DadosEdicao(serializers.ModelSerializer):
     def validate(self, attrs):
         if attrs["data_inicio"] > attrs["data_fim"]:
             raise serializers.ValidationError("Confirma as datas.")
+        if not ANO_MINIMO <= attrs["data_inicio"].year <= ANO_MAXIMO:
+            raise serializers.ValidationError(
+                f"Escolhe um ano entre {ANO_MINIMO} e {ANO_MAXIMO}."
+            )
         return attrs
 
 
@@ -166,7 +170,7 @@ def gestao(request, pk=None):
         nova.is_valid(raise_exception=True)
         festa = nova.save()
     ano = dados.validated_data["data_inicio"].year
-    if edicoes.filter(festa=festa, ano=ano).exclude(pk=pk).exists():
+    if festa.edicoes.filter(ano=ano).exclude(pk=pk).exists():
         return Response(
             {"detail": "Já existe uma edição nesse ano."}, status=400
         )

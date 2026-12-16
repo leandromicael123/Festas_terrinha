@@ -5,7 +5,7 @@ import { pedido, type Ficha } from "../api";
 import { datas, preco } from "../pesquisa";
 import galeria from "../galeria.json";
 import type { useConta } from "../useConta";
-import { Guardar, Pontuacao } from "./Festa";
+import { AvisoConta, Guardar, Pontuacao } from "./Festa";
 import { Avaliacoes } from "./Avaliacoes";
 import { Dialogo } from "./ui/Dialogo";
 import Publicacoes from "../publicacoes/Publicacoes";
@@ -93,7 +93,7 @@ export function Edicao({conta, entrar, voltar}: {
       </div>
     </div>
     {partilha && <p role="status">{partilha}</p>}
-    {conta.erro && <p role="alert">{conta.erro}</p>}
+    <AvisoConta conta={conta} />
     {erro && <Botao variante="texto" onClick={() => atualizar(n=>n+1)}>Atualizar dados da edição</Botao>}
     <div className="conteudo-edicao">
       <div className="apresentacao">

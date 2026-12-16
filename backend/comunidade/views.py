@@ -8,7 +8,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 
-from catalogo.models import EdicaoFesta
+from catalogo.models import EdicaoFesta, MediaEdicao
 
 from .models import Avaliacao, ComentarioPost, Denuncia, LikePost, Post
 from .serializers import ETIQUETAS, AvaliacaoSerializer
@@ -17,9 +17,15 @@ ASPETOS = ("musica", "gastronomia", "precos", "organizacao", "acessos")
 
 
 def com_notas(edicoes):
+    fotos = (
+        MediaEdicao.objects.filter(edicao_id=OuterRef("pk"))
+        .exclude(fotografia="")
+        .order_by("pk")
+    )
     real = Q(avaliacoes__oculto=False, avaliacoes__demonstracao=False)
     demo = Q(avaliacoes__oculto=False, avaliacoes__demonstracao=True)
     return edicoes.annotate(
+        foto_organizacao=fotos.values("fotografia")[:1],
         reais=Count("avaliacoes", filter=real, distinct=True),
         exemplos=Count("avaliacoes", filter=demo, distinct=True),
         media_real=Avg("avaliacoes__estrelas_globais", filter=real),

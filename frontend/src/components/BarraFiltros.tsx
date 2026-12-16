@@ -15,11 +15,13 @@ type Props = {
 
 export function BarraFiltros({ filtros: f, total, titulo, calendario, alternar, aplicar, limpar, abrir }: Props) {
   const favoritas = Boolean(f.favoritos);
+  const anoBase = favoritas ? "" : inicial.ano;
+  const opcoes = { ...ordens, destaques: f.ano ? "Destaques de " + f.ano : ordens.destaques };
   const data = datas(f.inicio, f.fim);
   const ativos: [string, Partial<Filtros>][] = [
     [f.q, { q: "" }],
     [f.inicio || f.fim ? data : "", { inicio: "", fim: "" }],
-    [f.ano !== "2026" ? f.ano : "", { ano:"2026", inicio:"", fim:"" }],
+    [f.ano !== anoBase ? f.ano : "", { ano:anoBase, inicio:"", fim:"" }],
     [f.concelho, { concelho: "" }],
     [f.nota ? f.nota.replace(".", ",") + " estrelas ou mais" : "", { nota: "" }],
     [f.distrito, { distrito: "" }],
@@ -41,9 +43,9 @@ export function BarraFiltros({ filtros: f, total, titulo, calendario, alternar, 
         <Botao variante="contorno" className="filtros" onClick={abrir}><SlidersHorizontal />Filtros</Botao>
         <label className="ordem">
           <ArrowDownUp className="ordenar-mobile" />
-          <span>{ordens[f.ordem as keyof typeof ordens].replace("2026", f.ano)}</span><ChevronDown />
+          <span>{opcoes[f.ordem as keyof typeof opcoes]}</span><ChevronDown />
           <select aria-label="Ordenar por" value={f.ordem} onChange={e => aplicar({ ordem: e.target.value })}>
-            {Object.entries(ordens).map(([v, texto]) => <option key={v} value={v}>{texto.replace("2026", f.ano)}</option>)}
+            {Object.entries(opcoes).map(([v, texto]) => <option key={v} value={v}>{texto}</option>)}
           </select>
         </label>
       </div>

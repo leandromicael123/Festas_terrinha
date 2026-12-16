@@ -56,7 +56,7 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
     <div className="locais">
       {erro && <p role="alert">Não foi possível carregar parte do mapa. Consulta a lista de localidades.</p>}
       {festas.map((f, i) => <Botao key={f.id} onClick={() => abrir(f)}>
-        <span>{i + 1}</span><div><b>{f.nome_festa}</b><br />{f.localidade}, {datas(f.data_inicio, f.data_fim)}</div>
+        <span>{i + 1}</span><div><b>{f.nome_festa}</b><br />{f.localidade}, {datas(f.data_inicio, f.data_fim)} {f.ano}</div>
       </Botao>)}
     </div>
   </section>;

@@ -1,12 +1,13 @@
 export const categorias = ["Romarias", "Festas populares", "Feiras", "Gastronomia", "Festivais"];
 export const ordens = {
-  destaques: "Destaques de 2026", data: "Por data", nome: "Nome de A a Z", preco: "Menor preço"
+  destaques: "Destaques", data: "Por data", nome: "Nome de A a Z", preco: "Menor preço"
 };
 export const inicial = {
   q: "", ano:"2026", nota:"", concelho:"", categoria: "", inicio: "", fim: "", distrito: "", entrada: "",
   ordem: "destaques", favoritos: "", pagina: "1",
 };
 export type Filtros = typeof inicial;
+export const favoritosIniciais: Filtros = { ...inicial, favoritos: "1", ano: "" };
 
 export function lerFiltros(query: string) {
   const p = new URLSearchParams(query);
@@ -18,6 +19,7 @@ export function lerFiltros(query: string) {
   if (!Object.hasOwn(ordens, filtros.ordem)) filtros.ordem = "destaques";
   if (!categorias.includes(filtros.categoria)) filtros.categoria = "";
   if (filtros.favoritos !== "1") filtros.favoritos = "";
+  if (filtros.favoritos && !p.has("ano") && !filtros.inicio && !filtros.fim) filtros.ano = "";
   if (!/^[1-9]\d{0,3}$/.test(filtros.pagina)) filtros.pagina = "1";
   return filtros;
 }
@@ -27,6 +29,7 @@ export function parametros(f: Filtros, guardados?: number[]) {
   for (const k of Object.keys(f) as (keyof Filtros)[]) {
     if (f[k] && f[k] !== inicial[k]) p.set(k, f[k]);
   }
+  if (f.favoritos && f.ano) p.set("ano", f.ano);
   if (guardados && f.favoritos) {
     p.delete("favoritos");
     p.set("ids", guardados.join(",") || "0");

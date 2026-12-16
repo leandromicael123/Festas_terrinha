@@ -20,7 +20,7 @@ export default defineConfig({
     },
     {
       command: "npm run dev -- --port 15173 --host 127.0.0.1",
-      env: { BACKEND_URL: "http://127.0.0.1:18000" },
+      env: { BACKEND_URL: "http://127.0.0.1:18000", VITE_CACHE_DIR: "node_modules/.vite-tests" },
       url: "http://127.0.0.1:15173",
       timeout: 180000,
     },

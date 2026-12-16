@@ -89,7 +89,10 @@
 .parciais legend { margin-bottom: 8px }
 .opiniao-form legend { font-weight: 700 }
 .atalhos { margin-bottom: 6px }
-.atalhos select { width: 105px }
+.opcoes .atalhos select { width: auto; max-width: 100%; margin-top: 0 }
+.acesso-organizador { display: grid; justify-items: start; gap: 12px; line-height: 1.5 }
+.gestao .acesso-organizador { margin-top: 18px }
+.gestao article, .topo h2 { overflow-wrap: anywhere }
 .opcoes .radio input[type=checkbox] { width: 20px; height: 20px; margin: 0 }
 .opcoes textarea { display: block; width: 100%; font: inherit }
 .gestao article { padding: 16px 0; border-top: 1px solid var(--risco); line-height: 1.6 }

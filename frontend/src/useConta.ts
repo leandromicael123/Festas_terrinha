@@ -16,30 +16,43 @@ function locais(): number[] {
 
 export function useConta() {
   const [sessao, definir] = useState<Sessao>();
-  const [ids, guardar] = useState(locais);
+  const [ids, guardar] = useState<number[]>([]);
   const [ocupado, bloquear] = useState(true);
   const [erro, avisar] = useState("");
+  const [falhaFavoritos, falhou] = useState(false);
 
   async function atualizar(conta: Sessao, signal?: AbortSignal) {
-    const novos = conta.user ? await pedido<number[]>(favoritos, { signal }) : locais();
-    if (!signal?.aborted) {
-      definir(conta);
+    if (signal?.aborted) return;
+    try {
+      const novos = conta.user ? await pedido<number[]>(favoritos, { signal }) : locais();
+      if (signal?.aborted) return;
       guardar(novos);
+      falhou(false);
+      avisar("");
+    } catch {
+      if (signal?.aborted) return;
+      guardar([]);
+      falhou(true);
+      avisar("Não foi possível carregar os favoritos da conta.");
     }
+    definir(conta);
   }
 
   useEffect(() => {
     const c = new AbortController();
     pedido<Sessao>(url, { signal: c.signal })
       .then(s => atualizar(s, c.signal))
-      .catch(() => { if (!c.signal.aborted) avisar("Não foi possível ler a conta. Os favoritos ficam neste dispositivo."); })
+      .catch(() => {
+        if (c.signal.aborted) return;
+        falhou(true);
+        avisar("Não foi possível confirmar a sessão.");
+      })
       .finally(() => { if (!c.signal.aborted) bloquear(false); });
     return () => c.abort();
   }, []);
 
   async function autenticar(credenciais?: { username: string; password: string; nome?: string; organizador?: boolean }) {
     bloquear(true);
-    avisar("");
     try {
       const atual = sessao ?? await pedido<Sessao>(url);
       const conta = await pedido<Sessao>(credenciais?.nome ? "/api/contas/registo/" : url, {
@@ -47,8 +60,6 @@ export function useConta() {
         headers: { "Content-Type": "application/json", "X-CSRFToken": atual.csrfToken },
         body: JSON.stringify(credenciais),
       });
-      definir(conta);
-      guardar([]);
       await atualizar(conta);
     } finally {
       bloquear(false);
@@ -56,7 +67,7 @@ export function useConta() {
   }
 
   async function alternar(id: number) {
-    if (ocupado) return;
+    if (ocupado || falhaFavoritos) return;
     bloquear(true);
     avisar("");
     const existe = ids.includes(id);
@@ -79,15 +90,37 @@ export function useConta() {
   }
 
   async function pedirValidacao() {
-    if (!sessao?.user) return;
-    definir(await pedido<Sessao>("/api/contas/validacao/", {
-      method: "POST", headers: { "X-CSRFToken": sessao.csrfToken },
-    }));
+    if (!sessao?.user || ocupado) return;
+    bloquear(true);
+    try {
+      definir(await pedido<Sessao>("/api/contas/validacao/", {
+        method: "POST", headers: { "X-CSRFToken": sessao.csrfToken },
+      }));
+    } finally { bloquear(false); }
+  }
+
+  async function atualizarSessao() {
+    if (ocupado) return;
+    bloquear(true);
+    try {
+      await atualizar(await pedido<Sessao>(url));
+    } finally { bloquear(false); }
+  }
+
+  async function recarregarConta() {
+    try {
+      await atualizarSessao();
+    } catch {
+      avisar("Não foi possível confirmar a sessão.");
+    }
   }
 
   function atualizarPerfil(localidade: string) {
     definir(s => s?.user ? {...s, user: {...s.user, localidade}} : s);
   }
 
-  return { atualizarPerfil, pedirValidacao, utilizador: sessao?.user, csrf: sessao?.csrfToken, ids, ocupado, erro, autenticar, alternar };
+  return {
+    atualizarPerfil, atualizarSessao, recarregarConta, pedirValidacao, utilizador: sessao?.user,
+    csrf: sessao?.csrfToken, ids, ocupado, erro, falhaFavoritos, autenticar, alternar,
+  };
 }

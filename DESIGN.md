@@ -175,6 +175,7 @@ Usa espaço e divisórias finas para separar os resultados. Reserva o círculo p
 | Componente | Onde usar |
 |---|---|
 | [Botao](frontend/src/components/ui/Botao.tsx) | Ações principais, secundárias, com contorno ou apenas com ícone |
+| [AcessoOrganizador](frontend/src/components/AcessoOrganizador.tsx) | Pedido de acesso, estado pendente e atualização da validação. Partilhado pelo menu da conta e pela área do organizador. |
 | [Dialogo](frontend/src/components/ui/Dialogo.tsx) | Filtros, conta, galeria e denúncias. Abre na base do telemóvel |
 | [Cabecalho](frontend/src/components/Cabecalho.tsx) | Marca, pesquisa, localização e navegação |
 | [BarraFiltros](frontend/src/components/BarraFiltros.tsx) | Categorias, ordenação e remoção de filtros ativos |
@@ -183,7 +184,7 @@ Usa espaço e divisórias finas para separar os resultados. Reserva o círculo p
 | [Foto, Guardar e Pontuacao](frontend/src/components/Festa.tsx) | Fotografia, favoritos e avaliação reutilizáveis |
 | [Avaliacoes](frontend/src/components/Avaliacoes.tsx) | Médias por aspeto, comentários e formulário de avaliação |
 | [Calendário](frontend/src/mapa/CalendarioEdicoes.tsx) | No computador, as festas do dia ficam junto ao mês. No telemóvel, ficam por baixo dos dias. |
-| [DataCivil](frontend/src/components/ui/DataCivil.tsx) | Datas da pesquisa e das atuações com dia, mês e ano |
+| [DataCivil](frontend/src/components/ui/DataCivil.tsx) | Datas da pesquisa, das edições e das atuações com dia, mês e ano |
 | [Fotografias](frontend/src/components/ui/Fotografias.tsx) | Seleção de imagens no perfil, no cartaz, nas publicações e nas avaliações |
 | [Imagem](frontend/src/components/ui/Imagem.tsx) | Miniatura com ampliação por teclado ou toque |
 
@@ -207,6 +208,8 @@ Por defeito, `Botao` usa `type="button"`. Indica `type="submit"` apenas para sub
 
 - Confirma o programa, o local e o ano antes de publicar uma edição. Guarda os créditos e a licença no [calendário](backend/catalogo/calendario2026.json) e na [galeria](frontend/src/galeria.json).
 - Escolhe fotografias reais. Verifica o enquadramento panorâmico, quadrado e de galeria. A data e o coração devem deixar o motivo principal visível.
+- Quando a edição ainda não tem capa de arquivo, usa a primeira fotografia da organização na lista e no calendário. A galeria identifica a origem da fotografia. Se faltar uma imagem ou o carregamento falhar, mostra o manjerico na miniatura.
+- Inclui o ano nas sugestões e nos favoritos, onde podem aparecer várias edições da mesma festa. Em «Todos os anos», apresenta a ordenação «Destaques» sem associar o conjunto a 2026.
 - Usa português europeu e verbos diretos como «Guardar nos favoritos» e «Como chegar». Escreve as datas como «12 e 13 jun» ou «29 jul a 9 ago». Indica o ano na ficha e no calendário.
 - Mostra «Entrada livre» apenas quando o preço confirmado é zero. Identifica as opiniões fictícias com «Demonstração». Quando há avaliações reais, só essas aparecem e contam para a média.
 

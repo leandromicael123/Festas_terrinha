@@ -1,6 +1,12 @@
+from math import isfinite
+
+from django.core.files.storage import default_storage
 from rest_framework import serializers
 
 from .models import EdicaoFesta
+
+ANO_MINIMO = 1900
+ANO_MAXIMO = 2200
 
 
 class EdicaoSerializer(serializers.ModelSerializer):
@@ -32,6 +38,12 @@ class EdicaoSerializer(serializers.ModelSerializer):
 
 class ResultadoSerializer(EdicaoSerializer):
     notas = serializers.SerializerMethodField()
+    foto_organizacao = serializers.SerializerMethodField()
+
+    def get_foto_organizacao(self, edicao):
+        if edicao.foto_organizacao:
+            return default_storage.url(edicao.foto_organizacao)
+        return None
 
     def get_notas(self, edicao):
         exemplo = not edicao.reais and bool(edicao.exemplos)
@@ -49,6 +61,7 @@ class ResultadoSerializer(EdicaoSerializer):
     class Meta(EdicaoSerializer.Meta):
         fields = EdicaoSerializer.Meta.fields + (
             "notas",
+            "foto_organizacao",
             "categoria",
             "distrito",
             "concelho",
@@ -64,7 +77,7 @@ class ResultadoSerializer(EdicaoSerializer):
 
 class PesquisaSerializer(serializers.Serializer):
     ano = serializers.IntegerField(
-        min_value=1900, max_value=2200, default=2026
+        min_value=ANO_MINIMO, max_value=ANO_MAXIMO, required=False
     )
     concelho = serializers.CharField(max_length=120, required=False)
     nota = serializers.FloatField(min_value=1, max_value=5, required=False)
@@ -88,6 +101,11 @@ class PesquisaSerializer(serializers.Serializer):
     pagina = serializers.IntegerField(min_value=1, max_value=10000, default=1)
 
     def validate(self, attrs):
+        if "nota" in attrs and not isfinite(attrs["nota"]):
+            raise serializers.ValidationError("Indique uma nota válida.")
+        guardadas = attrs["favoritos"] or "ids" in attrs
+        if not guardadas or "inicio" in attrs or "fim" in attrs:
+            attrs.setdefault("ano", 2026)
         if len(attrs.get("q", "").split()) > 12:
             raise serializers.ValidationError("Indique até 12 palavras.")
         for campo in ("inicio", "fim"):

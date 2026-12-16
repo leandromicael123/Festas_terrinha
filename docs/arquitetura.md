@@ -37,7 +37,11 @@ A [pesquisa de 2026](pesquisa.md) apresenta edições aprovadas. As fotografias 
 
 O caminho `/festas/<id>` abre a edição em curso ou a próxima. Na ausência dessas edições, abre a última aprovada. O caminho `/edicoes/<id>` abre uma edição específica. A galeria agrega as imagens de arquivo documentadas em `frontend/src/galeria.json` e as fotografias de MediaEdicao. O cartaz usa os registos de ItemCartaz e apresenta as horas de Lisboa.
 
-Em «Na minha área», a preferência do perfil tem prioridade. Se não existir uma correspondência, o navegador pede autorização para comparar as coordenadas no dispositivo com os recintos disponíveis. Sugere o concelho do recinto mais próximo num raio aproximado de 20 km. O visitante pode corrigir o concelho antes de aplicar. O servidor recebe apenas os filtros escolhidos.
+Em «Na minha área», a preferência do perfil tem prioridade. Se não existir uma correspondência, o navegador pede autorização para comparar as coordenadas no dispositivo com os recintos disponíveis. Sugere o concelho do recinto mais próximo num raio aproximado de 20 km. Uma escolha manual posterior anula a sugestão em curso. O servidor recebe apenas os filtros escolhidos.
+
+A pesquisa pública abre em 2026. Se o pedido indicar `favoritos=1` ou uma lista de `ids` sem ano nem datas, a API inclui todas as edições aprovadas guardadas. Nos favoritos, um ano escolhido explicitamente fica no endereço mesmo quando é 2026. O navegador aguarda a confirmação da sessão antes de escolher entre os favoritos locais e os da conta.
+
+A [validação dos percursos do Leandro](validacao-leandro.md) documenta as alterações posteriores à integração inicial.
 
 ## Verificação da integração de 14 de dezembro de 2026
 

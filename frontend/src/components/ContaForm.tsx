@@ -1,4 +1,5 @@
 import { EditarPerfil } from "../perfil/EditarPerfil";
+import { AcessoOrganizador } from "./AcessoOrganizador";
 import { Botao } from "./ui/Botao";
 import { useState } from "react";
 import type { useConta } from "../useConta";
@@ -27,12 +28,10 @@ export function ContaForm({ conta, fechar }: { conta: Conta; fechar: () => void 
     {conta.utilizador ? <>
       <p>Sessão iniciada como <strong>{conta.utilizador.username}</strong></p>
       <Botao variante="contorno" onClick={() => abrir(true)}>Editar perfil e interesses</Botao>
-      <a href="/?favoritos=1">Os meus favoritos ({conta.ids.length})</a>
+      <a href="/?favoritos=1">Os meus favoritos{!conta.falhaFavoritos && !conta.ocupado && ` (${conta.ids.length})`}</a>
       {conta.utilizador.admin && <a href="/admin/">Administração</a>}
       {conta.utilizador.organizador ? <a href="/organizador">Área do organizador</a> :
-        conta.utilizador.pendente ? <p>A validação de organizador está pendente.</p> :
-          <Botao variante="texto" onClick={() => conta.pedirValidacao()
-            .catch(() => avisar("Não foi possível pedir a validação."))}>Pedir acesso de organizador</Botao>}
+        <AcessoOrganizador conta={conta} />}
     </> : <>
       {registo && <label>Nome público nas avaliações<input name="nome" maxLength={60} required /></label>}
       <label>Nome de utilizador<input name="username" autoComplete="username" maxLength={150} required /></label>

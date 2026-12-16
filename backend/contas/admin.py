@@ -18,4 +18,6 @@ class Perfis(admin.ModelAdmin):
 
     @admin.action(permissions=["change"], description="Validar organizadores")
     def validar(self, request, queryset):
-        queryset.filter(pediu_validacao=True).update(organizador_validado=True)
+        queryset.filter(pediu_validacao=True).update(
+            organizador_validado=True, pediu_validacao=False
+        )

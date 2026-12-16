@@ -90,7 +90,9 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
         filtros = PesquisaSerializer(data=request.query_params)
         filtros.is_valid(raise_exception=True)
         params = filtros.validated_data
-        base = self.get_queryset().filter(ano=params["ano"])
+        base = self.get_queryset()
+        if "ano" in params:
+            base = base.filter(ano=params["ano"])
         publicas = base
         if params["favoritos"]:
             if not request.user.is_authenticated:

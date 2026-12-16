@@ -1,5 +1,5 @@
 import { Botao } from "./ui/Botao";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { categorias, type Filtros } from "../pesquisa";
 import type { Area } from "../api";
 
@@ -24,7 +24,8 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
   const [nota, avaliar] = useState(atuais.nota);
   const [concelho, selecionar] = useState(atuais.concelho);
   const [info, aviso] = useState("");
-  const meses = mesesDoAno(ano);
+  const pedidoLocal = useRef(0);
+  const meses = ano ? mesesDoAno(ano) : [];
   const [inicio, desde] = useState(atuais.inicio);
   const [fim, ate] = useState(atuais.fim);
   const [distrito, zona] = useState(atuais.distrito);
@@ -32,17 +33,25 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
   const [categoria, escolher] = useState(atuais.categoria);
   const municipios = [...new Set(areas.filter(a => !distrito || distrito === a.festa__distrito)
     .map(a => a.festa__concelho))].sort((a,b) => a.localeCompare(b,"pt-PT"));
+  function cancelarLocalizacao() {
+    pedidoLocal.current++;
+    aviso("");
+  }
   function naArea() {
+    const pedido = ++pedidoLocal.current;
     const perfil = areas.find(a => a.festa__concelho.toLowerCase() === localidade?.toLowerCase());
     const usar = (a: Area) => {
       selecionar(a.festa__concelho); zona("");
       aviso("Selecionámos " + a.festa__concelho + ". Confirma o concelho antes de aplicar.");
     };
     if (perfil) return usar(perfil);
-    const falha = () => aviso("Escolhe o concelho manualmente.");
+    const falha = () => {
+      if (pedido === pedidoLocal.current) aviso("Escolhe o concelho manualmente.");
+    };
     if (!navigator.geolocation) return falha();
     aviso("A localizar…");
     navigator.geolocation.getCurrentPosition(({coords}) => {
+      if (pedido !== pedidoLocal.current) return;
       const km = (a: Area) => Math.hypot((a.latitude-coords.latitude)*111, (a.longitude-coords.longitude)*85);
       const perto = [...areas].sort((a,b) => km(a)-km(b))[0];
       if (perto && km(perto) <= 20) usar(perto);
@@ -62,39 +71,45 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
       </select>
     </label>}
     {!soLocal && <fieldset>
-      <legend>Datas de {ano}</legend>
+      <legend>{ano ? "Datas de " + ano : "Datas"}</legend>
       <div className="atalhos">
         <Botao variante="texto" onClick={() => {
           const hoje = new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Lisbon"});
           mudarAno(hoje.slice(0,4)); desde(hoje); ate(hoje);
         }}>Hoje</Botao>
-        {anos.length > 1 && <select aria-label="Ano" value={ano} onChange={e => {
+        {(atuais.favoritos || anos.length > 1) && <select aria-label="Ano" value={ano} onChange={e => {
+          cancelarLocalizacao();
           mudarAno(e.target.value); desde(""); ate(""); selecionar(""); zona("");
-        }}>{anos.map(a => <option key={a}>{a}</option>)}</select>}
+        }}>
+          {atuais.favoritos && <option value="">Todos os anos</option>}
+          {anos.map(a => <option key={a}>{a}</option>)}
+        </select>}
       </div>
-      <div className="datas">
-        <DataCivil ano={ano} nome="De" valor={inicio} mudar={desde} />
-        <DataCivil ano={ano} nome="Até" valor={fim} mudar={ate} />
-      </div>
-      {invalido && <p role="alert">A data final tem de ser igual ou posterior à inicial.</p>}
-      <label>Mês completo<select value={completo?.valor ?? ""} onChange={e => {
-        const mes = meses.find(m => m.valor === e.target.value);
-        desde(mes?.inicio ?? "");
-        ate(mes?.fim ?? "");
-      }}>
-        <option value="">Escolher mês</option>
-        {meses.map(m => <option key={m.valor} value={m.valor}>{m.nome}</option>)}
-      </select></label>
+      {ano && <>
+        <div className="datas">
+          <DataCivil ano={ano} nome="De" valor={inicio} mudar={desde} />
+          <DataCivil ano={ano} nome="Até" valor={fim} mudar={ate} />
+        </div>
+        {invalido && <p role="alert">A data final tem de ser igual ou posterior à inicial.</p>}
+        <label>Mês completo<select value={completo?.valor ?? ""} onChange={e => {
+          const mes = meses.find(m => m.valor === e.target.value);
+          desde(mes?.inicio ?? "");
+          ate(mes?.fim ?? "");
+        }}>
+          <option value="">Escolher mês</option>
+          {meses.map(m => <option key={m.valor} value={m.valor}>{m.nome}</option>)}
+        </select></label>
+      </>}
     </fieldset>}
     {!soData && <>
       <label>Distrito ou região autónoma
-        <select value={distrito} onChange={e => {zona(e.target.value); selecionar(""); aviso("");}}>
+        <select value={distrito} onChange={e => {cancelarLocalizacao(); zona(e.target.value); selecionar("");}}>
           <option value="">Todo o país</option>
           {distritos.map(d => <option key={d}>{d}</option>)}
         </select>
       </label>
       <div>
-        <label>Concelho<select value={concelho} onChange={e=>{selecionar(e.target.value); aviso("");}}>
+        <label>Concelho<select value={concelho} onChange={e=>{cancelarLocalizacao(); selecionar(e.target.value);}}>
           <option value="">Todos os concelhos</option>
           {municipios.map(m => <option key={m}>{m}</option>)}
         </select></label>
@@ -116,8 +131,9 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
     </>}
     <div className="acoes">
       <Botao variante="texto" onClick={() => {
-        if (!soLocal) { desde(""); ate(""); mudarAno("2026"); }
-        if (!soData) { selecionar(""); zona(""); aviso(""); }
+        cancelarLocalizacao();
+        if (!soLocal) { desde(""); ate(""); mudarAno(atuais.favoritos ? "" : "2026"); }
+        if (!soData) { selecionar(""); zona(""); }
         if (modo === "filtros") { avaliar(""); custo(""); escolher(""); }
       }}>Limpar</Botao>
       <Botao type="submit" variante="principal" disabled={invalido}>{soLocal ? "Aplicar zona" : soData ? "Aplicar datas" : "Aplicar filtros"}</Botao>

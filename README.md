@@ -38,7 +38,9 @@ Em «Entrar», escolher «Criar uma conta» para guardar favoritos e avaliar fes
 
 ## Perfil, calendário e comunidade
 
-Na pesquisa, o botão Calendário identifica os dias com festas e permite abrir a ficha sem perder os filtros. No telemóvel fica junto de Filtros. Para atualizar o concelho e os interesses, abre o menu da conta e escolhe «Editar perfil e interesses». Nesse menu também tens acesso às edições guardadas.
+Na pesquisa, o botão Calendário identifica os dias com festas e permite abrir a ficha sem perder os filtros. No telemóvel fica junto de Filtros. Para atualizar o concelho e os interesses, abre o menu da conta e escolhe «Editar perfil e interesses».
+
+A pesquisa abre no calendário de 2026. Em «Favoritos» aparecem as edições guardadas de todos os anos. Escolhe um ano em «Filtros» para consultar um mês ou um intervalo de datas. A lista, o mapa e o calendário mantêm essa seleção. Se o servidor demorar a confirmar a sessão, a página aguarda antes de mostrar os favoritos.
 
 Na ficha podes partilhar texto e fotografias, comentar, colocar gostos e denunciar conteúdo. As avaliações aceitam notas por aspeto, etiquetas e uma fotografia. O organizador pode responder e gerir o programa em «Cartaz e multimédia».
 
@@ -46,7 +48,9 @@ Se já tiveres uma base do branch mobile ou da comunidade, consulta [como atuali
 
 ## Organização e moderação
 
-Uma conta pode pedir acesso de organizador no registo ou no menu da conta. Para administrar o projeto localmente, criar um administrador com `python manage.py createsuperuser` no ambiente do backend e abrir a [administração Django](http://127.0.0.1:5173/admin/). Na lista de perfis, selecionar os pedidos confirmados e escolher «Validar organizadores». Após a validação, atualizar a página para ver a [área do organizador](http://127.0.0.1:5173/organizador).
+Podes pedir acesso de organizador no registo, no menu da conta ou na [área do organizador](http://127.0.0.1:5173/organizador). Depois da decisão da administração, escolhe «Verificar validação» para atualizar o estado do pedido. Se a ligação falhar, podes tentar novamente.
+
+Para administrar o projeto localmente, cria um administrador com `python manage.py createsuperuser` no ambiente do backend e abre a [administração Django](http://127.0.0.1:5173/admin/). Na lista de perfis, seleciona os pedidos confirmados e escolhe «Validar organizadores».
 
 Cada criação ou alteração de edição precisa de aprovação. Na administração, selecionar a edição e escolher «Aprovar edições». Na lista de denúncias, rever o texto e escolher «Ocultar conteúdo» ou «Manter conteúdo». A [arquitetura](docs/arquitetura.md) descreve as regras de acesso e a pesquisa.
 
@@ -60,7 +64,7 @@ npm run build
 npm test
 ```
 
-Os testes TypeScript iniciam Vite na porta 15173 e Django na 18000 com SQLite em memória. Os testes cobrem pesquisa, datas, filtros, ordenação, falhas de rede, favoritos, registo, sessão, destaques, avaliações, mapa e nove larguras de ecrã. O servidor de teste só deve ser usado localmente.
+Os testes TypeScript iniciam Vite na porta 15173 e Django na 18000 com SQLite em memória. Usam uma cache do Vite separada da aplicação local. Os [percursos do Leandro](docs/validacao-leandro.md) identificam os testes de contas, aprovação, moderação, recomendações e pesquisa. O servidor de teste só deve ser usado localmente.
 
 ## Guias
 

@@ -1,11 +1,14 @@
 import EditorCartaz from "../cartaz/EditorCartaz";
 import EditorMultimedia from "../cartaz/EditorMultimedia";
 import { Botao } from "./ui/Botao";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pedido, type Festa } from "../api";
 import { categorias, datas } from "../pesquisa";
 import type { useConta } from "../useConta";
 import { Dialogo } from "./ui/Dialogo";
+import { AcessoOrganizador } from "./AcessoOrganizador";
+import { DataCivil } from "./ui/DataCivil";
+import { AvisoConta } from "./Festa";
 
 const base = "/api/catalogo/gestao/";
 
@@ -17,6 +20,15 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
   const [erro, avisar] = useState("");
   const [ocupado, bloquear] = useState(false);
   const [versao, atualizar] = useState(0);
+  const [inicio, desde] = useState("");
+  const [fim, ate] = useState("");
+  const mensagemErro = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (erro && mensagemErro.current) {
+      mensagemErro.current.focus({preventScroll: true});
+      mensagemErro.current.scrollIntoView({block: "center"});
+    }
+  }, [erro]);
   useEffect(() => {
     definir(undefined); avisar("");
     if (!conta.utilizador?.organizador) return;
@@ -28,11 +40,14 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
   }, [conta.utilizador,versao]);
   function abrir(item: Festa | null, origem?: Festa) {
     avisar(""); editar(item); escolher(origem);
+    desde(item?.data_inicio ?? ""); ate(item?.data_fim ?? "");
   }
   return <main className="largura gestao" id="resultados">
     <h1>Área do organizador</h1>
-    {!conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar</Botao> :
-      !conta.utilizador.organizador ? <p>É preciso ter a validação de organizador para criar edições.</p> :
+    <AvisoConta conta={conta} />
+    {conta.ocupado && !conta.utilizador ? <p role="status">A carregar conta…</p> :
+      !conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar</Botao> :
+      !conta.utilizador.organizador ? <AcessoOrganizador conta={conta} /> :
       !lista ? erro ? <div role="alert">{erro}
         <Botao variante="texto" onClick={() => atualizar(n=>n+1)}>Tentar novamente</Botao>
       </div> : <p role="status">A carregar edições…</p> : <>
@@ -76,8 +91,9 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
             <label>Descrição<textarea name="descricao" rows={3} /></label>
           </>}
           <div className="datas">
-            <label>Início<input type="date" name="data_inicio" defaultValue={edicao?.data_inicio} required /></label>
-            <label>Fim<input type="date" name="data_fim" defaultValue={edicao?.data_fim} required /></label>
+            <DataCivil nome="Início" campo="data_inicio" valor={inicio} mudar={desde}
+              min="1900-01-01" max="2200-12-31" required />
+            <DataCivil nome="Fim" campo="data_fim" valor={fim} mudar={ate} required />
           </div>
           <label>Recinto<input name="recinto" defaultValue={(edicao ?? anterior)?.recinto} required maxLength={180} /></label>
           <div className="datas">
@@ -86,8 +102,10 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
           </div>
           <label>Preço em euros (0 para entrada livre)<input type="number" step="0.01" min="0" name="preco" defaultValue={edicao?.preco ?? ""} /></label>
           <p>Depois de guardar, a edição fica em análise até ser aprovada.</p>
-          {erro && <p role="alert">{erro}</p>}
-          <Botao type="submit" disabled={ocupado} variante="principal">Enviar para aprovação</Botao>
+          {erro && <p role="alert" tabIndex={-1} ref={mensagemErro}>{erro}</p>}
+          <div className="acoes">
+            <Botao type="submit" disabled={ocupado} variante="principal">Enviar para aprovação</Botao>
+          </div>
         </form>
       </Dialogo>}
     </>}

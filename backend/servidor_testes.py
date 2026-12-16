@@ -2,6 +2,8 @@
 
 import os
 import tempfile
+from datetime import date
+from unittest.mock import patch
 
 import django
 from django.conf import settings
@@ -27,12 +29,17 @@ def main():
         user=gestor, nome_publico="Organização", organizador_validado=True
     )
     get_user_model().objects.create_user("visitante", password="so-para-teste")
-    call_command(
-        "runserver",
-        "127.0.0.1:18000",
-        use_reloader=False,
-        use_threading=False,
+    get_user_model().objects.create_superuser(
+        "admin_teste", password="so-para-teste"
     )
+    # A data das recomendações é fixa apenas neste servidor isolado.
+    with patch("catalogo.gestao.localdate", return_value=date(2026, 12, 16)):
+        call_command(
+            "runserver",
+            "127.0.0.1:18000",
+            use_reloader=False,
+            use_threading=False,
+        )
 
 
 if __name__ == "__main__":

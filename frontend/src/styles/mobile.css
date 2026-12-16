@@ -55,6 +55,7 @@
     border-top: 1px solid var(--linha);
   }
   .navegacao button, .navegacao .conta {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -64,7 +65,7 @@
     padding: 0;
   }
   .navegacao .conta::before { display: none }
-  .navegacao span { display: block; max-width: 100% }
+  .navegacao span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
   .navegacao svg { width: 23px; height: 23px; stroke-width: 1.8 }
   .navegacao :is([aria-current], [aria-pressed=true]) { color: var(--verde); font-weight: 800 }
   .navegacao [aria-current] svg { stroke-width: 2.4 }

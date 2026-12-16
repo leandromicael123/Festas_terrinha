@@ -102,7 +102,11 @@ def resposta_sessao(request):
                 "id": user.pk,
                 "username": user.get_username(),
                 "organizador": bool(perfil and perfil.organizador_validado),
-                "pendente": bool(perfil and perfil.pediu_validacao),
+                "pendente": bool(
+                    perfil
+                    and perfil.pediu_validacao
+                    and not perfil.organizador_validado
+                ),
                 "localidade": perfil.localidade_preferida if perfil else "",
                 "admin": user.is_staff,
             }
@@ -122,8 +126,9 @@ def pedir_validacao(request):
     perfil, _ = PerfilUtilizador.objects.get_or_create(
         user=request.user, defaults={"nome_publico": "Participante"}
     )
-    perfil.pediu_validacao = True
-    perfil.save(update_fields=["pediu_validacao"])
+    if not perfil.organizador_validado and not perfil.pediu_validacao:
+        perfil.pediu_validacao = True
+        perfil.save(update_fields=["pediu_validacao"])
     return resposta_sessao(request)
 
 

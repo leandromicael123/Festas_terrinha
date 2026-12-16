@@ -3,12 +3,13 @@ import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CalendarDays, List, Map as MapaIcone } from "lucide-react";
 import { pedido, pesquisar, type Festa, type Resultados } from "./api";
-import { datas, inicial, lerFiltros, parametros, type Filtros } from "./pesquisa";
+import { datas, favoritosIniciais, inicial, lerFiltros, parametros, type Filtros } from "./pesquisa";
 import { useConta } from "./useConta";
 import { Edicao } from "./components/Edicao";
 import { Organizador } from "./components/Organizador";
 import { BarraFiltros } from "./components/BarraFiltros";
 import { CartaoFesta } from "./components/CartaoFesta";
+import { AvisoConta } from "./components/Festa";
 import { Destaques } from "./components/Destaques";
 import { ContaForm } from "./components/ContaForm";
 import { Dialogo } from "./components/ui/Dialogo";
@@ -57,6 +58,7 @@ function App() {
   const consulta = parametros(f, conta.utilizador ? undefined : conta.ids);
   const favoritas = Boolean(f.favoritos);
   const selecao = favoritas ? conta.ids : null;
+  const aguardarConta = favoritas && (!conta.csrf || conta.falhaFavoritos);
 
   useEffect(() => {
     function voltar() {
@@ -84,14 +86,14 @@ function App() {
   useEffect(() => receber(undefined), [consulta, completa]);
 
   useEffect(() => {
-    if (detalhe || painel) return;
+    if (detalhe || painel || aguardarConta) return;
     const pedido = new AbortController();
     avisar("");
     pesquisar(consulta, pedido.signal, completa)
       .then(valor => { if (!pedido.signal.aborted) receber(valor); })
       .catch(e => { if (!pedido.signal.aborted) avisar(e.message); });
     return () => pedido.abort();
-  }, [consulta, tentativa, detalhe, painel, completa, selecao]);
+  }, [consulta, tentativa, detalhe, painel, completa, selecao, aguardarConta]);
 
   function aplicar(alteracoes: Partial<Filtros>) {
     const novos = { ...f, pagina: "1", ...alteracoes };
@@ -105,16 +107,19 @@ function App() {
   }
 
   function ir(destino: Destino) {
-    const sairFavoritos = destino !== "favoritos" && favoritas;
-    if (destino === "favoritos" || sairFavoritos) {
-      aplicar({ ...inicial, favoritos: destino === "favoritos" && !favoritas ? "1" : "" });
+    if (destino === "favoritos") {
+      if (!favoritas) aplicar(favoritosIniciais);
+      else if (detalhe || mapa || calendario) aplicar({});
+      else aplicar(inicial);
+    } else if (destino === "explorar" && favoritas) {
+      aplicar(inicial);
     } else if (detalhe || painel) aplicar({});
     mudarVista(destino === "mapa" ? "mapa" : "lista");
     window.scrollTo(0, 0);
   }
 
   const data = datas(f.inicio, f.fim);
-  const limpar = () => aplicar({ ...inicial, favoritos: f.favoritos });
+  const limpar = () => aplicar(favoritas ? favoritosIniciais : inicial);
   const nome = conta.utilizador?.username || "Entrar";
   const destaques = sugestoes.length ? sugestoes : dados?.destaques ?? [];
   const paginas = Math.ceil((dados?.total || 0) / 12);
@@ -151,9 +156,10 @@ function App() {
         abrir={() => mostrar("filtros")}
         calendario={calendario} alternar={() => mudarVista(calendario ? "lista" : "calendario")}
         titulo={calendario ? "Calendário" : mapa ? "Mapa" : favoritas ? "Favoritos" : consulta ? "Resultados" : "Festas em " + f.ano} />
-      {conta.erro && <p role="alert">{conta.erro}</p>}
+      <AvisoConta conta={conta} />
       <div id="resultados" tabIndex={-1}>
-        {erro ? <div className="estado" role="alert">
+        {aguardarConta ? !conta.falhaFavoritos && <p role="status">A carregar favoritos…</p> :
+          erro ? <div className="estado" role="alert">
           <p>{erro}</p><Botao variante="principal" onClick={() => repetir(t => t + 1)}>Tentar novamente</Botao>
           <Botao variante="texto" onClick={limpar}>Repor pesquisa</Botao>
         </div> : !dados ? <p role="status">A carregar festas…</p> :
@@ -164,16 +170,17 @@ function App() {
               <Botao variante="principal" onClick={() => aplicar(inicial)}>Explorar festas</Botao>
             </> : <>
               <h2>Não encontrámos festas</h2>
-              <p>Experimenta outra localidade ou escolhe outras datas de {f.ano}.</p>
+              <p>Experimenta outra localidade ou escolhe outras datas{f.ano && " de " + f.ano}.</p>
               <Botao variante="principal" onClick={limpar}>Ver todas</Botao>
             </>}
           </div> : <>
-            <span className="sr" role="status">{dados.total} resultados em {f.ano}</span>
+            <span className="sr" role="status">{dados.total} resultados{f.ano && " em " + f.ano}</span>
             {calendario ? <CalendarioEdicoes edicoes={dados.resultados} aoAbrir={abrir}
               key={consulta} inicio={f.inicio} fim={f.fim} /> :
             mapa ? <Suspense fallback={<p>A abrir o mapa…</p>}><Mapa festas={dados.resultados} abrir={abrir} /></Suspense> :
               <ul className="grelha">
-                {dados.resultados.map(item => <CartaoFesta key={item.id} festa={item} conta={conta} abrir={abrir} />)}
+                {dados.resultados.map(item => <CartaoFesta key={item.id} festa={item} conta={conta}
+                  mostrarAno={favoritas} abrir={abrir} />)}
               </ul>}
             {!completa && paginas > 1 && <div className="paginacao">
               <Botao disabled={pagina === 1} onClick={() => aplicar({ pagina: String(pagina - 1) })}>Anterior</Botao>
@@ -183,7 +190,7 @@ function App() {
           </>}
       </div>
     </main>}
-    <footer className="largura">Festas da Terrinha{!detalhe && !painel && " — Calendário de " + f.ano}</footer>
+    <footer className="largura">Festas da Terrinha{!detalhe && !painel && f.ano && " — Calendário de " + f.ano}</footer>
     {janela && <Dialogo titulo={janela === "conta" ? (conta.utilizador ? "A minha conta" : "Entrar") :
       janela === "datas" ? "Quando?" : janela === "local" ? "Onde?" : "Filtros"} fechar={() => mostrar(null)}>
       {janela === "conta" ? <ContaForm conta={conta} fechar={() => mostrar(null)} /> :

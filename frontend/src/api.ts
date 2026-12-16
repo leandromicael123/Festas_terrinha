@@ -22,6 +22,7 @@ export interface Festa extends EdicaoFesta {
   descricao: string;
   fonte: string;
   capa: string;
+  foto_organizacao: string | null;
   autor_foto: string;
   fonte_foto: string;
   licenca: string;
@@ -64,7 +65,9 @@ export async function pedido<T>(url: string, opcoes: RequestInit = {}): Promise<
   if (!resposta.ok) {
     if (resposta.status === 400 && (url.includes("/registo/") || url.includes("/gestao/"))) {
       const erro = await resposta.json();
-      throw new Error(erro.detail || "Verifica os dados da conta.");
+      throw new Error(erro.detail || (url.includes("/gestao/")
+        ? Object.values(erro).flat().join(" ") || "Verifica os dados da edição."
+        : "Verifica os dados da conta."));
     }
     throw new Error(resposta.status === 401 ? "Verifica o nome de utilizador e a palavra-passe." :
       resposta.status === 400 && url.includes("/pesquisa/") ? "Verifica os filtros e as datas do ano selecionado." :
