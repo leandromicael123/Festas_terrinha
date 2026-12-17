@@ -200,7 +200,7 @@ test("calendário e mapa incluem resultados da segunda página", async ({page}) 
     }
     await route.fulfill({response:resposta,json:{...dados,total:13}});
   });
-  await page.goto("/");
+  await page.goto("/?ano=2026");
   await expect(page.locator(".resultado")).toHaveCount(12);
   await page.getByText("Calendário",{exact:true}).click();
   await expect(page.locator(".agenda-lista")).toContainText("Teste de paginação");

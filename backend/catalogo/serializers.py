@@ -49,7 +49,7 @@ class ResultadoSerializer(EdicaoSerializer):
         return {
             "media": edicao.media_real,
             "total": edicao.reais,
-            "demonstracao": False,
+            "demonstracao": bool(edicao.exemplos),
         }
 
     categoria = serializers.CharField(source="festa.categoria")
@@ -75,6 +75,7 @@ class ResultadoSerializer(EdicaoSerializer):
 
 
 class PesquisaSerializer(serializers.Serializer):
+    todos = serializers.BooleanField(default=False)
     vista = serializers.ChoiceField(
         choices=("lista", "agenda"), default="lista"
     )
@@ -106,7 +107,15 @@ class PesquisaSerializer(serializers.Serializer):
         if "nota" in attrs and not isfinite(attrs["nota"]):
             raise serializers.ValidationError("Indique uma nota válida.")
         guardadas = attrs["favoritos"] or "ids" in attrs
-        if not guardadas or "inicio" in attrs or "fim" in attrs:
+        if attrs["todos"] and any(
+            chave in attrs for chave in ("ano", "inicio", "fim")
+        ):
+            raise serializers.ValidationError("Indique um único período.")
+        if (
+            (not guardadas and not attrs["todos"])
+            or "inicio" in attrs
+            or "fim" in attrs
+        ):
             attrs.setdefault("ano", 2026)
         if len(attrs.get("q", "").split()) > 12:
             raise serializers.ValidationError("Indique até 12 palavras.")

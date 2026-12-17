@@ -10,17 +10,18 @@ type Props = {
   conta: ReturnType<typeof useConta>;
   abrir: (item: Festa, opinioes?: boolean) => void;
   destaque?: boolean;
+  amostra?: boolean;
   mostrarAno?: boolean;
   motivo?: string;
 };
 
-export function CartaoFesta({ festa, conta, abrir, destaque = false, mostrarAno, motivo }: Props) {
+export function CartaoFesta({ festa, conta, abrir, destaque = false, amostra = false, mostrarAno, motivo }: Props) {
   const nome = festa.nome_festa;
   const data = datas(festa.data_inicio, festa.data_fim) + (mostrarAno ? " " + festa.ano : "");
   return <li className="cartao-festa">
-    <Botao className={destaque ? "chamada" : "resultado"} onClick={() => abrir(festa)}>
-      <Foto festa={festa} uso={destaque ? "destaque" : "lista"} />
-      {destaque ? <>
+    <Botao className={amostra ? "amostra" : destaque ? "chamada" : "resultado"} onClick={() => abrir(festa)}>
+      <Foto festa={festa} uso={destaque || amostra ? "destaque" : "lista"} />
+      {destaque || amostra ? <>
         <b>{nome}</b>
         <span className="terra">{festa.localidade}</span>
         {motivo && <span className="motivo">{motivo}</span>}
@@ -32,8 +33,8 @@ export function CartaoFesta({ festa, conta, abrir, destaque = false, mostrarAno,
         <span className="local"><MapPin />{festa.localidade}</span>
       </>}
     </Botao>
-    {(!destaque || festa.notas.total > 0) && <Botao className="ver-opinioes" onClick={() => abrir(festa, true)}
-      aria-label={(destaque ? "Avaliações em destaque de " : "Avaliações de ") + nome}>
+    {((!destaque && !amostra) || festa.notas.total > 0) && <Botao className="ver-opinioes" onClick={() => abrir(festa, true)}
+      aria-label={(amostra ? "Opiniões sobre " : destaque ? "Avaliações em destaque de " : "Avaliações de ") + nome}>
       {festa.notas.total ? <Pontuacao notas={festa.notas} /> :
         <span className="avaliar"><Star size={15} />Avaliar</span>}
     </Botao>}

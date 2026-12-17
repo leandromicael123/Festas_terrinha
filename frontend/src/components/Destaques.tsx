@@ -48,7 +48,7 @@ export function Destaques({ festas, conta, abrir, pessoal, relacionadas, proximo
     <div className="carrossel">
       <span className="posicao" aria-live="polite">{indice} / {festas.length}</span>
       <ul ref={lista} onScroll={limites}>
-        {festas.map(f => <CartaoFesta key={f.id} festa={f} destaque mostrarAno={pessoal || relacionadas} motivo={f.motivo} conta={conta} abrir={abrir} />)}
+        {festas.map(f => <CartaoFesta key={f.id} festa={f} destaque mostrarAno motivo={f.motivo} conta={conta} abrir={abrir} />)}
       </ul>
       {antes && <Botao aria-label={relacionadas ? "Sugestões anteriores" : "Destaques anteriores"} className="seta anterior" onClick={() => mover(-1)}><ChevronLeft /></Botao>}
       {depois && <Botao aria-label={relacionadas ? "Mais sugestões" : "Mais destaques"} className="seta seguinte" onClick={() => mover(1)}><ChevronRight /></Botao>}

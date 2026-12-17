@@ -2,7 +2,7 @@ from io import StringIO
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 
 from catalogo.models import EdicaoFesta
 
@@ -47,9 +47,47 @@ class AvaliacoesTests(TestCase):
         )
         self.assertEqual(self.client.get(self.url).json()["avaliacoes"], [])
         self.assertIsNone(self.edicao.media_estrelas())
-        self.assertEqual(self.client.get(PESQUISA, {"nota": 1}).json()[
-            "total"
-        ], 0)
+        self.assertEqual(
+            self.client.get(PESQUISA, {"nota": 1}).json()["total"], 0
+        )
+
+    @override_settings(DEBUG=True)
+    def test_exemplos_locais_partilham_calculo_e_cartoes(self):
+        dados = self.client.get(self.url).json()
+        self.assertEqual(dados["total"], 2)
+        self.assertEqual(dados["exemplos"], 2)
+        self.assertTrue(all(a["demonstracao"] for a in dados["avaliacoes"]))
+        self.assertAlmostEqual(dados["media_estrelas"], 4.4)
+        self.assertAlmostEqual(self.resumo()["media"], 4.4)
+        self.assertTrue(self.resumo()["demonstracao"])
+        self.assertAlmostEqual(self.edicao.media_estrelas(), 4.4)
+        pesquisa = {"q": "agonia", "nota": 4.5}
+        self.assertEqual(
+            self.client.get(PESQUISA, pesquisa).json()["total"], 0
+        )
+
+    def test_peso_igual_por_aspeto_e_exclusao_de_notas_ocultas(self):
+        for i in range(10):
+            user = get_user_model().objects.create_user(f"notas_{i}")
+            self.edicao.avaliacoes.create(
+                user=user,
+                estrelas_globais=5,
+                musica=4,
+                acessos=1 if i == 0 else None,
+            )
+        self.edicao.avaliacoes.create(
+            user=self.user,
+            estrelas_globais=5,
+            acessos=5,
+            oculto=True,
+        )
+        dados = self.client.get(self.url, {"page": 2}).json()
+        self.assertEqual(dados["total"], 10)
+        self.assertEqual(len(dados["avaliacoes"]), 2)
+        self.assertEqual(dados["media_estrelas"], 2.5)
+        self.assertEqual(self.resumo()["media"], 2.5)
+        self.assertEqual(self.edicao.media_estrelas(), 2.5)
+        self.assertIsNone(dados["aspetos"]["precos"])
 
     def test_media_real_contagem_e_permissoes(self):
         self.client.force_login(self.user)

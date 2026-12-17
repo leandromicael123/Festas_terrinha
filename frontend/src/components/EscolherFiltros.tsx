@@ -20,7 +20,7 @@ export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, loc
 }) {
   const soData = modo === "datas";
   const soLocal = modo === "local";
-  const [ano, mudarAno] = useState(atuais.ano);
+  const [ano, mudarAno] = useState(atuais.ano || (soData ? "2026" : ""));
   const [nota, avaliar] = useState(atuais.nota);
   const [concelho, selecionar] = useState(atuais.concelho);
   const [info, aviso] = useState("");
@@ -89,7 +89,7 @@ export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, loc
           cancelarLocalizacao();
           mudarAno(e.target.value); desde(""); ate(""); selecionar(""); zona("");
         }}>
-          {atuais.favoritos && <option value="">Todos os anos</option>}
+          <option value="">Todos os anos</option>
           {anos.map(a => <option key={a}>{a}</option>)}
         </select>}
       </div>
@@ -132,7 +132,7 @@ export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, loc
     <div className="acoes">
       <Botao variante="texto" onClick={() => {
         cancelarLocalizacao();
-        if (!soLocal) { desde(""); ate(""); mudarAno(atuais.favoritos ? "" : "2026"); }
+        if (!soLocal) { desde(""); ate(""); mudarAno(soData ? "2026" : ""); }
         if (!soData) { selecionar(""); zona(""); }
         if (modo === "filtros") { avaliar(""); custo(""); escolher(""); }
       }}>Limpar</Botao>

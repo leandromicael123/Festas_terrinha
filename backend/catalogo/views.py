@@ -4,12 +4,14 @@ from django.db.models import (
     Exists,
     F,
     Func,
+    Min,
     OuterRef,
     Q,
     Value,
     When,
+    Window,
 )
-from django.db.models.functions import Concat
+from django.db.models.functions import Concat, RowNumber
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from rest_framework.decorators import action
@@ -79,7 +81,33 @@ def filtrar(edicoes, params):
         edicoes = edicoes.filter(preco__gt=0)
     if "ids" in params:
         edicoes = edicoes.filter(pk__in=params["ids"].split(","))
-    return edicoes.order_by(*ORDENS[params["ordem"]], "pk")
+    ordem = ORDENS[params["ordem"]]
+    if params["todos"] and params["ordem"] == "destaques":
+        ordem = ("ano", *ordem)
+    return edicoes.order_by(*ordem, "pk")
+
+
+def por_categoria(publicas):
+    # Uma só edição por festa na amostra, quatro festas por categoria.
+    unicas = (
+        publicas.order_by()
+        .values("festa_id")
+        .annotate(primeira=Min("pk"))
+        .values("primeira")
+    )
+    selecao = (
+        publicas.filter(pk__in=unicas)
+        .annotate(
+            posicao=Window(
+                expression=RowNumber(),
+                partition_by=F("festa__categoria"),
+                order_by=["destaque", "data_inicio", "pk"],
+            ),
+        )
+        .filter(posicao__lte=4)
+        .order_by("festa__categoria", "posicao")
+    )
+    return ResultadoSerializer(com_notas(selecao), many=True).data
 
 
 class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
@@ -109,30 +137,38 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
         inicio = (params["pagina"] - 1) * limite
         pagina = resultados[inicio : inicio + limite]
         areas = list(
-            self.get_queryset().order_by("festa__distrito").values(
+            self.get_queryset()
+            .order_by("festa__distrito")
+            .values(
                 "ano",
                 "festa__concelho",
                 "festa__distrito",
                 "latitude",
                 "longitude",
-            ).distinct()
+            )
+            .distinct()
         )
-        distritos = sorted({
-            a["festa__distrito"] for a in areas
-            if "ano" not in params or a["ano"] == params["ano"]
-        })
+        distritos = sorted(
+            {
+                a["festa__distrito"]
+                for a in areas
+                if "ano" not in params or a["ano"] == params["ano"]
+            }
+        )
         anos = {a["ano"] for a in areas}
         destaques = []
-        if not request.query_params:
+        inicio_site = params["todos"] and not (
+            set(request.query_params) - {"todos"}
+        )
+        if inicio_site or not request.query_params:
             # Em empate, reservar a primeira fila da grelha para a lista.
             primeira_fila = Case(When(destaque__lte=4, then=1), default=0)
             destaques = resultados.alias(
                 interesse=F("reais") + Count("favorito", distinct=True),
-            ).order_by(
-                "-interesse", primeira_fila, "data_inicio", "pk"
-            )[:8]
+            ).order_by("-interesse", primeira_fila, "data_inicio", "pk")[:8]
         return Response(
             {
+                "categorias": por_categoria(publicas) if inicio_site else [],
                 "total": resultados.count(),
                 "distritos": distritos,
                 "anos": sorted({2026, *anos}),

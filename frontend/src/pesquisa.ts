@@ -3,7 +3,7 @@ export const ordens = {
   destaques: "Destaques", data: "Por data", nome: "Nome de A a Z", preco: "Menor preço"
 };
 export const inicial = {
-  q: "", ano:"2026", nota:"", concelho:"", categoria: "", inicio: "", fim: "", distrito: "", entrada: "",
+  q: "", ano:"", nota:"", concelho:"", categoria: "", inicio: "", fim: "", distrito: "", entrada: "",
   ordem: "destaques", favoritos: "", pagina: "1",
 };
 export type Filtros = typeof inicial;
@@ -15,7 +15,7 @@ export function lerFiltros(query: string) {
   for (const chave of Object.keys(inicial) as (keyof Filtros)[]) {
     filtros[chave] = p.get(chave) || inicial[chave];
   }
-  if (!/^\d{4}$/.test(filtros.ano)) filtros.ano = "2026";
+  if (!/^\d{4}$/.test(filtros.ano)) filtros.ano = (filtros.inicio || filtros.fim).slice(0, 4);
   if (!Object.hasOwn(ordens, filtros.ordem)) filtros.ordem = "destaques";
   if (!categorias.includes(filtros.categoria)) filtros.categoria = "";
   if (filtros.favoritos !== "1") filtros.favoritos = "";

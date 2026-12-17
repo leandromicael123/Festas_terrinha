@@ -10,13 +10,21 @@ Neste calendário há poucas dezenas de edições por ano e ainda não há infor
 
 | Decisão do visitante | Aplicação na interface | Como verificar |
 |---|---|---|
-| Explorar sem ter uma festa em mente | A faixa de categorias fica acessível ao descer na lista. O toque, as setas e o teclado permitem chegar às cinco categorias e a «Todas». | A 320 px, avançar e recuar até ver cada nome completo. |
-| Mudar de ideia | A categoria muda sem abrir o diálogo. A ordenação, a data e o concelho preservam-se. O ano e os filtros ativos podem ser removidos. | Mudar de categoria e voltar com o botão do navegador. |
+| Explorar sem ter uma festa em mente | Cada categoria mostra entre duas e quatro festas, se disponíveis, e tem um botão «Ver mais». | A 320 px, abrir uma categoria e regressar ao mesmo ponto. |
+| Mudar de ideia | «Ver mais» abre a categoria escolhida. O painel permite combinar categoria, data e concelho. O ano e os filtros ativos podem ser removidos. | Mudar de categoria e voltar com o botão do navegador. |
 | Comparar festas | Os mesmos componentes mostram fotografia, nome, localidade, data e favorito. Nas recomendações, cada resultado apresenta o principal motivo da seleção. | Abrir uma recomendação, guardar a festa e regressar à pesquisa. |
 | Avaliar a deslocação | A classificação geral apresenta a quantidade de opiniões da edição. As notas opcionais aparecem separadas, com valores e barras na mesma escala. | Uma opinião sem nota de acessos não baixa a média dos acessos. |
 | Decidir quando parar | O carrossel tem até seis opções, sem avanço automático. A lista tem páginas de doze, URL própria e regresso à pesquisa. | Comparar uma visita direta com uma pesquisa seguida de duas fichas. |
 
-Os controlos seguem os princípios de navegação manual e por teclado das [orientações do W3C para carrosséis](https://www.w3.org/WAI/tutorials/carousels/). Em janelas com menos de 461 px de altura a faixa deixa de ficar fixa para libertar área útil.
+Os destaques seguem as [orientações do W3C para carrosséis](https://www.w3.org/WAI/tutorials/carousels/). Em janelas com menos de 461 px de altura os controlos de pesquisa deixam de ficar fixos para libertar área útil.
+
+## Carregamento progressivo
+
+A primeira resposta inclui os destaques, as seleções por categoria e as primeiras doze edições da lista completa. O atalho «Todas as festas» evita percorrer as cinco categorias a cada visita. Cada seleção apresenta uma única edição de cada festa e o ano aparece junto à data.
+
+A [API Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) avisa quando o fim da lista está a menos de 480 px da área visível. A aplicação pede então a página seguinte, permitindo que o navegador determine o momento adequado sem medir posições em cada movimento. A API entrega [páginas numeradas](https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading) com desempate por identificador. O componente aceita apenas um pedido de cada vez e elimina identificadores já presentes.
+
+O botão «Carregar mais festas» permite continuar com o teclado ou sem o observador. Se o pedido falhar, a lista mantém os resultados e oferece «Tentar novamente». Mudar a pesquisa cancela o pedido anterior com [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort). Ao abrir uma ficha guardam-se a página e a posição no histórico do navegador. Ao voltar, a lista recupera as páginas necessárias antes de repor a posição. Os [testes em TypeScript](../frontend/tests/scroll.spec.ts) exercitam estes percursos.
 
 ## Como a ficha escolhe seis alternativas
 

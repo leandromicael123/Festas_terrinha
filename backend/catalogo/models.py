@@ -2,6 +2,8 @@ from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
+from comunidade.notas import classificar, visiveis
+
 
 class Festa(models.Model):
     nome = models.CharField(max_length=160)
@@ -78,12 +80,14 @@ class EdicaoFesta(models.Model):
         return f"{self.festa} ({self.ano})"
 
     def notas_visiveis(self):
-        return self.avaliacoes.filter(oculto=False, demonstracao=False)
+        return self.avaliacoes.filter(visiveis())
 
     def media_estrelas(self):
-        return self.notas_visiveis().aggregate(
-            media=models.Avg("estrelas_globais")
-        )["media"]
+        return (
+            classificar(EdicaoFesta.objects.filter(pk=self.pk))
+            .get()
+            .media_real
+        )
 
 
 class ItemCartaz(models.Model):

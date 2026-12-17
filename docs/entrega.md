@@ -6,7 +6,7 @@ Guia para a apresentação de 17 de dezembro de 2026 no ramo `codex/integracao-f
 
 Extrair o pacote numa pasta nova. Com o Docker em execução, abrir um terminal nessa pasta e executar `docker compose up -d --build`. Quando o Django estiver disponível, abrir [a pesquisa](http://127.0.0.1:5173/). O [README](../README.md) descreve a instalação direta com Python e Node.
 
-O pacote inclui o código, as migrações, os dados de arquivo em `backend/db.sqlite3`, as fotografias e uma pasta de capturas em `docs/capturas`. O catálogo inicial tem 12 edições de 2026, 45 atividades com horário nesse ano e 81 edições de 2027 com 243 atividades, das quais 158 têm hora publicada. A única conta inicial pertence ao arquivo e está inativa. Criar os participantes na interface. Para administrar a instalação local, executar `docker compose exec backend python manage.py createsuperuser`.
+O pacote inclui o código, as migrações, os dados de arquivo em `backend/db.sqlite3`, as fotografias e uma pasta de capturas em `docs/capturas`. O catálogo inicial tem 12 edições de 2026, 45 atividades com horário nesse ano e 81 edições de 2027 com 243 atividades, das quais 158 têm hora publicada. A única conta da base incluída no ZIP pertence ao arquivo e está inativa. No arranque local, o Docker acrescenta 34 avaliações de exemplo com autores inativos. Criar os participantes na interface. Para administrar a instalação local, executar `docker compose exec backend python manage.py createsuperuser`.
 
 ## Percurso para apresentar em aula
 
@@ -14,7 +14,8 @@ O pacote inclui o código, as migrações, os dados de arquivo em `backend/db.sq
 |---|---|---|
 | 13 | Pesquisar [augusto canario](http://127.0.0.1:5173/?q=augusto%20canario) sem acentos. Abrir a Romaria d’Agonia e expandir o cartaz. | Uma festa em Viana do Castelo. O concerto de Augusto Canário & Amigos aparece a 19 de agosto às 22h, entre sete horários com fonte. |
 | 13 | Voltar ao início, abrir «Ver 2027» e filtrar pelo Funchal. Consultar a edição de 2026 na ficha. | Aparecem apenas os concelhos com edições desse ano. Os preços e o programa de 2026 ficam na respetiva edição. |
-| 13 | Percorrer as categorias sem abrir o diálogo de filtros. Abrir «Festivais» e seguir uma das sugestões da ficha. | Cada recomendação explica a semelhança. «Voltar à pesquisa» recupera o filtro anterior. |
+| 13 | Na secção «Festivais», escolher «Ver mais». Abrir uma festa e seguir uma sugestão da ficha. | Cada recomendação explica a semelhança. «Voltar à pesquisa» recupera o filtro anterior. |
+| 13 | Voltar ao início, escolher «Todas as festas» e descer até à última edição. Abrir a ficha e voltar. | O catálogo cresce em grupos de doze. Ao regressar, a última edição continua visível. |
 | 13 | Escolher 2027, procurar «Paris Paloma» e abrir o NOS Alive. | A ficha mostra o dia da atuação e «Hora por anunciar». |
 | 13 | Escolher agosto de 2026. Alternar entre a lista, o mapa e o calendário. Testar uma pesquisa sem correspondência e limpar os filtros. | A data mantém-se nas três vistas. O estado vazio permite regressar à pesquisa. Se a localização for recusada, pode escolher-se o concelho manualmente. |
 | 05 e 08 | Criar uma conta, guardar uma festa, escolher interesses e voltar a entrar. | O favorito persiste. As sugestões só incluem edições futuras aprovadas. Uma conta sem histórico recebe sugestões por data. |
@@ -31,8 +32,8 @@ O [calendário de 2026](../backend/catalogo/calendario2026.json) guarda as fonte
 
 | Área | Evidência |
 |---|---|
-| Django | 76 testes passaram. `makemigrations --check --dry-run` não encontrou alterações. O Ruff verificou os ficheiros Python alterados com E, F e I e 79 caracteres por linha. |
-| React | `npm run build` passou. O Vite ignorou duas diretivas `use client` de `lucide-react`. A suite de 64 testes TypeScript em Chromium inclui a recuperação de falhas de ligação e de respostas inválidas. |
+| Django | 79 testes passaram. `makemigrations --check --dry-run` não encontrou alterações. O Ruff verificou os ficheiros Python alterados com E, F e I e 79 caracteres por linha. |
+| React | `npm run build` passou. O Vite ignorou duas diretivas `use client` de `lucide-react`. A suite de 69 testes TypeScript em Chromium inclui o carregamento progressivo, as edições no mesmo local e a recuperação de falhas de ligação e de respostas inválidas. |
 | Navegadores | Pesquisa por artista, filtros, ficha e expansão do programa em Chromium, WebKit e Firefox. Revisão em janelas de 320, 390, 1366 e 1440 px. As capturas do pacote usam Chromium a 390 e 1366 px. |
 | Imagens | Na primeira abertura local a 390 × 844 em Chromium, as respostas WebP passaram de cerca de 2,22 MB para 258 kB. O valor varia com o navegador, o ecrã, a cache e os destaques. |
 | APIs | `python manage.py carregar_programas --online --simular` confirmou os horários nas duas fontes. Repetir a importação na base preenchida apresentou zero inserções. |
@@ -45,4 +46,4 @@ Ainda falta testar em equipamentos físicos. Num Android e num iPhone, verificar
 
 Na raiz do repositório, com as dependências do backend instaladas e o ambiente Python ativo, executar `python scripts/preparar_entrega.py`. O programa usa o último commit local e gera `output/Festas-da-Terrinha.zip` com uma base nova. A opção `--capturas` inclui as catorze imagens previamente revistas em `output/playwright/entrega-chromium-*.png`. O ZIP de código descarregado pelo GitHub não inclui a base gerada pelo script.
 
-Ao extrair, confirmar que `docker compose exec backend python manage.py migrate --check` termina sem erros. A [consulta inicial](http://127.0.0.1:5173/api/catalogo/edicoes/pesquisa/) deve devolver 12 resultados e a [consulta de 2027](http://127.0.0.1:5173/api/catalogo/edicoes/pesquisa/?ano=2027) deve indicar 81 antes de novas atualizações da agenda. Reiniciar o backend e confirmar que os totais se mantêm.
+Ao extrair, confirmar que `docker compose exec backend python manage.py migrate --check` termina sem erros. A [consulta inicial](http://127.0.0.1:5173/api/catalogo/edicoes/pesquisa/?todos=1) deve indicar 93 edições, com 12 resultados na primeira página, e 20 sugestões distribuídas pelas cinco categorias e a [consulta de 2027](http://127.0.0.1:5173/api/catalogo/edicoes/pesquisa/?ano=2027) deve indicar 81 antes de novas atualizações da agenda. Reiniciar o backend e confirmar que os totais se mantêm.

@@ -1,48 +1,3 @@
-/* Pesquisa */
-.ferramentas {
-  position: sticky;
-  top: 0;
-  background: var(--branco);
-  z-index: 6;
-}
-.seletor-categorias { min-width: 0; position: relative; flex: 1 }
-.seletor-categorias .categorias {
-  position: relative;
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-padding-inline: var(--toque);
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.categorias button { scroll-snap-align: start }
-.categorias button[data-parcial] { opacity: 0; pointer-events: none }
-.seletor-categorias > button {
-  position: absolute;
-  z-index: 1;
-  background: var(--branco);
-  top: 0;
-  height: 100%;
-  width: var(--toque);
-  color: var(--verde);
-  display: grid;
-  place-items: center;
-}
-.avancar { right: 0; border-left: 1px solid var(--linha) }
-.recuar { left: 0; border-right: 1px solid var(--linha) }
-#resultados { scroll-margin-top: 80px }
-@media (max-width: 980px) {
-  .ferramentas { display: block }
-  .seletor-categorias .categorias { gap: 22px; font-size: 16px; border-bottom: 1px solid var(--linha) }
-  .categorias button { padding: 0 2px; min-height: 46px }
-  .controlos { padding-block: 4px }
-  #resultados { scroll-margin-top: 112px }
-}
-@media (max-height: 460px) {
-  .ferramentas { position: static }
-}
-
 /* Ficha */
 .arquivo { display: block; margin-top: 7px; color: var(--texto) }
 .programa-festa .original { display: inline-flex; align-items: center; min-height: var(--toque); color: var(--verde); font-weight: 650 }
@@ -89,8 +44,6 @@
 .escala-nota, .escala-nota > div { height: 9px; border-radius: 5px }
 .escala-nota { background: var(--linha) }
 .escala-nota > div { background: #19805b }
-.exemplo-notas > p { font-size: 14px; font-weight: 650; color: var(--verde); margin-bottom: 18px }
-.opinioes > .limpar { display: block; color: var(--verde); margin: 6px 0 }
 .opinioes > .linha-nota { margin-bottom: 12px }
 @media (max-width: 420px) {
   .nota-geral { padding: 9px 6px }

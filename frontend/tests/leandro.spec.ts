@@ -140,14 +140,14 @@ for (const width of [390, 1440]) {
       await expect(nomes).toHaveText([...confirmadas, `Feira próxima ${width}`, `Romaria seguinte ${width}`]);
       await page.getByLabel(`sugestoes_${width}`, {exact: true}).click();
       await page.getByText("Editar perfil e interesses").click();
-      await page.getByLabel("Romarias", {exact: true}).check();
+      await page.getByRole("checkbox", {name: "Romarias", exact: true}).check();
       await page.getByText("Guardar perfil").click();
       await expect(page.getByText("Perfil guardado")).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(nomes).toHaveText([`Romaria seguinte ${width}`, ...confirmadas, `Feira próxima ${width}`]);
       await rever(page, `sugestoes-${width}`);
-      await page.getByLabel(/Guardar nos favoritos.*Romaria seguinte/).click();
-      await expect(page.getByLabel(/Retirar dos favoritos.*Romaria seguinte/)).toBeVisible();
+      await page.locator(".destaques").getByLabel(/Guardar nos favoritos.*Romaria seguinte/).click();
+      await expect(page.locator(".destaques").getByLabel(/Retirar dos favoritos.*Romaria seguinte/)).toBeVisible();
       await page.locator(".grelha").getByLabel(/Guardar nos favoritos.*Agonia/).click();
       await expect(page.locator(".grelha").getByLabel(/Retirar dos favoritos.*Agonia/)).toBeVisible();
       await page.getByRole("button", {name: "Favoritos", exact: true}).click();

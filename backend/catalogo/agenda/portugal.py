@@ -72,7 +72,7 @@ def categoria(nome, classes):
         return "Romarias"
     if re.search(r"queijo|porco|laranja|fumeiro|sabores", titulo):
         return "Gastronomia"
-    if "tipo-feira" in classes or "feira" in titulo or "facit" in titulo:
+    if "tipo-feira" in classes or re.match(r"(feira|facit)\b", titulo):
         return "Feiras"
     if "festival" in titulo or "queima das fitas" in titulo:
         return "Festivais"

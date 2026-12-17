@@ -18,7 +18,7 @@ Django ouve por defeito em **http://127.0.0.1:8000**. Se a porta estiver reserva
 | Método | Caminho | Resultado |
 |---|---|---|
 | GET | `/api/catalogo/edicoes/` | Lista pública de edições aprovadas, ordenadas por data e id. |
-| GET | `/api/catalogo/edicoes/pesquisa/` | Calendário de 2026 por defeito, ano, filtros, áreas por ano, total e 12 resultados por página. Com `vista=agenda`, até 120. |
+| GET | `/api/catalogo/edicoes/pesquisa/` | Sem parâmetros, consulta 2026. A página inicial usa `?todos=1` para receber todos os anos, destaques e até quatro festas por categoria. Não se pode combinar `todos=1` com um ano ou intervalo. A lista tem até 12 resultados por página. Com `vista=agenda`, até 120. |
 | POST | `/api/contas/registo/` | Cria a conta com username, password e nome público no campo nome. Inicia sessão e devolve o novo token CSRF. |
 | GET | `/api/catalogo/edicoes/<id>/avaliacoes/` | Opiniões públicas, oito por página, e a do próprio utilizador autenticado. |
 | PUT, DELETE | `/api/catalogo/edicoes/<id>/avaliacoes/` | Guarda ou remove a opinião da conta com sessão ativa. PUT recebe estrelas_globais de 1 a 5 e comentario até 1000 caracteres, que pode ficar vazio. |
@@ -82,7 +82,7 @@ A pesquisa automática é feita através das APIs REST do WordPress. O [cliente 
 
 As duas últimas integrações tratam esses eventos específicos. As duas primeiras descobrem novos identificadores de festas. A lista de municípios da [GeoAPI de Portugal](https://geoapi.pt/) permite normalizar nomes. Os resultados da rede dependem dos campos publicados e da estrutura das páginas. Rever alterações de formato, novos cruzamentos e cancelamentos. Um programa mais curto ou a falta de um cartaz previamente recolhido requer revisão. A ausência de uma festa na API não a apaga.
 
-A chave externa identifica a origem e o ano. Uma assinatura dos dados importados protege correções locais. Edições ocultadas, transferidas ou já existentes na mesma festa mantêm a decisão local. A ficha de uma edição aprovada inclui `cartaz_url`, `cartaz` e até seis `semelhantes`. Cada sugestão contém o motivo da seleção. A resposta das avaliações inclui `total`, `media_estrelas` e as médias por aspeto calculadas sobre todas as páginas visíveis.
+A chave externa identifica a origem e o ano. Uma assinatura dos dados importados protege correções locais. Edições ocultadas, transferidas ou já existentes na mesma festa mantêm a decisão local. A ficha de uma edição aprovada inclui `cartaz_url`, `cartaz` e até seis `semelhantes`. Cada sugestão contém o motivo da seleção. A resposta das avaliações inclui `total`, `exemplos`, `media_estrelas` e as médias por aspeto calculadas sobre todas as páginas visíveis. A média da edição é a média aritmética dos aspetos com respostas. Se todos estiverem vazios, usa-se a média das estrelas globais. Em produção (`DEBUG=False`), a API exclui os exemplos mesmo que já constem na base.
 
 ## Horários e fotografias
 

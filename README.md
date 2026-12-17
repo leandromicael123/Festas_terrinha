@@ -1,6 +1,6 @@
 # Festas da Terrinha
 
-Pesquisa de festas e romarias em Portugal por localidade, data, categoria e artista. A página inicial apresenta o arquivo de 2026 com 12 edições e 45 horários. Em [«Ver 2027»](http://127.0.0.1:5173/?ano=2027) estão 81 edições dos 18 distritos e das duas regiões autónomas na recolha de 17 de dezembro de 2026. A agenda inclui 26 ligações para cartazes e 243 atividades, 158 com hora publicada.
+Pesquisa de festas e romarias em Portugal por localidade, data, categoria e artista. A página inicial reúne 93 edições. Cada uma das cinco categorias apresenta até quatro festas e dá acesso aos restantes resultados em «Ver mais». A lista completa carrega mais 12 edições de cada vez. O arquivo de 2026 inclui 12 edições e 45 horários. Em [«Ver 2027»](http://127.0.0.1:5173/?ano=2027) estão 81 edições dos 18 distritos e das duas regiões autónomas na recolha de 17 de dezembro de 2026. A agenda inclui 26 ligações para cartazes e 243 atividades, 158 com hora publicada.
 
 ## Arranque com Docker
 
@@ -19,6 +19,7 @@ python manage.py migrate
 python manage.py carregar_2026
 python manage.py carregar_programas
 python manage.py sincronizar_agenda --arquivo
+python manage.py carregar_avaliacoes_demo
 python manage.py runserver 127.0.0.1:8001
 ```
 
@@ -33,11 +34,11 @@ npm run dev -- --host 127.0.0.1
 
 Abrir [a pesquisa](http://127.0.0.1:5173/) ou [os resultados de junho](http://127.0.0.1:5173/?inicio=2026-06-01&fim=2026-06-30). A porta 8001 evita a reserva de portas do Windows neste computador. Para a porta padrão 8000, usar `python manage.py runserver` e omitir a variável BACKEND_URL. Em Linux ou macOS ativar o ambiente com `source .venv/bin/activate` e usar `export BACKEND_URL=http://127.0.0.1:8001`.
 
-A base de trabalho fica em `backend/db.sqlite3`. As importações preservam os registos e decisões de moderação existentes. Só as opiniões de participantes visíveis contam para as médias. A instalação inicial não inclui avaliações.
+A base de trabalho fica em `backend/db.sqlite3`. As importações preservam os registos e decisões de moderação existentes. Em produção, só as opiniões visíveis de participantes contam para as médias. A média da edição dá o mesmo peso a cada aspeto com respostas. Se todos os aspetos estiverem sem resposta, usa-se a média das notas globais.
 
 O serviço `agenda` do Docker consulta as quatro fontes de 2027 no arranque e depois de 24 em 24 horas. Para o mesmo efeito na instalação local, executar `python manage.py sincronizar_agenda --continuo` num terceiro terminal com o ambiente Python ativo em `backend/`. Para atualizar uma vez, omitir `--continuo`. O modo `--arquivo` preenche lacunas a partir da última recolha incluída no projeto.
 
-As sugestões na ficha usam a proximidade entre datas e locais, a categoria e os artistas. Em desenvolvimento, «Ver exemplo de avaliações» permite ver três opiniões fictícias quando a ficha ainda não tem avaliações. A pré-visualização não envia dados à API e fica fora da compilação de produção.
+As sugestões na ficha usam a proximidade entre datas e locais, a categoria e os artistas. Em desenvolvimento, o comando opcional `carregar_avaliacoes_demo` fornece opiniões de exemplo na mesma lista e nas médias. O resumo identifica a sua presença. O Docker local executa esse comando no arranque. Com `DEBUG=False`, a API exclui os exemplos das avaliações, das classificações e dos filtros.
 
 Para conferir os dados com as APIs de Viana do Castelo e Barcelos, executar `python manage.py carregar_programas --online --simular`. A [documentação das fontes](backend/docs/arranque.md) explica o que é verificado e como importar. A consulta do site usa a base local.
 
@@ -47,7 +48,7 @@ Em «Entrar», escolher «Criar uma conta» para guardar favoritos e avaliar fes
 
 Na pesquisa, o botão Calendário identifica os dias com festas e permite abrir a ficha sem perder os filtros. No telemóvel fica junto de Filtros. Para atualizar o concelho e os interesses, abre o menu da conta e escolhe «Editar perfil e interesses».
 
-A pesquisa abre no calendário de 2026. Em «Favoritos» aparecem as edições guardadas de todos os anos. Escolhe um ano em «Filtros» para consultar um mês ou um intervalo de datas. A lista, o mapa e o calendário mantêm essa seleção. Se o servidor demorar a confirmar a sessão, a página aguarda antes de mostrar os favoritos.
+A pesquisa começa com todos os anos. Em «Favoritos» aparecem as edições guardadas de todos os anos. Escolhe um ano em «Filtros» para consultar um mês ou um intervalo de datas. A lista, o mapa e o calendário mantêm essa seleção. Se o servidor demorar a confirmar a sessão, a página aguarda antes de mostrar os favoritos.
 
 Na ficha podes partilhar texto e fotografias, comentar, colocar gostos e denunciar conteúdo. As avaliações aceitam notas por aspeto, etiquetas e uma fotografia. O organizador pode responder e gerir o programa em «Cartaz e multimédia».
 

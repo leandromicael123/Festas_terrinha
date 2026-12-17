@@ -1,5 +1,5 @@
 from django.db import IntegrityError, transaction
-from django.db.models import Avg, Count, Exists, OuterRef, Prefetch, Q
+from django.db.models import Count, Exists, OuterRef, Prefetch
 from django.shortcuts import get_object_or_404
 from django.views.decorators.cache import never_cache
 from rest_framework import serializers
@@ -11,9 +11,8 @@ from rest_framework.response import Response
 from catalogo.models import EdicaoFesta, MediaEdicao
 
 from .models import Avaliacao, ComentarioPost, Denuncia, LikePost, Post
+from .notas import ASPETOS, classificar
 from .serializers import ETIQUETAS, AvaliacaoSerializer
-
-ASPETOS = ("musica", "gastronomia", "precos", "organizacao", "acessos")
 
 
 def com_notas(edicoes):
@@ -22,11 +21,8 @@ def com_notas(edicoes):
         .exclude(fotografia="")
         .order_by("pk")
     )
-    real = Q(avaliacoes__oculto=False, avaliacoes__demonstracao=False)
-    return edicoes.annotate(
+    return classificar(edicoes).annotate(
         foto_organizacao=fotos.values("fotografia")[:1],
-        reais=Count("avaliacoes", filter=real, distinct=True),
-        media_real=Avg("avaliacoes__estrelas_globais", filter=real),
     )
 
 
@@ -68,7 +64,9 @@ def guardar_nota(request, edicao):
 @api_view(["GET", "POST", "PUT", "DELETE"])
 @permission_classes([IsAuthenticatedOrReadOnly])
 def avaliacoes(request, pk):
-    edicao = get_object_or_404(EdicaoFesta, pk=pk, aprovada=True)
+    edicao = get_object_or_404(
+        classificar(EdicaoFesta.objects.all()), pk=pk, aprovada=True
+    )
     user = request.user
     if request.method == "DELETE":
         edicao.avaliacoes.filter(
@@ -78,11 +76,7 @@ def avaliacoes(request, pk):
     if request.method != "GET":
         return guardar_nota(request, edicao)
     notas = edicao.notas_visiveis().select_related("user__perfil")
-    medias = notas.aggregate(
-        global_=Avg("estrelas_globais"),
-        **{campo: Avg(campo) for campo in ASPETOS},
-    )
-    global_ = medias.pop("global_")
+    medias = {c: getattr(edicao, "media_" + c) for c in ASPETOS}
     minha = None
     if user.is_authenticated:
         minha = notas.filter(user=user).first()
@@ -96,7 +90,8 @@ def avaliacoes(request, pk):
         {
             "aspetos": medias,
             "medias_aspetos": medias,
-            "media_estrelas": global_,
+            "media_estrelas": edicao.media_real,
+            "exemplos": edicao.exemplos,
             "total": paginador.page.paginator.count,
             "etiquetas_possiveis": ETIQUETAS,
             "minha": apresentar(minha, user) if minha else None,

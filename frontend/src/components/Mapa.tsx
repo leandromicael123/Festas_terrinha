@@ -36,7 +36,7 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
       const ponto = L.latLng(f.latitude, f.longitude);
       limites.extend(ponto);
       const icone = L.divIcon({ className: "marcador", html: String(i + 1), iconSize: [30, 30] });
-      return L.marker(ponto, { title: f.nome_festa, icon: icone })
+      return L.marker(ponto, { title: `${f.nome_festa} ${f.ano}`, icon: icone })
         .on("click", () => abrir(f));
     });
     grupo.addLayers(marcadores);

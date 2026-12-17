@@ -1460,7 +1460,7 @@
     "cartaz_url": "",
     "data_inicio": "2027-07-23",
     "data_fim": "2027-07-27",
-    "categoria": "Feiras",
+    "categoria": "Festas populares",
     "programa": [],
     "localidade": "Rio Meão",
     "concelho": "Santa Maria da Feira",
@@ -2072,7 +2072,7 @@
     "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/cartaz-festa-das-fogaceiras-2027.jpg",
     "data_inicio": "2027-01-20",
     "data_fim": "2027-01-20",
-    "categoria": "Feiras",
+    "categoria": "Festas populares",
     "programa": [
       {
         "dia": "2027-01-08",
@@ -2459,7 +2459,7 @@
     "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2025/12/Bom-Festival-2027.webp",
     "data_inicio": "2027-07-18",
     "data_fim": "2027-07-25",
-    "categoria": "Feiras",
+    "categoria": "Festivais",
     "programa": [],
     "localidade": "Albufeira de Idanha-a-Nova",
     "concelho": "Idanha-a-nova",

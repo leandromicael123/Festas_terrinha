@@ -20,7 +20,7 @@ export function AvisoConta({ conta }: { conta: Conta }) {
 export const media = new Intl.NumberFormat("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export function Pontuacao({ notas }: { notas: Notas }) {
-  return <span className="pontuacao">
+  return <span className="pontuacao" title={notas.demonstracao ? "Inclui avaliações de exemplo" : undefined}>
     <Star size={16} aria-hidden="true" fill={notas.total ? "currentColor" : "none"} />
     {notas.media === null ? "Sem avaliações" : <>
       <b>{media.format(notas.media)}</b> ({notas.total})

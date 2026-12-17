@@ -1,74 +1,35 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { Festa } from "../api";
 import { categorias } from "../pesquisa";
+import type { useConta } from "../useConta";
+import { CartaoFesta } from "./CartaoFesta";
 import { Botao } from "./ui/Botao";
+import { ArrowRight } from "lucide-react";
 
-export function Categorias({ valor, escolher }: { valor: string; escolher: (nome: string) => void }) {
-  const lista = useRef<HTMLDivElement>(null);
-  const [antes, anterior] = useState(false);
-  const [depois, seguinte] = useState(false);
+type Props = {
+  festas: Festa[];
+  conta: ReturnType<typeof useConta>;
+  abrir: (item: Festa, opinioes?: boolean) => void;
+  escolher: (nome: string) => void;
+};
 
-  function limites() {
-    const el = lista.current!;
-    const esquerda = el.scrollLeft > 1;
-    const direita = el.scrollWidth - el.clientWidth - el.scrollLeft > 1;
-    anterior(esquerda);
-    seguinte(direita);
-    const margem = parseFloat(getComputedStyle(el).scrollPaddingLeft);
-    const inicio = el.scrollLeft + (esquerda ? margem : 0);
-    const fim = el.scrollLeft + el.clientWidth - (direita ? margem : 0);
-    for (const botao of el.querySelectorAll("button")) {
-      const x = botao.offsetLeft;
-      botao.toggleAttribute("data-parcial", x < inicio - 1 || x + botao.offsetWidth > fim + 1);
-    }
-  }
-
-  useLayoutEffect(() => {
-    const el = lista.current!;
-    const atual = el.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (atual) {
-      const margem = (el.clientWidth - atual.offsetWidth) / 2;
-      el.scrollLeft = atual.offsetLeft - margem;
-    }
-    const observer = new ResizeObserver(limites);
-    observer.observe(el);
-    for (const filho of el.children) observer.observe(filho);
-    limites();
-    return () => observer.disconnect();
-  }, [valor]);
-
-  function revelar(botao: HTMLButtonElement, recuar = false) {
-    const el = lista.current!;
-    const margem = parseFloat(getComputedStyle(el).scrollPaddingLeft);
-    let primeiro = botao;
-    if (recuar) {
-      const fim = botao.offsetLeft + botao.offsetWidth;
-      while (primeiro.previousElementSibling instanceof HTMLButtonElement &&
-        fim - primeiro.previousElementSibling.offsetLeft <= el.clientWidth - margem * 2) {
-        primeiro = primeiro.previousElementSibling;
-      }
-    }
-    el.scrollLeft = primeiro.offsetLeft - margem;
-    limites();
-  }
-
-  function percorrer(recuar: boolean, teclado: boolean) {
-    const botoes = Array.from(lista.current!.querySelectorAll("button"));
-    if (recuar) botoes.reverse();
-    const visivel = botoes.findIndex(b => !b.hasAttribute("data-parcial"));
-    const alvo = botoes.slice(visivel + 1).find(b => b.hasAttribute("data-parcial"));
-    if (!alvo) return;
-    revelar(alvo, recuar);
-    if (teclado) alvo.focus({ preventScroll: true });
-  }
-
-  return <div className="seletor-categorias">
-    {antes && <Botao aria-label="Categorias anteriores" className="recuar" onClick={e => percorrer(true, !e.detail)}><ChevronLeft /></Botao>}
-    <div className="categorias" ref={lista} onScroll={limites} role="group" aria-label="Categorias">
-      {["", ...categorias].map(c => <Botao key={c} aria-pressed={valor === c}
-        onFocus={e => { if (e.currentTarget.hasAttribute("data-parcial")) revelar(e.currentTarget); }}
-        onClick={() => escolher(c)}>{c || "Todas"}</Botao>)}
-    </div>
-    {depois && <Botao aria-label="Mais categorias" className="avancar" onClick={e => percorrer(false, !e.detail)}><ChevronRight /></Botao>}
+export function Categorias({ festas, conta, abrir, escolher }: Props) {
+  return <div className="colecoes">
+    {categorias.map((nome, i) => {
+      const grupo = festas.filter(f => f.categoria === nome);
+      if (!grupo.length) return null;
+      const titulo = "categoria-" + i;
+      return <section key={nome} aria-labelledby={titulo}>
+        <div className="titulo-colecao">
+          <h2 id={titulo}>{nome}</h2>
+          <Botao variante="texto" aria-label={"Ver mais em " + nome} onClick={() => escolher(nome)}>
+            Ver mais <ArrowRight size={17} aria-hidden="true" />
+          </Botao>
+        </div>
+        <ul className="amostras">
+          {grupo.map(festa => <CartaoFesta key={festa.id} festa={festa} amostra
+            mostrarAno conta={conta} abrir={abrir} />)}
+        </ul>
+      </section>;
+    })}
   </div>;
 }

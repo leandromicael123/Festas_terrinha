@@ -1,0 +1,117 @@
+.pesquisa-festas .ferramentas {
+  position: sticky;
+  top: 0;
+  background: var(--branco);
+  z-index: 6;
+  padding-block: 4px 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--linha);
+}
+.controlos { width: 100%; justify-content: flex-end; padding-top: 0 }
+.salto-lista {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  margin-right: auto;
+  color: var(--verde);
+  text-decoration: none;
+  gap: 6px;
+  font-weight: 700;
+}
+.salto-lista:hover { text-decoration: underline }
+.ativos { padding-top: 0 }
+.ativos .categoria-ativa { display: inline-flex; gap: 6px }
+.colecoes section, .pesquisa-festas #resultados:has(.titulo-colecao) {
+  border-top: 1px solid var(--linha);
+  margin-top: clamp(16px, 1.8vw, 30px);
+  padding-top: 12px;
+}
+.titulo-colecao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--toque);
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.titulo-colecao h2 { font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -.03em; font-weight: 800 }
+.titulo-colecao .limpar {
+  gap: 6px;
+  color: var(--verde);
+  font-weight: 650;
+  font-size: 16px;
+  white-space: nowrap;
+  text-decoration: none;
+  margin: 0;
+}
+.titulo-colecao .limpar:hover { text-decoration: underline }
+.titulo-colecao > span { color: var(--texto) }
+.amostras {
+  list-style: none;
+  display: grid;
+  padding: 0;
+  gap: var(--espaco);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.amostras li { position: relative; min-width: 0 }
+.amostra {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  font-size: clamp(15px, 1.16vw, 18px);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.amostra .foto { aspect-ratio: 1.86; width: 100%; object-fit: cover; margin-bottom: 5px }
+.amostra time { order: 1; font-weight: 700; color: var(--vermelho) }
+.amostra b { order: 2; font-size: 1.23em; letter-spacing: -.025em; font-weight: 780 }
+.amostra:hover b { text-decoration: underline }
+.amostra .terra { order: 3; color: var(--texto) }
+.amostras .preco-mobile { display: none }
+.amostras .ver-opinioes { min-height: var(--toque) }
+#resultados, .pesquisa-festas .cartao-festa, .colecoes section { scroll-margin-block: 72px 80px }
+.fim-lista {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto);
+  margin: 18px auto;
+}
+.fim-lista a { color: var(--verde); padding: 12px }
+.origem-notas { color: var(--texto); font-size: 14px; margin-block: 0 12px }
+@media (max-width: 980px) {
+  .amostras { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .amostras li:nth-child(n+4) { display: none }
+}
+@media (max-width: 720px) {
+  .amostras { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px }
+  .amostras li:nth-child(n+3) { display: none }
+  .amostra .foto { aspect-ratio: 1.32 }
+  .amostra { font-size: 14px }
+  .amostra b { font-size: 17px }
+  .titulo-colecao { margin-bottom: 4px }
+  .titulo-colecao h2 { font-size: 20px }
+  .titulo-colecao .limpar { font-size: 14px }
+  .colecoes section { margin-top: 12px; padding-top: 5px }
+}
+@media (max-width: 620px) {
+  .pesquisa-festas .ferramentas { padding-block: 3px; margin-bottom: 4px }
+  .salto-lista { font-size: clamp(14px, 4vw, 17px); gap: 3px }
+  .controlos { gap: 3px }
+  .amostras .coracao { top: 0; right: 0 }
+  .amostras .ver-opinioes { font-size: 14px }
+  .amostra time { font-size: 13px }
+  .amostra b { font-size: clamp(16px, 4.35vw, 19px) }
+}
+@media (max-width: 359px) {
+  .salto-lista svg { display: none }
+  .titulo-colecao h2 { font-size: 18px }
+  .titulo-colecao .limpar { gap: 3px }
+}
+@media (max-height: 460px) {
+  .pesquisa-festas .ferramentas { position: static }
+}

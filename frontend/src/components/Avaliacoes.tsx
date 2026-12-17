@@ -6,7 +6,7 @@ import { Star } from "lucide-react";
 import { aspetos, type NotasAspetos, pedido, type Festa, type Opinioes } from "../api";
 import type { useConta } from "../useConta";
 
-import { Estrelas, ExemploAvaliacoes, ResumoAvaliacoes } from "./ResumoAvaliacoes";
+import { Estrelas, ResumoAvaliacoes } from "./ResumoAvaliacoes";
 import { Denunciar, Responder } from "./Moderacao";
 
 const chaves = Object.keys(aspetos) as (keyof typeof aspetos)[];
@@ -15,9 +15,6 @@ export function Avaliacoes({ festa, conta, entrar, atualizar, aoCarregar }: {
   festa: Festa; conta: ReturnType<typeof useConta>; entrar: () => void; atualizar: () => void;
 }) {
   const url = "/api/catalogo/edicoes/" + festa.id + "/avaliacoes/";
-  const [exemplo, mostrarExemplo] = useState(
-    import.meta.env.DEV && new URLSearchParams(location.search).get("exemplo") === "1"
-  );
   const [dados, receber] = useState<Opinioes>();
   const [pagina, ir] = useState(1);
   const [revisao, recarregar] = useState(0);
@@ -89,14 +86,10 @@ export function Avaliacoes({ festa, conta, entrar, atualizar, aoCarregar }: {
       <p role="status">A carregar avaliações…</p> : <>
       {dados.total && dados.media_estrelas != null ?
         <ResumoAvaliacoes ano={festa.ano} total={dados.total} nota={dados.media_estrelas} valores={dados.aspetos} /> :
-        <>
-          {import.meta.env.DEV && exemplo ? <ExemploAvaliacoes ano={festa.ano} /> :
-            <div className="linha-nota"><h2>Avaliações</h2><span>Sem avaliações</span></div>}
-          {import.meta.env.DEV && <Botao variante="texto" aria-expanded={exemplo}
-            onClick={() => mostrarExemplo(!exemplo)}>
-            {exemplo ? "Fechar exemplo" : "Ver exemplo de avaliações"}
-          </Botao>}
-        </>}
+        <div className="linha-nota"><h2>Avaliações</h2><span>Sem avaliações</span></div>}
+      {dados.exemplos > 0 && <p className="origem-notas">
+        {dados.exemplos === dados.total ? "Avaliações de exemplo" : "Inclui avaliações de exemplo"}
+      </p>}
       {!conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar para avaliar</Botao> :
         festa.organizador === conta.utilizador.id ? null : aEditar ? <form className="opiniao-form" onSubmit={e => { e.preventDefault(); enviar(false, e.currentTarget); }}>
           <fieldset>
@@ -159,9 +152,9 @@ export function Avaliacoes({ festa, conta, entrar, atualizar, aoCarregar }: {
           <dt>{aspetos[k]}</dt><dd>{a.aspetos[k]}/5</dd>
         </div>)}</dl>
         {a.resposta && <blockquote><b>Resposta da organização</b><p>{a.resposta}</p></blockquote>}
-        {conta.utilizador?.organizador && conta.utilizador.id === festa.organizador &&
+        {!a.demonstracao && conta.utilizador?.organizador && conta.utilizador.id === festa.organizador &&
           <Responder id={a.id} conta={conta} atualizar={() => recarregar(n => n + 1)} />}
-        {!a.minha && <Denunciar tipo="avaliacao" id={a.id} conta={conta} entrar={entrar} />}
+        {!a.minha && !a.demonstracao && <Denunciar tipo="avaliacao" id={a.id} conta={conta} entrar={entrar} />}
       </article>)}
       </div>
       {dados.paginas > 1 && <div className="acoes">

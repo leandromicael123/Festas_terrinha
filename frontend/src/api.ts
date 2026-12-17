@@ -51,9 +51,9 @@ export type Avaliacao = {
   aspetos: NotasAspetos; resposta: string; etiquetas: string[]; fotografia: string | null;
   id: number; nome: string; estrelas: number; comentario: string; minha: boolean; demonstracao: boolean;
 };
-export type Opinioes = { total: number; media_estrelas: number | null; etiquetas_possiveis: string[]; aspetos: NotasAspetos; minha: Avaliacao | null; avaliacoes: Avaliacao[]; paginas: number };
+export type Opinioes = { exemplos: number; total: number; media_estrelas: number | null; etiquetas_possiveis: string[]; aspetos: NotasAspetos; minha: Avaliacao | null; avaliacoes: Avaliacao[]; paginas: number };
 export type Area = { ano: number; festa__concelho: string; festa__distrito: string; latitude: number; longitude: number };
-export type Resultados = { areas: Area[]; anos: number[]; total: number; resultados: Festa[]; distritos: string[]; destaques: Festa[] };
+export type Resultados = { categorias: Festa[]; areas: Area[]; anos: number[]; total: number; resultados: Festa[]; distritos: string[]; destaques: Festa[] };
 export type Sessao = { user: { id: number; username: string; organizador: boolean; pendente: boolean; localidade: string; admin: boolean } | null; csrfToken: string };
 
 export async function enviar(url: string, opcoes: RequestInit = {}) {
@@ -95,6 +95,9 @@ export function obterEdicoes(signal: AbortSignal) {
 
 export async function pesquisar(query: string, signal: AbortSignal, completa = false) {
   const params = new URLSearchParams(query);
+  if (!["ano", "inicio", "fim", "ids", "favoritos"].some(k => params.has(k))) {
+    params.set("todos", "1");
+  }
   if (completa) {
     params.delete("pagina");
     params.set("vista", "agenda");
@@ -114,7 +117,7 @@ export async function pesquisar(query: string, signal: AbortSignal, completa = f
 
 async function pagina(query: string, signal: AbortSignal) {
   const dados = await pedido<Resultados>("/api/catalogo/edicoes/pesquisa/?" + query, { signal });
-  if (!Array.isArray(dados?.resultados) || !Array.isArray(dados.distritos) || !Array.isArray(dados.destaques) ||
+  if (!Array.isArray(dados?.resultados) || !Array.isArray(dados.categorias) || !Array.isArray(dados.distritos) || !Array.isArray(dados.destaques) ||
       !Array.isArray(dados.areas) || !Array.isArray(dados.anos) || !Number.isSafeInteger(dados.total) ||
       dados.total < 0) throw new Error("Não foi possível ler o calendário.");
   return dados;

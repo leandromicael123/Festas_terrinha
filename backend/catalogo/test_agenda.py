@@ -73,6 +73,26 @@ class AgendaTests(TestCase):
         cls.dados = next(e for e in eventos if e["id"] == "alive")
         cls.alive = EdicaoFesta.objects.get(chave_externa="2027-alive")
 
+    def test_descoberta_percorre_todas_as_edicoes_sem_repetir(self):
+        url = "/api/catalogo/edicoes/pesquisa/"
+        inicio = self.client.get(url, {"todos": 1}).json()
+        self.assertEqual(inicio["total"], 93)
+        amostras = inicio["categorias"]
+        self.assertEqual(len(amostras), 20)
+        self.assertEqual(len({f["festa"] for f in amostras}), 20)
+        self.assertEqual(len({f["categoria"] for f in amostras}), 5)
+        self.assertEqual(len(inicio["resultados"]), 12)
+        ids = {e["id"] for e in inicio["resultados"]}
+        for pagina in range(2, 9):
+            dados = self.client.get(url, {"todos": 1, "pagina": pagina}).json()
+            self.assertEqual(dados["categorias"], [])
+            ids.update(e["id"] for e in dados["resultados"])
+        self.assertEqual(len(ids), 93)
+        self.assertEqual(len(dados["resultados"]), 9)
+        for campo in [{"ano": 2027}, {"inicio": "2027-01-01"}]:
+            resposta = self.client.get(url, {"todos": 1, **campo})
+            self.assertEqual(resposta.status_code, 400)
+
     def test_cobertura_fontes_e_pesquisa(self):
         ano = EdicaoFesta.objects.filter(ano=2027, aprovada=True)
         self.assertEqual(ano.count(), 81)

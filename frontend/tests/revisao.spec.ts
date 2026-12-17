@@ -27,6 +27,7 @@ test("imagens responsivas e alternativa quando falha uma miniatura", async ({pag
   await page.setViewportSize({width: 390, height: 844});
   await page.route("**/festas/mini/agonia-*.webp", r => r.abort());
   await page.goto("/");
+  await page.locator(".salto-lista").click();
   const imagens = page.locator(".grelha img");
   await expect.poll(() => imagens.first().evaluate((el: HTMLImageElement) =>
     el.naturalWidth > 0 && el.currentSrc.endsWith("/festas/agonia.webp"))).toBe(true);

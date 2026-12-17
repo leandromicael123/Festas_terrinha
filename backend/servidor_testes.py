@@ -25,6 +25,11 @@ def main():
     from comunidade.models import Avaliacao
     from contas.models import PerfilUtilizador
 
+    # Reservar uma edição para testar as opiniões locais e as restantes
+    # para os percursos com participantes reais e o estado vazio.
+    Avaliacao.objects.filter(demonstracao=True).exclude(
+        edicao__capa="obidos"
+    ).delete()
     gestor = get_user_model().objects.create_user(
         "organizador_teste", password="so-para-teste"
     )

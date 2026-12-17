@@ -8,7 +8,8 @@ import { useConta } from "./useConta";
 import { Edicao } from "./components/Edicao";
 import { Organizador } from "./components/Organizador";
 import { BarraFiltros } from "./components/BarraFiltros";
-import { CartaoFesta } from "./components/CartaoFesta";
+import { ListaFestas } from "./components/ListaFestas";
+import { Categorias } from "./components/Categorias";
 import { AvisoConta } from "./components/Festa";
 import { Destaques } from "./components/Destaques";
 import { ContaForm } from "./components/ContaForm";
@@ -25,6 +26,7 @@ import "./descoberta.css";
 import "./edicao.css";
 import "./styles/mobile.css";
 import "./styles/descobrir.css";
+import "./styles/explorar.css";
 import CalendarioEdicoes from "./mapa/CalendarioEdicoes";
 
 const Mapa = lazy(() => import("./components/Mapa"));
@@ -115,7 +117,7 @@ function App() {
     const nova = parametros(novos);
     if (caminho !== "/" || nova !== location.search.slice(1)) history.pushState({vista}, "", "/" + (nova ? "?" + nova : ""));
     navegar("/");
-    if (detalhe || painel) window.scrollTo(0,0);
+    if (detalhe || painel || nova !== consulta) window.scrollTo(0,0);
     definir(novos);
     escrever(novos.q);
     mostrar(null);
@@ -135,10 +137,12 @@ function App() {
 
   const data = datas(f.inicio, f.fim);
   const limpar = () => aplicar(favoritas ? favoritosIniciais : inicial);
-  const nome = conta.utilizador?.username || "Entrar";
+  const nome = conta.utilizador?.username.split("@")[0] || "Entrar";
   const destaques = sugestoes.length ? sugestoes : dados?.destaques ?? [];
-  const paginas = Math.ceil((dados?.total || 0) / 12);
-  const pagina = Number(f.pagina);
+  const inicio = !completa && !favoritas && !consulta;
+  function recordar() {
+    history.replaceState({ ...history.state, lista: { ate: 1, y: window.scrollY } }, "");
+  }
   const voltar = () => {
     if (history.state?.origem != null) history.go(-(history.state.passos ?? 1));
     else location.assign("/" + (history.state?.origem || ""));
@@ -151,7 +155,7 @@ function App() {
       pesquisar={() => aplicar({ q: texto.trim() })} />
     {detalhe ? <Edicao abrir={abrir} key={caminho} conta={conta} entrar={() => mostrar("conta")} voltar={voltar} /> :
       painel ? <Organizador key={conta.utilizador?.id} conta={conta} entrar={() => mostrar("conta")} /> :
-    <main className="largura">
+    <main className="largura pesquisa-festas">
       <div className="titulo">
         <h1>{favoritas ? "Favoritos" : "Festas e romarias em Portugal"}</h1>
         <div className="vistas">
@@ -165,15 +169,18 @@ function App() {
         </Botao>
         </div>
       </div>
-      {!completa && !favoritas && !consulta && destaques.length > 0 &&
-        <Destaques pessoal={!!sugestoes.length} festas={destaques} conta={conta} abrir={abrir}
-          proximoAno={dados?.anos?.find(ano => ano > Number(inicial.ano))}
-          mudarAno={ano => aplicar({ ano: String(ano) })} />}
       <BarraFiltros filtros={f} total={dados?.total} aplicar={aplicar} limpar={limpar}
         abrir={() => mostrar("filtros")}
         calendario={calendario} alternar={() => mudarVista(calendario ? "lista" : "calendario")}
-        titulo={calendario ? "Calendário" : mapa ? "Mapa" : favoritas ? "Favoritos" : consulta ? "Resultados" : "Festas em " + f.ano} />
+        titulo={calendario ? "Calendário" : mapa ? "Mapa" : favoritas ? "Favoritos" : consulta ? "Resultados" : "Todas as festas"} />
       <AvisoConta conta={conta} />
+      {inicio && destaques.length > 0 &&
+        <Destaques pessoal={!!sugestoes.length} festas={destaques} conta={conta} abrir={(item, notas) => { recordar(); abrir(item, notas); }}
+          proximoAno={dados?.anos?.find(ano => ano > 2026)}
+          mudarAno={ano => { recordar(); aplicar({ ano: String(ano) }); }} />}
+      {inicio && dados && !erro && <Categorias festas={dados.categorias} conta={conta}
+        abrir={(item, notas) => { recordar(); abrir(item, notas); }}
+        escolher={categoria => { recordar(); aplicar({ categoria }); }} />}
       <div id="resultados" tabIndex={-1}>
         {aguardarConta ? !conta.falhaFavoritos && <p role="status">A carregar favoritos…</p> :
           erro ? <div className="estado" role="alert">
@@ -191,19 +198,14 @@ function App() {
               <Botao variante="principal" onClick={limpar}>Ver todas</Botao>
             </>}
           </div> : <>
+            {inicio && <div className="titulo-colecao"><h2>Todas as festas</h2>
+              <span>{dados.total} edições</span></div>}
             <span className="sr" role="status">{dados.total} resultados{f.ano && " em " + f.ano}</span>
             {calendario ? <CalendarioEdicoes edicoes={dados.resultados} aoAbrir={abrir}
               key={consulta} inicio={f.inicio} fim={f.fim} /> :
             mapa ? <Suspense fallback={<p>A abrir o mapa…</p>}><Mapa festas={dados.resultados} abrir={abrir} /></Suspense> :
-              <ul className="grelha">
-                {dados.resultados.map(item => <CartaoFesta key={item.id} festa={item} conta={conta}
-                  mostrarAno={favoritas} abrir={abrir} />)}
-              </ul>}
-            {!completa && paginas > 1 && <div className="paginacao">
-              <Botao disabled={pagina === 1} onClick={() => aplicar({ pagina: String(pagina - 1) })}>Anterior</Botao>
-              {pagina} de {paginas}
-              <Botao disabled={pagina === paginas} onClick={() => aplicar({ pagina: String(pagina + 1) })}>Seguinte</Botao>
-            </div>}
+              <ListaFestas key={consulta} consulta={consulta} dados={dados} conta={conta}
+                mostrarAno={!f.ano} abrir={abrir} />}
           </>}
       </div>
     </main>}

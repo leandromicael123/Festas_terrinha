@@ -34,7 +34,7 @@ export function ContaForm({ conta, fechar }: { conta: Conta; fechar: () => void 
         <AcessoOrganizador conta={conta} />}
     </> : <>
       {registo && <label>Nome público nas avaliações<input name="nome" maxLength={60} required /></label>}
-      <label>Nome de utilizador<input name="username" autoComplete="username" maxLength={150} required /></label>
+      <label>{registo ? "Nome de utilizador" : "Nome de utilizador ou email"}<input name="username" autoComplete="username" maxLength={150} required /></label>
       <label>Palavra-passe<input name="password" type="password" minLength={registo ? 8 : undefined}
         autoComplete={registo ? "new-password" : "current-password"} required /></label>
       {registo && <label className="radio"><input type="checkbox" name="organizador" />Quero organizar festas</label>}

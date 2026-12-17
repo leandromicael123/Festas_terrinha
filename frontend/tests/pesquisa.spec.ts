@@ -28,7 +28,7 @@ test("pesquisa sem acentos, detalhe e histórico", async ({ page }) => {
 
 test("combina distrito, entrada e categoria, retira um filtro e ordena", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Feiras", exact: true }).click();
+  await page.getByRole("button", { name: "Ver mais em Feiras", exact: true }).click();
   await expect(page.locator(".resultado")).toHaveCount(3);
   await page.getByText("Filtros", { exact: true }).click();
   await page.getByLabel("Distrito ou região autónoma").selectOption("Leiria");
@@ -125,13 +125,27 @@ test("mapa agrupa festas próximas e amplia a área escolhida", async ({ page })
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Mapa", exact: true }).click();
-  await expect(page.locator(".locais button")).toHaveCount(12);
-  const grupo = page.locator(".grupo").first();
+  await expect(page.locator(".locais button")).toHaveCount(14);
+  // O grupo do Norte reúne localidades distintas. No Funchal, duas
+  // edições partilham as coordenadas e o mapa separa os marcadores.
+  const grupo = page.locator(".grupo").filter({ hasText: /^8 festas$/ });
   await expect(grupo).toBeVisible();
   await expect(page.locator(".locais [role=alert]")).toBeVisible();
   const inicial = Math.max(...niveis);
   await grupo.click();
   await expect.poll(() => Math.max(...niveis)).toBeGreaterThan(inicial);
+});
+
+test("o mapa distingue edições no mesmo local e permite abrir a de 2027", async ({ page }) => {
+  await page.route("https://tile.openstreetmap.org/**", route => route.abort());
+  await page.goto("/?q=funchal");
+  await page.getByText("Ver no mapa").click();
+  await expect(page.locator(".locais button")).toHaveCount(2);
+  await page.locator(".grupo").click();
+  await expect(page.getByTitle("Festa da Flor 2026")).toBeVisible();
+  await page.getByTitle("Festa da Flor 2027").click();
+  await expect(page.locator(".edicao")).toContainText("2027");
+  await expect(page.locator(".edicao h1")).toHaveText("Festa da Flor");
 });
 
 test("mapa acompanha a lista e abre a ficha mesmo sem mosaicos", async ({ page }) => {
@@ -155,7 +169,7 @@ for (const largura of [320, 390, 412, 600, 768, 980, 981, 1024, 1536]) {
     const medidas = await page.evaluate(() => ({
       largura: document.documentElement.scrollWidth,
       colunas: getComputedStyle(document.querySelector(".grelha")!).gridTemplateColumns.split(" ").length,
-      cortes: [...document.querySelectorAll(".categorias button, .ver-mapa, .nome")].filter(
+      cortes: [...document.querySelectorAll(".titulo-colecao button, .ver-mapa, .nome")].filter(
         e => e.scrollWidth > e.clientWidth + 1
       ).map(e => e.textContent),
       flor: getComputedStyle(document.querySelector(".flor")!).objectPosition,
@@ -164,21 +178,21 @@ for (const largura of [320, 390, 412, 600, 768, 980, 981, 1024, 1536]) {
     expect(medidas.colunas).toBe(largura > 1060 ? 4 : largura > 800 ? 3 : largura > 620 ? 2 : 1);
     expect(medidas.cortes).toEqual([]);
     expect(medidas.flor).toBe("50% 18%");
-    const categorias = page.getByRole("group", { name: "Categorias" });
+    await expect(page.getByRole("group", {name: "Categorias"})).toHaveCount(0);
+    await expect(page.locator(".colecoes section")).toHaveCount(5);
+    for (const linha of await page.locator(".amostras").all()) {
+      const visiveis = await linha.locator(".amostra:visible").count();
+      expect(visiveis).toBeGreaterThan(0);
+      expect(visiveis).toBeLessThanOrEqual(largura <= 720 ? 2 : largura <= 980 ? 3 : 4);
+    }
     if (largura <= 980) {
-      await expect(categorias).toBeVisible();
       await page.getByText("Filtros", { exact: true }).click();
       await page.getByRole("combobox", { name: "Categoria", exact: true }).selectOption("Festivais");
       await page.getByText("Aplicar filtros").click();
-      await expect(page.getByLabel("Remover Festivais")).toBeVisible();
     } else {
-      await expect(categorias).toBeVisible();
-      const linha = await categorias.getByRole("button").evaluateAll(botoes =>
-        botoes.map(b => b.getBoundingClientRect().top)
-      );
-      expect(new Set(linha).size).toBe(1);
-      await page.getByRole("button", { name: "Festivais", exact: true }).click();
+      await page.getByRole("button", { name: "Ver mais em Festivais" }).click();
     }
+    await expect(page.getByLabel("Remover Festivais")).toBeVisible();
     await expect(page.locator(".nome")).toHaveText(["Paredes de Coura"]);
     await page.getByText("Filtros", { exact: true }).click();
     await expect(page.getByRole("dialog")).toBeInViewport();

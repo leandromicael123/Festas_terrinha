@@ -92,9 +92,9 @@ header::before { content: ""; display: block; height: 14px; background: url(/ban
 @media (min-width: 1061px) {
   .pesquisa, .navegacao { position: relative; top: .27vw }
 }
-.navegacao button:hover, .navegacao button[aria-pressed=true], .categorias button:hover, .coracao:hover,
+.navegacao button:hover, .navegacao button[aria-pressed=true], .coracao:hover,
 .coracao[aria-pressed=true], .ativos button:hover { color: var(--vermelho) }
-.titulo, .ferramentas, .controlos, .categorias, .topo, .acoes, .ativos, .paginacao {
+.titulo, .ferramentas, .controlos, .topo, .acoes, .ativos, .paginacao {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -112,24 +112,6 @@ h1 {
   gap: 1.25rem;
   font-size: clamp(17px, 1.46vw, 25px);
   font-weight: 500;
-}
-.categorias {
-  justify-content: flex-start;
-  gap: clamp(20px, 2.7vw, 52px);
-  flex-wrap: wrap;
-  row-gap: 0;
-  white-space: nowrap;
-}
-.categoria-ativa { display: none }
-.categorias button { position: relative; flex: none; min-height: 2.8em; padding-inline: 2px }
-.categorias button:focus-visible { outline-offset: -3px }
-.categorias button[aria-pressed=true] { font-weight: 800 }
-.categorias button[aria-pressed=true]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 6px;
-  height: 4px;
-  background: var(--vermelho);
 }
 .controlos { flex: none; gap: clamp(18px, 2.1vw, 40px); white-space: nowrap }
 .filtros { min-height: max(44px, 1.95em) }
@@ -298,7 +280,6 @@ h2 { font-size: 1.6rem; letter-spacing: -.025em }
 .locais span { flex: 0 0 32px; height: 32px }
 @media (max-width: 1200px) {
   .barra { gap: 2.4vw; padding-inline: 0 }
-  .categorias { gap: 1.7vw }
   .controlos { gap: 1.5vw }
   .navegacao .conta { margin-left: 1em; padding-left: 1em }
 }

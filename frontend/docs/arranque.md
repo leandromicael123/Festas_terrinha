@@ -1,23 +1,24 @@
 # Pesquisa em React
 
-Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media para o Django através de BACKEND_URL. A página inicial lê GET `/api/catalogo/edicoes/pesquisa/`. A lista anterior `/api/catalogo/edicoes/` continua disponível para as outras páginas.
+Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media para o Django através de BACKEND_URL. A página inicial lê GET `/api/catalogo/edicoes/pesquisa/?todos=1`. A lista anterior `/api/catalogo/edicoes/` continua disponível para as outras páginas.
 
 ## Contrato de pesquisa
 
 | Parâmetro | Significado |
 |---|---|
 | q | Até 100 caracteres e 12 palavras. Procura no nome, localidade, concelho, distrito, recinto e artista sem distinguir maiúsculas, acentos ou apóstrofos. |
-| ano, inicio, fim | Ano por defeito de 2026 e datas civis inclusivas em AAAA-MM-DD. Aceita limites independentes e festas que atravessam o intervalo. |
+| todos | `1` reúne os anos disponíveis. Incompatível com ano, inicio e fim. Sem outros parâmetros, a resposta inclui destaques e até quatro festas distintas por categoria. |
+| ano, inicio, fim | Sem `todos`, ano por defeito de 2026 para a pesquisa normal e datas civis inclusivas em AAAA-MM-DD. Aceita limites independentes e festas que atravessam o intervalo. |
 | concelho, nota | Concelho exato e média mínima de 1 a 5. |
 | categoria, distrito | Valores exatos, incluindo regiões autónomas no campo distrito. |
 | entrada | livre ou paga. Um preço nulo indica uma tarifa variável ou desconhecida e fica de fora dos dois filtros. |
 | ordem | destaques, data, nome ou preco. Desempate pelo identificador. |
-| pagina | Número a partir de 1. A lista mostra 12 edições. Mapa e calendário pedem todas as páginas com `vista=agenda`, até 120 edições por pedido. |
+| pagina | Número a partir de 1. A lista acrescenta até 12 edições ao aproximar-se do fim ou ao ativar «Carregar mais festas». Mapa e calendário pedem todas as páginas com `vista=agenda`, até 120 edições por pedido. |
 | ids | Até 100 identificadores separados por vírgula. A interface obtém os favoritos da conta ou do navegador. |
 
 A resposta inclui total, distritos e resultados. Os tipos vivem em `src/api.ts`. Uma consulta inválida devolve 400. Ao mudar os filtros, a interface cancela o pedido anterior e atualiza o histórico. O parâmetro favoritos=1 é local à página, sem expor os identificadores na barra de endereços.
 
-As fichas mostram a fonte do programa e atribuição fotográfica na galeria. Os mosaicos do mapa são externos e a lista continua disponível se falharem. Os testes estão em `tests/pesquisa.spec.ts`, `tests/edicao.spec.ts` e `tests/avaliacoes.spec.ts`.
+As fichas mostram a fonte do programa e atribuição fotográfica na galeria. Os mosaicos do mapa são externos e a lista continua disponível se falharem. Os testes estão em `tests/scroll.spec.ts`, `tests/pesquisa.spec.ts`, `tests/edicao.spec.ts` e `tests/avaliacoes.spec.ts`.
 
 ## Componentes e estilos
 

@@ -40,22 +40,3 @@ export function ResumoAvaliacoes({ nota, total, valores, ano }: Props) {
     })}
   </div>;
 }
-
-export function ExemploAvaliacoes({ ano }: { ano: number }) {
-  const exemplos = [
-    { nome: "Inês", nota: 5, texto: "Da última fila ouvia-se bem o concerto. Valeu a pena ficar até ao fim." },
-    { nome: "Manuel", nota: 3, texto: "Gostei das tasquinhas. Faltavam indicações entre a paragem e a entrada." },
-    { nome: "Joana", nota: 4, texto: "Chegámos antes das sete e ainda havia mesas à sombra para jantar." },
-  ];
-  return <div className="exemplo-notas">
-    <p>Pré-visualização com opiniões fictícias</p>
-    <ResumoAvaliacoes ano={ano} nota={4} total={exemplos.length}
-      valores={{ musica: 14/3, gastronomia: 13/3, precos: 11/3, organizacao: 4, acessos: 10/3 }} />
-    <div className="comentarios">{exemplos.map(({ nome, nota, texto }) =>
-      <article key={nome}>
-        <div><b>{nome}</b><Estrelas nota={nota} /><span className="sr">{nota} em 5</span></div>
-        <p>{texto}</p>
-      </article>
-    )}</div>
-  </div>;
-}
