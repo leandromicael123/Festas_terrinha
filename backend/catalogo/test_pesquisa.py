@@ -51,6 +51,10 @@ class PesquisaTests(TestCase):
         self.assertEqual(EdicaoFesta.objects.count(), 14)
 
     def test_paginacao_estavel(self):
+        inicio = self.pesquisar()
+        grelha = {e["id"] for e in inicio["resultados"][:4]}
+        faixa = {e["id"] for e in inicio["destaques"][:5]}
+        self.assertTrue(grelha.isdisjoint(faixa))
         nova = EdicaoFesta.objects.get(capa="agonia")
         nova.pk = None
         nova.destaque = 100
@@ -59,6 +63,9 @@ class PesquisaTests(TestCase):
         pagina = self.pesquisar(pagina=2)
         self.assertEqual(pagina["total"], 13)
         self.assertEqual(pagina["resultados"][0]["id"], nova.pk)
+        agenda = self.pesquisar(vista="agenda")
+        self.assertEqual(len(agenda["resultados"]), 13)
+        self.assertEqual(agenda["destaques"], [])
 
     def test_parametros_invalidos(self):
         for params in (
@@ -68,6 +75,7 @@ class PesquisaTests(TestCase):
             {"q": "a" * 101},
             {"ordem": "desconhecida"},
             {"ids": "um,dois"},
+            {"vista": "invalida"},
             {"nota": "NaN"},
             {"pagina": 0},
         ):

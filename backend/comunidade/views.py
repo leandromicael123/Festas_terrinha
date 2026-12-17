@@ -1,5 +1,5 @@
 from django.db import IntegrityError, transaction
-from django.db.models import Avg, Count, Exists, F, OuterRef, Prefetch, Q
+from django.db.models import Avg, Count, Exists, OuterRef, Prefetch, Q
 from django.shortcuts import get_object_or_404
 from django.views.decorators.cache import never_cache
 from rest_framework import serializers
@@ -23,14 +23,10 @@ def com_notas(edicoes):
         .order_by("pk")
     )
     real = Q(avaliacoes__oculto=False, avaliacoes__demonstracao=False)
-    demo = Q(avaliacoes__oculto=False, avaliacoes__demonstracao=True)
     return edicoes.annotate(
         foto_organizacao=fotos.values("fotografia")[:1],
         reais=Count("avaliacoes", filter=real, distinct=True),
-        exemplos=Count("avaliacoes", filter=demo, distinct=True),
         media_real=Avg("avaliacoes__estrelas_globais", filter=real),
-        media_demo=Avg("avaliacoes__estrelas_globais", filter=demo),
-        interesse=F("reais") + Count("favorito", distinct=True),
     )
 
 
@@ -82,23 +78,25 @@ def avaliacoes(request, pk):
     if request.method != "GET":
         return guardar_nota(request, edicao)
     notas = edicao.notas_visiveis().select_related("user__perfil")
-    medias = notas.aggregate(**{campo: Avg(campo) for campo in ASPETOS})
+    medias = notas.aggregate(
+        global_=Avg("estrelas_globais"),
+        **{campo: Avg(campo) for campo in ASPETOS},
+    )
+    global_ = medias.pop("global_")
     minha = None
     if user.is_authenticated:
         minha = notas.filter(user=user).first()
     paginador = PageNumberPagination()
     paginador.page_size = 8
     pagina = paginador.paginate_queryset(
-        notas.order_by("demonstracao", "-pk"),
+        notas.order_by("-pk"),
         request,
     )
     return Response(
         {
             "aspetos": medias,
             "medias_aspetos": medias,
-            "media_estrelas": notas.aggregate(media=Avg("estrelas_globais"))[
-                "media"
-            ],
+            "media_estrelas": global_,
             "etiquetas_possiveis": ETIQUETAS,
             "minha": apresentar(minha, user) if minha else None,
             "avaliacoes": [apresentar(n, user) for n in pagina],

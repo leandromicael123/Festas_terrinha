@@ -98,6 +98,15 @@
 .gestao article { padding: 16px 0; border-top: 1px solid var(--risco); line-height: 1.6 }
 .gestao article button { margin-right: 16px }
 .gestao .principal { margin-block: 18px }
+.programa-festa ul { padding: 0; list-style: none; margin-block: 10px 0 }
+.programa-festa li { display: grid; grid-template-columns: 58px 1fr; gap: 16px; padding-block: 10px }
+.programa-festa li + li { border-top: 1px solid var(--linha) }
+.programa-festa time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--verde) }
+.programa-festa small, .programa-festa b { display: block }
+.programa-festa small, .fontes-cartaz { font-size: 14px; color: var(--texto) }
+.programa-festa .limpar { color: var(--verde) }
+.fontes-cartaz { display: flex; flex-wrap: wrap; column-gap: 16px }
+.fontes-cartaz a { display: inline-flex; min-height: 44px; align-items: center }
 @media(max-width: 1000px) {
   .conteudo-edicao { gap: 20px; grid-template-columns: minmax(0,1fr) 270px }
   .edicao aside { padding: 16px; gap: 16px }

@@ -12,6 +12,8 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
   const [erro, falhou] = useState(false);
   const [carregar, aguardando] = useState(true);
   useEffect(() => {
+    falhou(false);
+    aguardando(true);
     const mapa = L.map(ref.current!, { scrollWheelZoom: false, maxZoom: 19 });
     const grupo = L.markerClusterGroup({
       maxClusterRadius: 44,
@@ -30,14 +32,20 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
       .on("load", () => aguardando(false))
       .addTo(mapa);
     const limites = L.latLngBounds([]);
-    festas.forEach((f, i) => {
+    const marcadores = festas.map((f, i) => {
       const ponto = L.latLng(f.latitude, f.longitude);
       limites.extend(ponto);
       const icone = L.divIcon({ className: "marcador", html: String(i + 1), iconSize: [30, 30] });
-      L.marker(ponto, { title: f.nome_festa, icon: icone }).addTo(grupo)
+      return L.marker(ponto, { title: f.nome_festa, icon: icone })
         .on("click", () => abrir(f));
     });
+    grupo.addLayers(marcadores);
+    let largura = 0, altura = 0;
     function ajustar() {
+      const el = ref.current;
+      if (!el || (el.clientWidth === largura && el.clientHeight === altura)) return;
+      largura = el.clientWidth;
+      altura = el.clientHeight;
       mapa.invalidateSize();
       mapa.fitBounds(limites, { padding: [28, 28], maxZoom: 13, animate: false });
     }

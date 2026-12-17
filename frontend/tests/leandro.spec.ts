@@ -136,14 +136,15 @@ for (const width of [390, 1440]) {
       await page.goto("/");
       const nomes = page.locator(".destaques .chamada b");
       await expect(page.getByText("Sugestões para ti")).toBeVisible();
-      await expect(nomes).toHaveText([`Feira próxima ${width}`, `Romaria seguinte ${width}`]);
+      const confirmadas = ["Festa da Flor", "Festival da Sardinha"];
+      await expect(nomes).toHaveText([...confirmadas, `Feira próxima ${width}`, `Romaria seguinte ${width}`]);
       await page.getByLabel(`sugestoes_${width}`, {exact: true}).click();
       await page.getByText("Editar perfil e interesses").click();
       await page.getByLabel("Romarias", {exact: true}).check();
       await page.getByText("Guardar perfil").click();
       await expect(page.getByText("Perfil guardado")).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(nomes).toHaveText([`Romaria seguinte ${width}`, `Feira próxima ${width}`]);
+      await expect(nomes).toHaveText([`Romaria seguinte ${width}`, ...confirmadas, `Feira próxima ${width}`]);
       await rever(page, `sugestoes-${width}`);
       await page.getByLabel(/Guardar nos favoritos.*Romaria seguinte/).click();
       await expect(page.getByLabel(/Retirar dos favoritos.*Romaria seguinte/)).toBeVisible();

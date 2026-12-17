@@ -5,7 +5,8 @@ import type { Festa } from "../api";
 import type { useConta } from "../useConta";
 import { CartaoFesta } from "./CartaoFesta";
 
-export function Destaques({ festas, conta, abrir, pessoal }: {
+export function Destaques({ festas, conta, abrir, pessoal, proximoAno, mudarAno }: {
+  proximoAno?: number; mudarAno: (ano: number) => void;
   pessoal: boolean; festas: Festa[]; conta: ReturnType<typeof useConta>; abrir: (f: Festa, opinioes?: boolean) => void;
 }) {
   const lista = useRef<HTMLUListElement>(null);
@@ -35,7 +36,12 @@ export function Destaques({ festas, conta, abrir, pessoal }: {
   }
 
   return <section className="destaques" aria-labelledby="titulo-destaques">
-    <h2 id="titulo-destaques"><Flame aria-hidden="true" />{pessoal ? "Sugestões para ti" : "Em destaque"}</h2>
+    <div className="topo-destaques">
+      <h2 id="titulo-destaques"><Flame aria-hidden="true" />{pessoal ? "Sugestões para ti" : "Em destaque"}</h2>
+      {proximoAno && <Botao variante="texto" onClick={() => mudarAno(proximoAno)}>
+        Ver {proximoAno}
+      </Botao>}
+    </div>
     <div className="carrossel">
       <span className="posicao" aria-live="polite">{indice} / {festas.length}</span>
       <ul ref={lista} onScroll={limites}>

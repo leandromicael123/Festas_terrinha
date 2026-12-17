@@ -8,7 +8,7 @@ web
 Quem procura uma festa ou romaria em Portugal pelo nome, pelo sítio ou pelo dia, no telemóvel ou no computador.
 
 ## Product Purpose
-Consultar edições reais e comparar datas e localidades, refinar a lista, guardar e localizar uma festa. A pesquisa inicial usa o calendário de 2026 como demonstração por escolha do utilizador.
+Consultar edições reais e comparar datas e localidades, refinar a lista, guardar e localizar uma festa. A pesquisa inicial usa o calendário de 2026. A ligação «Ver 2027» abre as edições já confirmadas.
 
 ## Capabilities and Constraints
 React e TypeScript, Django REST Framework e SQLite. Mostrar só edições aprovadas. A data pertence à edição. As duas edições fictícias usadas nos testes da equipa não fazem parte do calendário de 2026.

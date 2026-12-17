@@ -3,3 +3,6 @@
 db.sqlite3*
 .django-secret*
 media
+.env*
+.ruff_cache
+*.sqlite3*

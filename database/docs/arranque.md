@@ -1,6 +1,6 @@
 # Base SQLite de Festas da Terrinha
 
-A base de trabalho é `backend/db.sqlite3`. O Git guarda os modelos, as migrações e uma cópia de demonstração em `database/db_demo.sqlite3`. Cada elemento da equipa altera apenas a sua base local.
+A base de trabalho é `backend/db.sqlite3`. O Git guarda os modelos e as migrações. Cada elemento da equipa altera apenas a sua base local.
 
 ## Inicializar ou atualizar
 
@@ -9,12 +9,13 @@ Com o ambiente Python ativo, executar em `backend/`:
 ```sh
 python manage.py migrate
 python manage.py carregar_2026
+python manage.py carregar_programas
 python manage.py showmigrations contas catalogo comunidade
 ```
 
-As migrações criam as tabelas, índices e chaves estrangeiras. O comando `carregar_2026` acrescenta 12 edições reais com fontes e fotografias e preserva as edições já existentes. O comando legado `carregar_demo` acrescenta duas edições fictícias de 2027 para testes. As duas contas de importação não permitem iniciar sessão.
+As migrações criam as tabelas, índices e chaves estrangeiras. O comando `carregar_2026` acrescenta 12 edições com fontes e fotografias. O comando `carregar_programas` acrescenta os horários e duas edições de 2027. Ambos preservam edições existentes.
 
-A cópia em `database/db_demo.sqlite3` é anterior à pesquisa. Se a usares numa instalação nova, executa igualmente os comandos acima. Preserva sempre a base de trabalho existente.
+A cópia histórica `database/db_demo.sqlite3` é anterior à pesquisa. Iniciar uma base limpa com as migrações acima. O comando legado `carregar_demo` destina-se exclusivamente aos testes isolados.
 
 ## Atualizar a partir de qualquer dos dois branches
 
@@ -38,4 +39,4 @@ Com `python manage.py shell`, as edições aprovadas podem ser consultadas com `
 
 ## Preparar o ZIP
 
-O ZIP do GitHub inclui `database/db_demo.sqlite3`. Para entregar a versão do trabalho com registos próprios, extrair o código numa pasta limpa e incluir a base em `backend/db.sqlite3`, juntamente com as imagens de demonstração de `backend/media/`. Usar uma cópia de entrega apenas com dados de demonstração. Extrair o ZIP noutro diretório, aplicar as migrações e confirmar as edições pela API.
+O [guião da entrega](../../docs/entrega.md) descreve a criação de um ZIP com uma base nova em `backend/db.sqlite3`, as fotografias de arquivo e as migrações. A cópia histórica, chaves, contas pessoais e imagens submetidas localmente ficam fora do pacote.

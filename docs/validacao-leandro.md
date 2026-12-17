@@ -51,4 +51,4 @@ Em `backend/`, executar `python manage.py test` e `python manage.py makemigratio
 
 O servidor Playwright usa SQLite em memória, fotografias temporárias e contas exclusivas de teste. A data das recomendações nesse servidor é 16 de dezembro de 2026. As edições fictícias de 2030 permitem testar o futuro de forma repetível. Nenhum destes dados é carregado na base local ou no servidor normal.
 
-As capturas de revisão ficam em `output/playwright/leandro-*.png`. A revisão usou Chromium com janelas de 320, 390 e 1440 px. Ficaram fora da verificação os dispositivos físicos, o arranque dos contentores Docker e o ZIP de entrega.
+As capturas da primeira revisão ficam em `output/playwright/leandro-*.png`. A [revisão de 17 de dezembro](entrega.md) inclui o ensaio em Docker, os programas, o ZIP e as verificações adicionais em WebKit e Firefox.

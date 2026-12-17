@@ -29,7 +29,7 @@ export function Cabecalho({ nome, destino, local, data, comData, texto, escrever
       </Botao>}
       <form className="pesquisa" role="search" onSubmit={e => { e.preventDefault(); pesquisar(); }}>
         <label><MapPin /><input type="search" aria-label="Festa ou localidade" maxLength={100}
-          placeholder="Festa ou localidade" value={texto} onChange={e => escrever(e.target.value)} /></label>
+          placeholder="Festa, lugar ou artista" value={texto} onChange={e => escrever(e.target.value)} /></label>
         <Botao className="quando" data-ativo={comData} aria-label={"Escolher datas, " + data}
           onClick={() => mostrar("datas")}><Calendar /><span>{data}</span></Botao>
         <Botao type="submit" aria-label="Pesquisar" className="lupa"><Search /></Botao>

@@ -6,7 +6,7 @@ Executar em `backend/`, com o ambiente Python 3.12 ativo. A preparação do ambi
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py carregar_2026
-python manage.py carregar_avaliacoes_demo
+python manage.py carregar_programas
 python manage.py runserver
 ```
 
@@ -17,11 +17,11 @@ Django ouve por defeito em **http://127.0.0.1:8000**. Se a porta estiver reserva
 | Método | Caminho | Resultado |
 |---|---|---|
 | GET | `/api/catalogo/edicoes/` | Lista pública de edições aprovadas, ordenadas por data e id. |
-| GET | `/api/catalogo/edicoes/pesquisa/` | Calendário de 2026 com filtros, total, distritos e 12 resultados por página. |
+| GET | `/api/catalogo/edicoes/pesquisa/` | Calendário de 2026 por defeito, ano, filtros, áreas por ano, total e 12 resultados por página. Com `vista=agenda`, até 120. |
 | POST | `/api/contas/registo/` | Cria a conta com username, password e nome público no campo nome. Inicia sessão e devolve o novo token CSRF. |
 | GET | `/api/catalogo/edicoes/<id>/avaliacoes/` | Opiniões públicas, oito por página, e a do próprio utilizador autenticado. |
 | PUT, DELETE | `/api/catalogo/edicoes/<id>/avaliacoes/` | Guarda ou remove a opinião da conta com sessão ativa. PUT recebe estrelas_globais de 1 a 5 e comentario até 1000 caracteres, que pode ficar vazio. |
-| GET | `/api/contas/favoritos/` | Identificadores das edições aprovadas de 2026 guardadas na conta. |
+| GET | `/api/contas/favoritos/` | Identificadores das edições aprovadas guardadas na conta em qualquer ano. |
 | PUT ou DELETE | `/api/contas/favoritos/<id>/` | Guarda ou retira a edição da conta com sessão e CSRF. |
 | GET | `/api/catalogo/edicoes/<id>/` | Dados de uma edição aprovada. Uma edição inexistente ou pendente devolve 404. |
 | GET | `/api/contas/sessao/` | Devolve `user` (ou `null`) e `csrfToken`. Inicializa a proteção CSRF. |
@@ -42,6 +42,24 @@ python manage.py test
 ```
 
 Guardar o modelo e a respetiva migração no mesmo commit. Os testes usam uma base temporária.
+
+## Importação de programas
+
+O [ficheiro de programas](../catalogo/programas.json) guarda 45 entradas de 2026 com data, hora, atividade, artista quando anunciado e ligação à fonte. A seleção cobre as 12 festas do arquivo. O carregamento normal usa estes dados locais mesmo sem ligação às agendas.
+
+```sh
+python manage.py carregar_programas --online --simular
+python manage.py carregar_programas --online
+```
+
+O primeiro comando consulta duas APIs públicas e reverte as alterações à base. O segundo grava os registos em falta numa transação. Não substitui horários existentes nem volta a aprovar edições ocultadas.
+
+- A [API da Romaria d’Agonia](https://festasdagonia.com/wp-json/wp/v2/pages?slug=programa) fornece sete horários do [programa de Viana do Castelo](https://festasdagonia.com/programa/).
+- A [API do Município de Barcelos](https://www.cm-barcelos.pt/wp-json/wp/v2/posts/100916) fornece o horário de Mariza na [Festa das Cruzes](https://www.cm-barcelos.pt/2026/04/barcelos-em-contagem-decrescente-para-a-festa-das-cruzes/).
+
+O importador lê o conteúdo publicado no WordPress, extrai horas e nomes para a seleção revista e compara os horários. Se faltar uma atuação, o horário divergir ou uma API falhar, o comando termina sem importação parcial. Rever a publicação original e corrigir a seleção antes de repetir. Os restantes 37 horários foram recolhidos das fontes ligadas em cada cartaz. Não há sincronização periódica nem publicação automática de eventos desconhecidos.
+
+As datas da [Festa da Flor](https://www.visitmadeira.com/pt/a-acontecer/eventos/festa-da-flor/) e do [Festival da Sardinha](https://vivaportimao.pt/noticias/noticia?idNoticia=3046) em 2027 têm fonte própria. As fichas usam fotografias de arquivo e pontos de referência das festas. Os horários e preços de 2026 ficam associados à edição desse ano.
 
 ## Horários e fotografias
 

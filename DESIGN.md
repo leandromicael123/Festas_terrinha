@@ -1,6 +1,6 @@
 ---
 name: Festas da Terrinha
-description: Pesquisa de festas e romarias em Portugal no calendário de 2026.
+description: Pesquisa de festas e romarias em Portugal, com arquivo de 2026 e edições confirmadas em 2027.
 colors:
   folha: "#002d17"
   verde: "#003e26"
@@ -155,7 +155,9 @@ As famílias são servidas localmente através de Fontsource. No telemóvel, o c
 
 **Telemóvel.** A zona fica junto à marca e a pesquisa ocupa a linha seguinte. O destaque mostra uma fotografia panorâmica, a data, o nome, a localidade e o preço quando conhecido. Pode ser percorrido com o dedo ou com as setas. Na lista, a fotografia quadrada mede entre 100 e 140 px. A barra inferior dá acesso a Explorar, Mapa, Favoritos e à conta.
 
-Até 980 px, a categoria abre no painel de filtros. Ao escolher uma zona, o visitante pode corrigir o concelho antes de aplicar. O filtro de datas mantém-se quando se muda a zona.
+Até 980 px, a categoria abre no painel de filtros. Ao escolher uma zona, o visitante pode corrigir o concelho antes de aplicar. O filtro de datas mantém-se quando se muda a zona. O ano limita os distritos e concelhos no próprio painel. A partir de 700 px, a categoria e a avaliação mínima ficam lado a lado. Em telemóvel, o botão para aplicar permanece acessível durante a deslocação.
+
+Em janelas com largura a partir de 981 px e altura até 880 px, a pesquisa ocupa menos altura para mostrar a primeira fila de resultados com as localidades. Nos destaques com o mesmo nível de interesse damos prioridade às festas ausentes dessa fila.
 
 ### Espaçamento e formas
 
@@ -182,6 +184,7 @@ Usa espaço e divisórias finas para separar os resultados. Reserva o círculo p
 | [EscolherFiltros](frontend/src/components/EscolherFiltros.tsx) | Seleção de datas, de zona ou de todos os critérios |
 | [CartaoFesta](frontend/src/components/CartaoFesta.tsx) | Um único componente para os destaques e os resultados |
 | [Foto, Guardar e Pontuacao](frontend/src/components/Festa.tsx) | Fotografia, favoritos e avaliação reutilizáveis |
+| [Programa](frontend/src/components/Programa.tsx) | Horários por dia, artistas, local da atividade e fontes. Mostra até três horários antes de expandir. |
 | [Avaliacoes](frontend/src/components/Avaliacoes.tsx) | Médias por aspeto, comentários e formulário de avaliação |
 | [Calendário](frontend/src/mapa/CalendarioEdicoes.tsx) | No computador, as festas do dia ficam junto ao mês. No telemóvel, ficam por baixo dos dias. |
 | [DataCivil](frontend/src/components/ui/DataCivil.tsx) | Datas da pesquisa, das edições e das atuações com dia, mês e ano |
@@ -211,7 +214,7 @@ Por defeito, `Botao` usa `type="button"`. Indica `type="submit"` apenas para sub
 - Quando a edição ainda não tem capa de arquivo, usa a primeira fotografia da organização na lista e no calendário. A galeria identifica a origem da fotografia. Se faltar uma imagem ou o carregamento falhar, mostra o manjerico na miniatura.
 - Inclui o ano nas sugestões e nos favoritos, onde podem aparecer várias edições da mesma festa. Em «Todos os anos», apresenta a ordenação «Destaques» sem associar o conjunto a 2026.
 - Usa português europeu e verbos diretos como «Guardar nos favoritos» e «Como chegar». Escreve as datas como «12 e 13 jun» ou «29 jul a 9 ago». Indica o ano na ficha e no calendário.
-- Mostra «Entrada livre» apenas quando o preço confirmado é zero. Identifica as opiniões fictícias com «Demonstração». Quando há avaliações reais, só essas aparecem e contam para a média.
+- Mostra «Entrada livre» apenas quando o preço confirmado é zero. Na ausência de preço, usa «Preço por confirmar». Sem opiniões publicadas, oferece a ação «Avaliar» na lista e mostra «Sem avaliações» na ficha. Exclui registos de teste da lista, dos destaques e das médias.
 
 ## Verificação
 

@@ -1,0 +1,123 @@
+{
+  "edicoes": [
+    {
+      "capa": "flor",
+      "data_inicio": "2027-04-29",
+      "data_fim": "2027-05-30",
+      "fonte": "https://www.visitmadeira.com/pt/a-acontecer/eventos/festa-da-flor/"
+    },
+    {
+      "capa": "sardinha",
+      "data_inicio": "2027-08-03",
+      "data_fim": "2027-08-08",
+      "fonte": "https://vivaportimao.pt/noticias/noticia?idNoticia=3046"
+    }
+  ],
+  "cartazes": {
+    "agonia": {
+      "fonte": "https://festasdagonia.com/programa/",
+      "horarios": [
+        {"inicio":"2026-08-16T09:30:00+01:00","atividade":"Concerto na Praça da República","artista":"Banda Visconde de Salreu"},
+        {"inicio":"2026-08-17T21:00:00+01:00","atividade":"Avenida dos Combatentes","artista":"Banda de Gaitas São Tiago de Cardielos"},
+        {"inicio":"2026-08-18T22:00:00+01:00","atividade":"Festa do Traje no Centro Cultural","artista":""},
+        {"inicio":"2026-08-19T16:00:00+01:00","atividade":"Desfile da Mordomia","artista":""},
+        {"inicio":"2026-08-19T22:00:00+01:00","atividade":"Concerto no Campo d’Agonia","artista":"Augusto Canário & Amigos"},
+        {"inicio":"2026-08-20T09:30:00+01:00","atividade":"Concerto na Praça da República","artista":"Banda Nova de Barroselas"},
+        {"inicio":"2026-08-21T22:00:00+01:00","atividade":"Festival de Folclore na Praça da Liberdade","artista":""}
+      ]
+    },
+    "joao": {
+      "fonte": "https://www.agenda-porto.pt/page/festas-sao-joao-2026-1779981091893/",
+      "horarios": [
+        {"inicio":"2026-06-23T20:00:00+01:00","atividade":"Música nos Aliados","artista":"Fernando Alvim"},
+        {"inicio":"2026-06-23T22:00:00+01:00","atividade":"Concerto nos Aliados","artista":"Quinta do Bill"},
+        {"inicio":"2026-06-24T00:00:00+01:00","atividade":"Fogo de artifício no Douro","artista":""},
+        {"inicio":"2026-06-24T00:20:00+01:00","atividade":"Concerto nos Aliados","artista":"Tony Carreira"},
+        {"inicio":"2026-06-24T02:10:00+01:00","atividade":"Música nos Aliados","artista":"Dupla Mete Cá Sets"}
+      ]
+    },
+    "antonio": {
+      "fonte": "https://egeac.pt/evento/desfile-marchas-populares-de-lisboa/",
+      "horarios": [
+        {"inicio":"2026-06-12T21:00:00+01:00","atividade":"Desfile das Marchas Populares na Avenida da Liberdade","artista":""}
+      ]
+    },
+    "flor": {
+      "fonte": "https://oquefazernamadeira.pt/eventos/grande-cortejo-alegorico-na-festa-da-flor-2026/",
+      "horarios": [
+        {"inicio":"2026-05-03T16:30:00+01:00","atividade":"Cortejo Alegórico da Flor no Funchal","artista":""}
+      ]
+    },
+    "obidos": {
+      "fonte": "https://mercadomedievalobidos.pt/grupos-espetaculo/fazenda-dos-animais/",
+      "horarios": [
+        {"inicio":"2026-07-16T19:00:00+01:00","atividade":"Cortejo da Granja na Liça","artista":"Fazenda dos Animais"}
+      ]
+    },
+    "sardinha": {
+      "fonte": "https://www.vivaportimao.pt/noticias/noticia?idNoticia=2940",
+      "horarios": [
+        {"inicio":"2026-08-04T22:00:00+01:00","atividade":"Concerto no palco principal","artista":"Matias Damásio"},
+        {"inicio":"2026-08-05T22:00:00+01:00","atividade":"Concerto no palco principal","artista":"Némanus"},
+        {"inicio":"2026-08-06T22:00:00+01:00","atividade":"Concerto no palco principal","artista":"Átoa"},
+        {"inicio":"2026-08-07T22:00:00+01:00","atividade":"Concerto no palco principal","artista":"Cuca Roseta"},
+        {"inicio":"2026-08-08T22:00:00+01:00","atividade":"Concerto no palco principal","artista":"Fernando Daniel"},
+        {"inicio":"2026-08-09T22:00:00+01:00","atividade":"Concerto no palco principal","artista":"Xutos & Pontapés"}
+      ]
+    },
+    "gualterianas": {
+      "fonte": "https://em.guimaraes.pt/cultura/geo_evento-86/dillaz",
+      "horarios": [
+        {"inicio":"2026-08-01T22:00:00+01:00","atividade":"Concerto no Largo do Toural","artista":"Dillaz"},
+        {"inicio":"2026-08-03T21:30:00+01:00","atividade":"Marcha Gualteriana","artista":"","fonte":"https://em.guimaraes.pt/cultura/geo_evento-86/marcha-gualteriana-2026"}
+      ]
+    },
+    "mateus": {
+      "fonte": "https://feirasaomateus.pt/agenda",
+      "horarios": [
+        {"inicio":"2026-08-21T22:00:00+01:00","atividade":"Concerto no Palco Visit Viseu","artista":"Wet Bed Gang"},
+        {"inicio":"2026-08-22T19:30:00+01:00","atividade":"Atuação na Praça Viriato","artista":"Rancho Folclórico da Associação Cultural e Recreativa de Lordosa"}
+      ]
+    },
+    "viagem": {
+      "fonte": "https://viagemmedieval.com/uploads/2026/VM2026-PT.pdf#page=4",
+      "horarios": [
+        {"inicio":"2026-08-02T19:00:00+01:00","atividade":"Cortejo real de D. Teresa e o Condado Portucalense","artista":""},
+        {"inicio":"2026-08-09T19:00:00+01:00","atividade":"Cortejo real nas vésperas de Portugal","artista":""}
+      ]
+    },
+    "cruzes": {
+      "fonte": "https://www.cm-barcelos.pt/wp-content/uploads/2026/03/Programa_Festa-das-Cruzes-2026-1.pdf#page=2",
+      "horarios": [
+        {"inicio":"2026-04-30T22:30:00+01:00","atividade":"Concerto na frente ribeirinha","artista":"Mariza","fonte":"https://www.cm-barcelos.pt/2026/04/barcelos-em-contagem-decrescente-para-a-festa-das-cruzes/"},
+        {"inicio":"2026-05-01T22:00:00+01:00","atividade":"Concerto no Palco Cruzes","artista":"D.A.M.A"},
+        {"inicio":"2026-05-02T22:00:00+01:00","atividade":"Concerto no Palco Cruzes","artista":"Matias Damásio"}
+      ]
+    },
+    "coura": {
+      "fonte": "https://tiltmag.pt/vodafone-paredes-de-coura-revela-horarios-da-edicao-de-2026/",
+      "horarios": [
+        {"inicio":"2026-08-12T19:15:00+01:00","atividade":"Palco Vodafone","artista":"First Breath After Coma e Salvador Sobral"},
+        {"inicio":"2026-08-12T21:00:00+01:00","atividade":"Palco Vodafone","artista":"CMAT"},
+        {"inicio":"2026-08-12T23:05:00+01:00","atividade":"Palco Vodafone","artista":"Wet Leg"},
+        {"inicio":"2026-08-13T01:25:00+01:00","atividade":"Palco Vodafone","artista":"Kneecap"},
+        {"inicio":"2026-08-13T17:10:00+01:00","atividade":"Palco Vodafone","artista":"A Garota Não"},
+        {"inicio":"2026-08-13T19:00:00+01:00","atividade":"Palco Vodafone","artista":"Aldous Harding"},
+        {"inicio":"2026-08-14T01:30:00+01:00","atividade":"Palco Vodafone","artista":"Underworld"},
+        {"inicio":"2026-08-14T22:45:00+01:00","atividade":"Palco Vodafone","artista":"Bloc Party"},
+        {"inicio":"2026-08-15T17:10:00+01:00","atividade":"Palco Vodafone","artista":"Patrick Watson"},
+        {"inicio":"2026-08-15T22:45:00+01:00","atividade":"Palco Vodafone","artista":"Thundercat"}
+      ]
+    },
+    "remedios": {
+      "fonte": "https://agendadeconcertos.com/festa/festas-de-lamego-senhora-dos-remedios/",
+      "horarios": [
+        {"inicio":"2026-08-27T21:00:00+01:00","atividade":"Abertura na Avenida Dr. Alfredo de Sousa","artista":""},
+        {"inicio":"2026-08-27T22:00:00+01:00","atividade":"Concerto no Largo D. Dinis","artista":"Xutos & Pontapés"},
+        {"inicio":"2026-08-28T22:00:00+01:00","atividade":"Concerto no Largo D. Dinis","artista":"Vizinhos"},
+        {"inicio":"2026-08-29T22:00:00+01:00","atividade":"Concerto no Largo D. Dinis","artista":"Sara Correia"},
+        {"inicio":"2026-09-03T22:00:00+01:00","atividade":"Concerto no Largo D. Dinis","artista":"Santamaria"}
+      ]
+    }
+  }
+}

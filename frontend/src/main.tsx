@@ -90,7 +90,18 @@ function App() {
     const pedido = new AbortController();
     avisar("");
     pesquisar(consulta, pedido.signal, completa)
-      .then(valor => { if (!pedido.signal.aborted) receber(valor); })
+      .then(valor => {
+        if (pedido.signal.aborted) return;
+        const ultima = Math.max(1, Math.ceil(valor.total / 12));
+        if (!completa && Number(f.pagina) > ultima) {
+          const corrigidos = { ...f, pagina: String(ultima) };
+          const query = parametros(corrigidos);
+          history.replaceState(history.state, "", query ? "/?" + query : "/");
+          definir(corrigidos);
+          return;
+        }
+        receber(valor);
+      })
       .catch(e => { if (!pedido.signal.aborted) avisar(e.message); });
     return () => pedido.abort();
   }, [consulta, tentativa, detalhe, painel, completa, selecao, aguardarConta]);
@@ -151,7 +162,9 @@ function App() {
         </div>
       </div>
       {!completa && !favoritas && !consulta && destaques.length > 0 &&
-        <Destaques pessoal={!!sugestoes.length} festas={destaques} conta={conta} abrir={abrir} />}
+        <Destaques pessoal={!!sugestoes.length} festas={destaques} conta={conta} abrir={abrir}
+          proximoAno={dados?.anos?.find(ano => ano > Number(inicial.ano))}
+          mudarAno={ano => aplicar({ ano: String(ano) })} />}
       <BarraFiltros filtros={f} total={dados?.total} aplicar={aplicar} limpar={limpar}
         abrir={() => mostrar("filtros")}
         calendario={calendario} alternar={() => mudarVista(calendario ? "lista" : "calendario")}
@@ -170,7 +183,7 @@ function App() {
               <Botao variante="principal" onClick={() => aplicar(inicial)}>Explorar festas</Botao>
             </> : <>
               <h2>Não encontrámos festas</h2>
-              <p>Experimenta outra localidade ou escolhe outras datas{f.ano && " de " + f.ano}.</p>
+              <p>Experimenta outra localidade ou escolhe outras datas.</p>
               <Botao variante="principal" onClick={limpar}>Ver todas</Botao>
             </>}
           </div> : <>
@@ -194,7 +207,7 @@ function App() {
     {janela && <Dialogo titulo={janela === "conta" ? (conta.utilizador ? "A minha conta" : "Entrar") :
       janela === "datas" ? "Quando?" : janela === "local" ? "Onde?" : "Filtros"} fechar={() => mostrar(null)}>
       {janela === "conta" ? <ContaForm conta={conta} fechar={() => mostrar(null)} /> :
-        <EscolherFiltros atuais={f} areas={dados?.areas ?? []} anos={dados?.anos ?? [2026]} localidade={conta.utilizador?.localidade} distritos={dados?.distritos ?? []} modo={janela}
+        <EscolherFiltros atuais={f} areas={dados?.areas ?? []} anos={dados?.anos ?? [2026]} localidade={conta.utilizador?.localidade} modo={janela}
           aplicar={v => aplicar({ ...v, q: texto.trim() })} />}
     </Dialogo>}
 

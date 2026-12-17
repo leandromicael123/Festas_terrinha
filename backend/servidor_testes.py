@@ -19,7 +19,10 @@ def main():
     django.setup()
     call_command("migrate", interactive=False, verbosity=0)
     call_command("carregar_2026")
+    call_command("carregar_programas")
     call_command("carregar_avaliacoes_demo")
+    from catalogo.models import EdicaoFesta
+    from comunidade.models import Avaliacao
     from contas.models import PerfilUtilizador
 
     gestor = get_user_model().objects.create_user(
@@ -29,8 +32,14 @@ def main():
         user=gestor, nome_publico="Organização", organizador_validado=True
     )
     get_user_model().objects.create_user("visitante", password="so-para-teste")
-    get_user_model().objects.create_superuser(
+    admin = get_user_model().objects.create_superuser(
         "admin_teste", password="so-para-teste"
+    )
+    Avaliacao.objects.create(
+        edicao=EdicaoFesta.objects.get(capa="antonio", ano=2026),
+        user=admin,
+        estrelas_globais=5,
+        comentario="Opinião da conta de teste.",
     )
     # A data das recomendações é fixa apenas neste servidor isolado.
     with patch("catalogo.gestao.localdate", return_value=date(2026, 12, 16)):

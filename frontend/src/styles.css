@@ -68,7 +68,7 @@ header::before { content: ""; display: block; height: 14px; background: url(/ban
   gap: .7em;
   padding-inline: 1.15em .5em;
 }
-.pesquisa input { width: 100%; height: 2.15em; caret-color: var(--verde) }
+.pesquisa input { width: 100%; height: 44px; caret-color: var(--verde) }
 .pesquisa input::placeholder, .quando span { opacity: 1; color: var(--texto) }
 .pesquisa svg { width: 1.4em; height: 1.4em }
 .quando { position: relative; white-space: nowrap; overflow: hidden }
@@ -99,9 +99,9 @@ header::before { content: ""; display: block; height: 14px; background: url(/ban
   align-items: center;
   justify-content: space-between;
 }
-.titulo { padding-block: clamp(16px, 1.16vw, 22px) 5px; gap: 12px }
+.titulo { padding-block: 14px 4px; gap: 12px }
 h1 {
-  font: 400 clamp(42px, 4.65vw, 82px)/1.13 Anton, Impact, sans-serif;
+  font: 400 clamp(38px, 3.75vw, 62px)/1.13 Anton, Impact, sans-serif;
   color: var(--folha);
   letter-spacing: -.025em;
 }
@@ -170,6 +170,7 @@ h1 {
 }
 .foto[src="/manjerico.svg"] { object-fit: contain; padding: 15% }
 .foto.flor { object-position: center 18% }
+.foto.cruzes { object-position: center top }
 .foto.joao { filter: brightness(1.24) saturate(1.12) }
 .foto.antonio { filter: brightness(1.14) }
 .resultado .foto { margin-bottom: .18em }
@@ -210,7 +211,37 @@ dialog::backdrop { background: rgb(0 20 9 / 48%) }
 h2 { font-size: 1.6rem; letter-spacing: -.025em }
 .opcoes { display: grid; gap: 20px; line-height: 1.45 }
 .opcoes p { overflow-wrap: anywhere }
-.opcoes .acoes { position: sticky; bottom: 0; background: white; padding-block: 10px; margin-bottom: -10px }
+.opcoes .acoes { position: sticky; bottom: 0; background: white; padding-block: 10px; margin-bottom: -10px; z-index: 1 }
+.opcoes.painel-filtros { gap: 12px }
+.painel-filtros .acoes { border-top: 1px solid var(--linha) }
+.painel-filtros .atalhos { justify-content: space-between }
+.painel-filtros fieldset:has(.atalhos) { position: relative; padding-top: 5px }
+.painel-filtros .atalhos { position: absolute; right: 0; top: -38px; gap: 14px }
+.opcoes.painel-filtros .atalhos select { height: 40px }
+.painel-filtros .datas { margin-bottom: 10px }
+.painel-filtros .zona-filtros { display: grid; gap: 6px 12px; align-items: end }
+.zona-filtros button { justify-self: start; color: var(--verde) }
+.zona-filtros p, .zona-filtros button { grid-column: 1/-1 }
+.painel-filtros input, .painel-filtros select { scroll-margin-block: 85px }
+@media (min-width: 700px) {
+  dialog:has(.painel-filtros[data-modo=filtros]) { width: 610px }
+  .painel-filtros[data-modo=filtros] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px }
+  .painel-filtros[data-modo=filtros] > :is(fieldset, div) { grid-column: 1 / -1 }
+  .painel-filtros .zona-filtros { column-gap: 20px }
+}
+@media (min-width: 430px) {
+  .zona-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (min-width: 981px) and (max-height: 880px) {
+  .marca { font-size: clamp(30px, 2.55vw, 40px) }
+  .titulo h1 { font-size: clamp(38px, 3.3vw, 48px) }
+  .titulo { padding-block: 10px 0 }
+  .titulo .ver-mapa { font-size: 19px }
+  .largura .destaques { margin-block: 4px 8px }
+  .largura .ferramentas { font-size: 17px }
+  .largura #resultados { margin-top: 15px }
+  .grelha .foto { aspect-ratio: 1.7 }
+}
 .opcoes label, .opcoes legend { display: block; font-weight: 650; padding: 0 }
 .opcoes legend { margin-bottom: 8px }
 .opcoes fieldset { border: none; padding: 0; margin: 0; min-width: 0 }

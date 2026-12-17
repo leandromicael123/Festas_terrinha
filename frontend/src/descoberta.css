@@ -1,11 +1,12 @@
-.destaques { margin: 16px 0 22px }
+.destaques { margin: 6px 0 13px }
+.topo-destaques { display: flex; align-items: center; gap: 18px; margin-bottom: 6px }
+.topo-destaques button { color: var(--verde); font-size: 15px }
 .destaques h2 {
   display: flex;
   align-items: center;
-  font-size: clamp(22px, 1.94vw, 32px);
+  font-size: clamp(21px, 1.7vw, 27px);
   font-weight: 800;
   gap: .28em;
-  margin-bottom: 14px;
 }
 .destaques h2 svg { color: var(--vermelho); width: 1em; height: 1em; stroke-width: 2.2 }
 .carrossel { position: relative; container-type: inline-size; --colunas: 5 }
@@ -33,9 +34,9 @@
   font-size: clamp(14px, 1.02vw, 17px);
   line-height: 1.2;
 }
-.chamada b { font-size: 1.21em; line-height: 1.14; letter-spacing: -.025em; color: #141615 }
+.chamada b { font-size: 1.21em; line-height: 1.14; letter-spacing: -.025em; color: var(--tinta) }
 .chamada:hover b, .ver-opinioes:hover b { text-decoration: underline; text-underline-offset: 3px }
-.chamada .foto { aspect-ratio: 1.78; margin-bottom: 5px; border-radius: 7px }
+.chamada .foto { aspect-ratio: 2; margin-bottom: 3px; border-radius: 7px }
 .chamada time {
   position: absolute;
   top: 10px;
@@ -52,7 +53,7 @@
 .carrossel .coracao svg { width: 19px; height: 19px }
 .seta {
   position: absolute;
-  top: calc(((100cqw + var(--espaco)) / var(--colunas) - var(--espaco)) / 3.56 - 22px);
+  top: calc(((100cqw + var(--espaco)) / var(--colunas) - var(--espaco)) / 4 - 22px);
   width: 44px;
   background: white;
   border: 1px solid var(--risco);
@@ -65,7 +66,9 @@
 .ver-opinioes { max-width: 100%; justify-content: start; font-size: clamp(14px, 1.11vw, 18px) }
 .carrossel .ver-opinioes { font-size: clamp(14px, 1vw, 16px); min-height: 36px }
 .pontuacao { display: inline-flex; gap: .28em; align-items: center; flex-wrap: wrap; color: var(--texto) }
-.pontuacao b { color: #141615 }
+.pontuacao b { color: var(--tinta) }
+.avaliar { display: inline-flex; gap: 5px; align-items: center; color: var(--verde); font-weight: 600 }
+.ver-opinioes:hover .avaliar { text-decoration: underline }
 .pontuacao svg, .opiniao-form fieldset label { color: var(--estrela) }
 .pontuacao small { font-size: max(.85em, 12px); margin-left: .25em }
 .opinioes { display: grid; gap: 14px; line-height: 1.4; overflow-wrap: anywhere }

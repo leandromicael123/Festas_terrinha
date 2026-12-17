@@ -132,7 +132,7 @@ test("avaliação com etiquetas e fotografia conserva os detalhes ao editar", as
   await page.keyboard.press("Escape");
   await notas.getByText("Remover",{exact:true}).click();
   await notas.getByText("Confirmar remoção").click();
-  await expect(notas).toContainText("Demonstração");
+  await expect(notas).toContainText("Sem avaliações");
 });
 
 test("editor de cartaz e multimédia respeita datas e aceita fotografias e vídeos", async ({page}) => {

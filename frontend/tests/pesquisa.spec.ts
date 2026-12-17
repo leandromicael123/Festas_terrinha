@@ -66,28 +66,52 @@ test("intervalo invertido, último dia incluído e mês completo", async ({ page
 test("falha temporária, nova tentativa e pesquisa vazia", async ({ page }) => {
   await page.route("**/edicoes/pesquisa/**", route => route.abort(), { times: 1 });
   await page.goto("/?q=inexistente");
+  await expect(page.getByRole("alert")).toContainText("Não foi possível contactar o servidor.");
   await page.getByText("Tentar novamente").click();
   await expect(page.getByRole("status")).toContainText("Não encontrámos festas");
   await page.getByRole("button", { name: "Ver todas", exact: true }).click();
   await expect(page.locator(".resultado")).toHaveCount(12);
 });
 
+test("respostas ilegíveis mostram um erro em português e preservam a pesquisa", async ({ page }) => {
+  const respostas = ["<html>", "null", '{"total":-1}'];
+  await page.route("**/edicoes/pesquisa/**", route =>
+    route.fulfill({ contentType: "application/json", body: respostas.shift() }), { times: 3 });
+  await page.goto("/?q=Porto");
+  const aviso = page.getByRole("alert");
+  await expect(aviso).toContainText("Não foi possível ler a resposta do servidor.");
+  for (let i = 0; i < 2; i++) {
+    await Promise.all([
+      page.waitForResponse(r => r.url().includes("/edicoes/pesquisa/")),
+      page.getByText("Tentar novamente").click(),
+    ]);
+    await expect(aviso).toContainText("Não foi possível ler o calendário.");
+  }
+  await page.getByText("Tentar novamente").click();
+  await expect(page.locator(".nome")).toHaveText("São João do Porto");
+  await expect(page.getByRole("searchbox")).toHaveValue("Porto");
+});
+
 test("favoritos locais e da conta ficam separados, com sessão e CSRF reais", async ({ page }) => {
+  const nome = "favoritos" + Date.now();
   await page.goto("/");
   await page.locator(".grelha").getByLabel(/Guardar nos favoritos.*Agonia/).click();
   await page.reload();
   await expect(page.locator(".grelha").getByLabel(/Retirar dos favoritos.*Agonia/)).toBeVisible();
   await page.getByLabel("Entrar").click();
-  await page.getByLabel("Nome de utilizador").fill("visitante");
-  await page.getByLabel("Palavra-passe").fill("so-para-teste");
-  await page.getByRole("dialog").getByRole("button", { name: "Entrar" }).click();
+  const conta = page.getByRole("dialog");
+  await conta.getByText("Criar uma conta").click();
+  await conta.getByLabel("Nome público nas avaliações").fill(nome);
+  await conta.getByLabel("Nome de utilizador").fill(nome);
+  await conta.getByLabel("Palavra-passe").fill("ContaTeste!72x");
+  await conta.getByText("Criar conta", { exact: true }).click();
   await expect(page.locator(".grelha").getByLabel(/Guardar nos favoritos.*Agonia/)).toBeVisible();
   await page.locator(".grelha").getByLabel(/Guardar nos favoritos.*Santo António/).click();
   await expect(page.locator(".grelha").getByLabel(/Retirar dos favoritos.*Santo António/)).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: "Favoritos", exact: true }).click();
   await expect(page.locator(".nome")).toHaveText(["Santo António"]);
-  await page.getByLabel("visitante").click();
+  await page.getByLabel(nome, { exact: true }).click();
   await page.getByText("Sair", { exact: true }).click();
   await expect(page.locator(".nome")).toHaveText(["Romaria d’Agonia"]);
 });

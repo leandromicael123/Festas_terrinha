@@ -92,7 +92,7 @@ function CalendarioEdicoes({ edicoes, aoAbrir, inicio, fim }: Props) {
       <h2>{new Date(dia + "T12:00").toLocaleDateString("pt-PT",{day:"numeric", month:"long"})}</h2>
       {!selecionadas.length && <p>Sem festas neste dia. Escolhe uma data assinalada.</p>}
       {selecionadas.map(e => <Botao key={e.id} onClick={() => aoAbrir(e)}>
-        <Foto festa={e}/><span><time>{datas(e.data_inicio,e.data_fim)}</time>
+        <Foto festa={e} uso="calendario"/><span><time>{datas(e.data_inicio,e.data_fim)}</time>
         <strong>{e.nome_festa}</strong>{e.localidade}</span>
       </Botao>)}
     </div>

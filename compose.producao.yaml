@@ -1,0 +1,39 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      target: producao
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Defina DJANGO_SECRET_KEY}
+      FESTAS_HOST: ${FESTAS_HOST:-localhost}
+    volumes:
+      - base:/dados
+      - imagens:/srv/media
+      - estaticos:/srv/static
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      target: producao
+    environment:
+      FESTAS_HOST: ${FESTAS_HOST:-localhost}
+    ports:
+      - "${FESTAS_BIND:-127.0.0.1}:${FESTAS_HTTPS:-8443}:443"
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - imagens:/srv/media:ro
+      - estaticos:/srv/static:ro
+      - certificados:/data
+    restart: unless-stopped
+volumes:
+  base:
+  imagens:
+  estaticos:
+  certificados:

@@ -73,9 +73,7 @@ class EdicaoFesta(models.Model):
         return f"{self.festa} ({self.ano})"
 
     def notas_visiveis(self):
-        notas = self.avaliacoes.filter(oculto=False)
-        reais = notas.filter(demonstracao=False)
-        return reais if reais.exists() else notas
+        return self.avaliacoes.filter(oculto=False, demonstracao=False)
 
     def media_estrelas(self):
         return self.notas_visiveis().aggregate(
@@ -90,6 +88,7 @@ class ItemCartaz(models.Model):
     artista = models.CharField(max_length=160, blank=True)
     atividade = models.CharField(max_length=180)
     inicio = models.DateTimeField()
+    fonte = models.URLField(max_length=500, blank=True)
 
     class Meta:
         ordering = ["inicio", "pk"]

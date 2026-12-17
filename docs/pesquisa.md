@@ -1,17 +1,17 @@
-# Pesquisa de festas em 2026
+# Pesquisa de festas em Portugal
 
 ## O que mudou
 
-A página original pedia todas as edições aprovadas, com duas festas de demonstração e sem pesquisa. A tabela Festa já distinguia localidade, concelho, distrito e categoria. A tabela EdicaoFesta já tinha datas, coordenadas, preço e aprovação. A nova consulta combina estes campos no Django e devolve uma página de cada vez. Um índice cobre ano, aprovação e início. O SQLite normaliza os termos em português também quando a pesquisa vem sem acentos.
+A pesquisa combina os campos da festa e da edição com os nomes dos artistas no cartaz. O SQLite normaliza os termos em português, incluindo as pesquisas sem acentos. O Django filtra edições aprovadas e usa um índice por ano, aprovação e início. A lista tem 12 resultados por página. O mapa e o calendário pedem lotes de até 120 resultados e reúnem as páginas necessárias.
 
 ## Critérios de apresentação
 
 - A [navegação do GetYourGuide](https://www.getyourguide.com/pt-pt/) inspirou a pesquisa junto à marca e a comparação direta de resultados com fotografia, data e localidade. Mantivemos o título da imagem fornecida e demos prioridade às festas na primeira vista.
 - A [descrição do São João](https://aromariadeportugal.pt/l/sao-joao-do-porto/) e o [programa das Gualterianas](https://aromariadeportugal.pt/l/festas-gualterianas-em-guimaraes/) ajudam a distinguir a noite principal do programa completo. Em Guimarães a pesquisa começa a 24 de julho, com o artesanato. O fim de semana principal vai de 31 de julho a 3 de agosto.
-- A [investigação do Baymard sobre filtros aplicados](https://baymard.com/research-articles/how-to-design-applied-filters) orientou o resumo removível acima dos resultados. Até 980 px, a categoria abre no painel de filtros. Os controlos de filtragem e ordenação ficam lado a lado, sem uma faixa horizontal que corte os nomes das categorias. Duas colunas permitem comparar quatro festas sem perder a leitura.
-- A fila «Em destaque» segue a organização da [página de Lisboa do GetYourGuide](https://www.getyourguide.com/pt-pt/lisboa-l42/) e a descoberta por fotografia e classificação da [app Too Good To Go](https://www.toogoodtogo.com/en-gb/how-does-the-app-work). No telemóvel apresenta duas festas completas, com deslize horizontal e botões para navegar. Uma pesquisa ou filtro leva diretamente à lista.
-- A grelha começa pela seleção editorial de 2026. A fila destaca até oito edições por soma de favoritos de contas e avaliações reais, sem estimar assistência ou popularidade em tempo real. Em caso de empate, usa o número e a média dos exemplos, a prioridade editorial e o identificador.
-- As avaliações de demonstração são fictícias e pertencem a contas inativas. Quando há pelo menos uma avaliação real numa edição, a lista de comentários, a contagem e a média dessa edição usam apenas avaliações reais. Se a última for removida, os exemplos voltam a aparecer.
+- A [investigação do Baymard sobre filtros aplicados](https://baymard.com/research-articles/how-to-design-applied-filters) orientou o resumo removível acima dos resultados. Até 980 px, a categoria abre no painel de filtros e a ordenação fica junto ao botão «Filtros».
+- A fila «Em destaque» segue a organização da [página de Lisboa do GetYourGuide](https://www.getyourguide.com/pt-pt/lisboa-l42/) e a descoberta por fotografia da [app Too Good To Go](https://www.toogoodtogo.com/en-gb/how-does-the-app-work). No telemóvel apresenta uma festa de cada vez com navegação por gesto e por botão. Uma pesquisa ou filtro leva diretamente à lista.
+- A grelha começa pela seleção editorial de 2026. A fila destaca até oito edições por soma de favoritos de contas e avaliações públicas. Em caso de empate, dá prioridade às festas fora das primeiras quatro posições editoriais e ordena por data e identificador.
+- Os registos de teste e as avaliações ocultas ficam excluídos dos comentários públicos, das médias e dos destaques. Se a última avaliação for retirada, volta a aparecer «Sem avaliações».
 
 ## Dados e direitos de reutilização
 

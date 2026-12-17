@@ -46,11 +46,10 @@ class ResultadoSerializer(EdicaoSerializer):
         return None
 
     def get_notas(self, edicao):
-        exemplo = not edicao.reais and bool(edicao.exemplos)
         return {
-            "media": edicao.media_demo if exemplo else edicao.media_real,
-            "total": edicao.reais or edicao.exemplos,
-            "demonstracao": exemplo,
+            "media": edicao.media_real,
+            "total": edicao.reais,
+            "demonstracao": False,
         }
 
     categoria = serializers.CharField(source="festa.categoria")
@@ -76,6 +75,9 @@ class ResultadoSerializer(EdicaoSerializer):
 
 
 class PesquisaSerializer(serializers.Serializer):
+    vista = serializers.ChoiceField(
+        choices=("lista", "agenda"), default="lista"
+    )
     ano = serializers.IntegerField(
         min_value=ANO_MINIMO, max_value=ANO_MAXIMO, required=False
     )

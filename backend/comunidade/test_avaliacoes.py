@@ -43,8 +43,13 @@ class AvaliacoesTests(TestCase):
             self.assertFalse(nota.user.is_active)
             self.assertFalse(nota.user.has_usable_password())
         self.assertEqual(
-            self.resumo(), {"total": 2, "media": 4.5, "demonstracao": True}
+            self.resumo(), {"total": 0, "media": None, "demonstracao": False}
         )
+        self.assertEqual(self.client.get(self.url).json()["avaliacoes"], [])
+        self.assertIsNone(self.edicao.media_estrelas())
+        self.assertEqual(self.client.get(PESQUISA, {"nota": 1}).json()[
+            "total"
+        ], 0)
 
     def test_media_real_contagem_e_permissoes(self):
         self.client.force_login(self.user)
@@ -68,7 +73,7 @@ class AvaliacoesTests(TestCase):
         self.assertEqual(destaque["id"], self.edicao.pk)
         self.client.force_login(self.user)
         self.client.delete(self.url)
-        self.assertTrue(self.resumo()["demonstracao"])
+        self.assertEqual(self.resumo()["total"], 0)
 
     def test_acesso_e_limites(self):
         self.assertEqual(self.nota(4).status_code, 403)

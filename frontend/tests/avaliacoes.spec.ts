@@ -32,18 +32,19 @@ test("falha e recuperação da leitura das avaliações", async ({ page }) => {
   const dialogo = page.locator(".opinioes");
   await expect(dialogo.getByRole("alert")).toContainText("carregar as avaliações");
   await dialogo.getByText("Tentar novamente").click();
-  await expect(dialogo.getByRole("article").first()).toContainText("Demonstração");
+  await expect(dialogo.getByRole("article").first()).toContainText("Opinião da conta de teste");
 });
 
-test("registo e avaliação real no telemóvel substituem exemplos até à remoção", async ({ page }) => {
+test("só a opinião publicada fica visível até à remoção", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/?q=agonia");
   const abrir = page.getByLabel(/Avaliações de Romaria/);
   const ficha = page.locator(".opinioes");
   const conta = page.getByRole("dialog");
-  await expect(abrir).toContainText("Demonstração");
+  await expect(abrir).toContainText("Avaliar");
   await abrir.click();
-  await expect(ficha.getByRole("article")).toHaveCount(2);
+  await expect(ficha.getByText("Sem avaliações")).toBeVisible();
+  await expect(ficha.getByRole("article")).toHaveCount(0);
   await ficha.getByText("Entrar para avaliar").click();
   await conta.getByText("Criar uma conta").click();
   await conta.getByLabel("Nome público nas avaliações").fill("Alice");
@@ -73,6 +74,7 @@ test("registo e avaliação real no telemóvel substituem exemplos até à remo�
   await expect(ficha.locator(".linha-nota")).toContainText("5,0 (1)");
   await ficha.getByText("Remover", { exact: true }).click();
   await ficha.getByText("Confirmar remoção").click();
-  await expect(ficha).toContainText("Demonstração");
-  await expect(ficha.getByRole("article")).toHaveCount(2);
+  await expect(ficha.getByText("Sem avaliações")).toBeVisible();
+  await expect(ficha).not.toContainText(/demonstração|fictícios/i);
+  await expect(ficha.getByRole("article")).toHaveCount(0);
 });

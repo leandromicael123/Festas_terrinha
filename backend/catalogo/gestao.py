@@ -34,17 +34,12 @@ def ficha(request, pk, por_festa=False):
         .values("id", "ano", "data_inicio")
     )
     dados["cartaz"] = list(
-        edicao.cartaz.values("artista", "atividade", "inicio")
+        edicao.cartaz.values("artista", "atividade", "inicio", "fonte")
     )
     dados["publicacoes"] = publicacoes(edicao, request.user)
-    dados["videos"] = list(
-        edicao.multimedia.exclude(video_url="").values_list(
-            "video_url", flat=True
-        )
-    )
-    dados["fotos"] = [
-        m.fotografia.url for m in edicao.multimedia.all() if m.fotografia
-    ]
+    media = edicao.multimedia.order_by("pk")
+    dados["videos"] = [m.video_url for m in media if m.video_url]
+    dados["fotos"] = [m.fotografia.url for m in media if m.fotografia]
     return Response(dados)
 
 

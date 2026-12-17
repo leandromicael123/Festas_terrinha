@@ -14,9 +14,9 @@ const mesesDoAno = (ano: string) => Array.from({ length: 12 }, (_, i) => {
   };
 });
 
-export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos, localidade }: {
+export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, localidade }: {
   areas: Area[]; anos: number[]; localidade?: string;
-  atuais: Filtros; distritos: string[]; modo: "datas" | "filtros" | "local"; aplicar: (v: Partial<Filtros>) => void;
+  atuais: Filtros; modo: "datas" | "filtros" | "local"; aplicar: (v: Partial<Filtros>) => void;
 }) {
   const soData = modo === "datas";
   const soLocal = modo === "local";
@@ -31,6 +31,8 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
   const [distrito, zona] = useState(atuais.distrito);
   const [entrada, custo] = useState(atuais.entrada);
   const [categoria, escolher] = useState(atuais.categoria);
+  const areas = todas.filter(a => !ano || a.ano === Number(ano));
+  const distritos = [...new Set(areas.map(a => a.festa__distrito))].sort((a,b) => a.localeCompare(b,"pt-PT"));
   const municipios = [...new Set(areas.filter(a => !distrito || distrito === a.festa__distrito)
     .map(a => a.festa__concelho))].sort((a,b) => a.localeCompare(b,"pt-PT"));
   function cancelarLocalizacao() {
@@ -60,7 +62,7 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
   }
   const invalido = Boolean(inicio && fim && fim < inicio);
   const completo = meses.find(m => m.inicio === inicio && m.fim === fim);
-  return <form className="opcoes" onSubmit={e => {
+  return <form className="opcoes painel-filtros" data-modo={modo} onSubmit={e => {
     e.preventDefault();
     if (!invalido) aplicar({ inicio, fim, distrito, entrada, categoria, nota, ano, concelho });
   }}>
@@ -70,8 +72,14 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
         {categorias.map(c => <option key={c}>{c}</option>)}
       </select>
     </label>}
+    {modo === "filtros" && <label>Avaliação mínima
+      <select value={nota} onChange={e => avaliar(e.target.value)}>
+        <option value="">Todas as avaliações</option>
+        {[3,4,4.5,5].map(n => <option key={n} value={n}>{n.toLocaleString("pt-PT")} ou mais</option>)}
+      </select>
+    </label>}
     {!soLocal && <fieldset>
-      <legend>{ano ? "Datas de " + ano : "Datas"}</legend>
+      <legend>{ano && anos.length < 2 && !atuais.favoritos ? "Datas de " + ano : "Datas"}</legend>
       <div className="atalhos">
         <Botao variante="texto" onClick={() => {
           const hoje = new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Lisbon"});
@@ -101,34 +109,26 @@ export function EscolherFiltros({ atuais, distritos, modo, aplicar, areas, anos,
         </select></label>
       </>}
     </fieldset>}
-    {!soData && <>
+    {!soData && <div className="zona-filtros">
       <label>Distrito ou região autónoma
         <select value={distrito} onChange={e => {cancelarLocalizacao(); zona(e.target.value); selecionar("");}}>
           <option value="">Todo o país</option>
           {distritos.map(d => <option key={d}>{d}</option>)}
         </select>
       </label>
-      <div>
-        <label>Concelho<select value={concelho} onChange={e=>{cancelarLocalizacao(); selecionar(e.target.value);}}>
+      <label>Concelho<select value={concelho} onChange={e=>{cancelarLocalizacao(); selecionar(e.target.value);}}>
           <option value="">Todos os concelhos</option>
           {municipios.map(m => <option key={m}>{m}</option>)}
-        </select></label>
-        <Botao variante="texto" onClick={naArea}>Na minha área</Botao>
-        {info && <p role="status">{info}</p>}
-      </div>
-    </>}
-    {modo === "filtros" && <>
-      <label>Avaliação mínima<select value={nota} onChange={e => avaliar(e.target.value)}>
-        <option value="">Todas as avaliações</option>
-        {[3,4,4.5,5].map(n => <option key={n} value={n}>{n.toLocaleString("pt-PT")} ou mais</option>)}
       </select></label>
-      <fieldset>
-        <legend>Entrada</legend>
-        {[["", "Todas"], ["livre", "Livre"], ["paga", "Paga"]].map(([v, texto]) =>
-          <label className="radio" key={v}><input type="radio" name="entrada" value={v}
-            checked={entrada === v} onChange={() => custo(v)} />{texto}</label>)}
-      </fieldset>
-    </>}
+      <Botao variante="texto" onClick={naArea}>Na minha área</Botao>
+      {info && <p role="status">{info}</p>}
+    </div>}
+    {modo === "filtros" && <fieldset>
+      <legend>Entrada</legend>
+      {[["", "Todas"], ["livre", "Livre"], ["paga", "Paga"]].map(([v, texto]) =>
+        <label className="radio" key={v}><input type="radio" name="entrada" value={v}
+          checked={entrada === v} onChange={() => custo(v)} />{texto}</label>)}
+    </fieldset>}
     <div className="acoes">
       <Botao variante="texto" onClick={() => {
         cancelarLocalizacao();

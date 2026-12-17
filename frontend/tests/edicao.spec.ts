@@ -20,6 +20,8 @@ test("galeria, ligação permanente e denúncia a partir da edição", async ({p
   await page.getByLabel("Fotografia seguinte").click();
   await expect(page.getByRole("dialog")).toContainText("2 / 3");
   await page.keyboard.press("Escape");
+  await page.goto("/?q=lisboa");
+  await page.locator(".resultado").click();
   await entrar(page,"visitante");
   await page.getByText("Denunciar",{exact:true}).first().click();
   await page.getByLabel("Motivo da denúncia").fill("Esta opinião contém um erro.");

@@ -6,13 +6,13 @@ Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media par
 
 | Parâmetro | Significado |
 |---|---|
-| q | Até 100 caracteres e 12 palavras. Procura no nome, localidade, concelho, distrito e recinto sem distinguir maiúsculas, acentos ou apóstrofos. |
+| q | Até 100 caracteres e 12 palavras. Procura no nome, localidade, concelho, distrito, recinto e artista sem distinguir maiúsculas, acentos ou apóstrofos. |
 | ano, inicio, fim | Ano por defeito de 2026 e datas civis inclusivas em AAAA-MM-DD. Aceita limites independentes e festas que atravessam o intervalo. |
 | concelho, nota | Concelho exato e média mínima de 1 a 5. |
 | categoria, distrito | Valores exatos, incluindo regiões autónomas no campo distrito. |
 | entrada | livre ou paga. Um preço nulo indica uma tarifa variável ou desconhecida e fica de fora dos dois filtros. |
 | ordem | destaques, data, nome ou preco. Desempate pelo identificador. |
-| pagina | Número a partir de 1. O mapa e a lista apresentam a mesma página de 12 edições. |
+| pagina | Número a partir de 1. A lista mostra 12 edições. Mapa e calendário pedem todas as páginas com `vista=agenda`, até 120 edições por pedido. |
 | ids | Até 100 identificadores separados por vírgula. A interface obtém os favoritos da conta ou do navegador. |
 
 A resposta inclui total, distritos e resultados. Os tipos vivem em `src/api.ts`. Uma consulta inválida devolve 400. Ao mudar os filtros, a interface cancela o pedido anterior e atualiza o histórico. O parâmetro favoritos=1 é local à página, sem expor os identificadores na barra de endereços.
@@ -22,7 +22,8 @@ As fichas mostram a fonte do programa e atribuição fotográfica na galeria. Os
 ## Componentes e estilos
 
 - `src/components/ui/` reúne os controlos partilhados. O componente `Botao` usa o tipo `button` por defeito. Indicar `type="submit"` para submeter um formulário. As variantes são `principal`, `texto`, `icone`, `contorno` e `simples`. Usar `aria-label` quando só houver um ícone.
-- `Dialogo` usa o elemento nativo do navegador para gerir foco e Escape. No telemóvel abre na base do ecrã.
+- `Dialogo` usa o elemento nativo do navegador para gerir foco e Escape. Ao fechar, o foco volta ao controlo que abriu o painel. Em telemóvel abre na base do ecrã.
+- `Programa` lista os primeiros três horários, com a opção de expandir e consultar as fontes. `Foto` seleciona a resolução com `srcset` e tenta a fotografia original se a miniatura falhar. Para gerar as variantes das capas em `public/festas/mini/`, executar `npm run imagens` e incluir `src/miniaturas.json` na mesma alteração.
 - `Cabecalho` gere a apresentação da pesquisa e da navegação. `EscolherFiltros` aceita os modos `datas`, `local` e `filtros`. Os três recebem o mesmo estado de pesquisa.
 - `CartaoFesta` serve a lista e o carrossel. Os componentes `Foto`, `Guardar` e `Pontuacao` vivem em `Festa.tsx` e podem ser usados separadamente.
 - `src/styles/tema.css` define cores, espaços e dimensão mínima de toque. `src/components/ui/botoes.css` implementa as variantes. `src/styles/mobile.css` adapta a mesma árvore React até 620 px.

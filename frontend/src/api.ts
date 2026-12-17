@@ -40,7 +40,7 @@ export type Publicacao = Comentario & {
 };
 export type Ficha = Festa & {
   historico: {id: number; ano: number; data_inicio: string}[];
-  cartaz: {atividade: string; artista: string; inicio: string}[];
+  cartaz: {atividade: string; artista: string; inicio: string; fonte: string}[];
   fotos: string[];
   publicacoes: Publicacao[];
   videos: string[];
@@ -50,14 +50,19 @@ export type Avaliacao = {
   id: number; nome: string; estrelas: number; comentario: string; minha: boolean; demonstracao: boolean;
 };
 export type Opinioes = { etiquetas_possiveis: string[]; aspetos: NotasAspetos; minha: Avaliacao | null; avaliacoes: Avaliacao[]; paginas: number };
-export type Area = { festa__concelho: string; festa__distrito: string; latitude: number; longitude: number };
+export type Area = { ano: number; festa__concelho: string; festa__distrito: string; latitude: number; longitude: number };
 export type Resultados = { areas: Area[]; anos: number[]; total: number; resultados: Festa[]; distritos: string[]; destaques: Festa[] };
 export type Sessao = { user: { id: number; username: string; organizador: boolean; pendente: boolean; localidade: string; admin: boolean } | null; csrfToken: string };
 
-export function enviar(url: string, opcoes: RequestInit = {}) {
+export async function enviar(url: string, opcoes: RequestInit = {}) {
   const sinais = [AbortSignal.timeout(15000)];
   if (opcoes.signal) sinais.push(opcoes.signal);
-  return fetch(url, { ...opcoes, signal: AbortSignal.any(sinais) });
+  try {
+    return await fetch(url, { ...opcoes, signal: AbortSignal.any(sinais) });
+  } catch (erro) {
+    if (opcoes.signal?.aborted) throw erro;
+    throw new Error(SEM_SERVIDOR);
+  }
 }
 
 export async function pedido<T>(url: string, opcoes: RequestInit = {}): Promise<T> {
@@ -73,8 +78,13 @@ export async function pedido<T>(url: string, opcoes: RequestInit = {}): Promise<
       resposta.status === 400 && url.includes("/pesquisa/") ? "Verifica os filtros e as datas do ano selecionado." :
       "Não foi possível concluir o pedido.");
   }
-  const texto = await resposta.text();
-  return texto ? JSON.parse(texto) as T : undefined as T;
+  try {
+    const texto = await resposta.text();
+    return texto ? JSON.parse(texto) as T : undefined as T;
+  } catch (erro) {
+    if (opcoes.signal?.aborted) throw erro;
+    throw new Error("Não foi possível ler a resposta do servidor.");
+  }
 }
 
 export function obterEdicoes(signal: AbortSignal) {
@@ -83,7 +93,10 @@ export function obterEdicoes(signal: AbortSignal) {
 
 export async function pesquisar(query: string, signal: AbortSignal, completa = false) {
   const params = new URLSearchParams(query);
-  if (completa) params.delete("pagina");
+  if (completa) {
+    params.delete("pagina");
+    params.set("vista", "agenda");
+  }
   const dados = await pagina(params.toString(), signal);
   // A lista é paginada. Mapa e calendário incluem todos os resultados.
   if (completa && dados.resultados.length && dados.total > dados.resultados.length) {
@@ -99,8 +112,9 @@ export async function pesquisar(query: string, signal: AbortSignal, completa = f
 
 async function pagina(query: string, signal: AbortSignal) {
   const dados = await pedido<Resultados>("/api/catalogo/edicoes/pesquisa/?" + query, { signal });
-  if (!Array.isArray(dados.resultados) || !Array.isArray(dados.distritos) || !Array.isArray(dados.destaques) ||
-      !Number.isInteger(dados.total)) throw new Error("Não foi possível ler o calendário.");
+  if (!Array.isArray(dados?.resultados) || !Array.isArray(dados.distritos) || !Array.isArray(dados.destaques) ||
+      !Array.isArray(dados.areas) || !Array.isArray(dados.anos) || !Number.isSafeInteger(dados.total) ||
+      dados.total < 0) throw new Error("Não foi possível ler o calendário.");
   return dados;
 }
 

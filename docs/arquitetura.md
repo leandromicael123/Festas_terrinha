@@ -50,7 +50,7 @@ A integração combina o mobile `335302f` e a PR #1 `5d4fb03`. Para repetir as v
 | Verificação | Resultado observado |
 |---|---|
 | Django | 60 testes passaram. Sem alterações de modelos pendentes nem problemas em `manage.py check`. |
-| SQLite | Instalação nova e migrações em cópias das duas versões, da base de demonstração e da base local. Nas duas versões, uma publicação oculta e uma avaliação oculta com resposta mantiveram os valores. A denúncia de teste da versão mobile foi conservada. |
+| SQLite | Instalação nova e migrações em cópias das duas versões, da base histórica e da base local. Nas duas versões, uma publicação oculta e uma avaliação oculta com resposta mantiveram os valores. A denúncia de teste da versão mobile foi conservada. |
 | Dados locais | Após a migração, a comparação com a cópia anterior não encontrou diferenças nas edições, avaliações, denúncias, favoritos, perfis ou utilizadores. O SQLite confirmou a integridade e não encontrou chaves estrangeiras inválidas. |
 | React | `npm run build` passou. Os 37 testes TypeScript passaram em Chromium, incluindo falhas de ligação, pedidos sem resultados e navegação móvel. |
 | Interface | Revisão em ecrãs simulados entre 320 e 1440 px, incluindo 620 e 621 px. O seletor de imagens usa português e a data do cartaz reutiliza o formato da pesquisa. |

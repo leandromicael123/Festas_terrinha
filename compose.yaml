@@ -1,7 +1,7 @@
 services:
   backend:
     build: ./backend
-    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py carregar_2026 && python manage.py carregar_avaliacoes_demo && exec python manage.py runserver 0.0.0.0:8000"]
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py carregar_2026 && python manage.py carregar_programas && exec python manage.py runserver 0.0.0.0:8000"]
     ports:
       - "127.0.0.1:${DJANGO_PORT:-8001}:8000"
     volumes:
@@ -9,7 +9,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "127.0.0.1:5173:5173"
+      - "127.0.0.1:${VITE_PORT:-5173}:5173"
     environment:
       BACKEND_URL: http://backend:8000
     volumes:

@@ -79,7 +79,7 @@
   }
   .titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0 }
   .ver-mapa { display: none }
-  .destaques { margin: 10px 0 2px }
+  .destaques { margin: 10px 0 12px }
   .destaques h2, .titulo-mobile {
     font: 800 clamp(20px,5.6vw,24px)/1.1 "Archivo Variable", Arial, sans-serif;
     letter-spacing: -.035em;
@@ -88,7 +88,9 @@
     display: flex;
     align-items: center;
   }
-  .destaques h2 { margin-bottom: 5px }
+  .topo-destaques { margin-bottom: 5px; padding-right: 100px; gap: 12px }
+  .topo-destaques button { white-space: nowrap; font-size: 14px }
+  .topo-destaques h2 { font-size: clamp(18px, 5vw, 22px) }
   .carrossel { --colunas: 1 }
   .carrossel ul { align-items: start }
   .chamada { grid-template-columns: minmax(0,1fr) auto; gap: 4px 6px }
@@ -166,6 +168,11 @@
   dialog { width: 100%; margin: auto 0 0; border-radius: 12px 12px 0 0 }
   .painel { padding: 0 var(--margem) max(20px, env(safe-area-inset-bottom)) }
   .opcoes { gap: 14px }
+  dialog:has(.painel-filtros) { max-height: calc(100dvh - 16px) }
+  .painel:has(.painel-filtros) .topo { padding-block: 6px }
+  .opcoes.painel-filtros { gap: 9px }
+  .painel-filtros fieldset:last-of-type:not(:has(.atalhos)) legend { margin-bottom: 0 }
+  .painel-filtros .acoes { padding-block: 7px }
   .mapa .leaflet-container { height: min(52dvh, 480px) }
   .locais button { min-height: 62px }
 }
@@ -185,6 +192,7 @@
   .chamada b { font-size: 17px }
   .chamada .preco-mobile { font-size: 13px }
   .destaques h2, .titulo-mobile { font-size: 19px }
-  .destaques h2 { max-width: calc(100% - 104px) }
+  .topo-destaques { gap: 6px; padding-right: 90px }
+  .topo-destaques h2 svg { display: none }
   .grelha .ver-opinioes { font-size: 13px }
 }

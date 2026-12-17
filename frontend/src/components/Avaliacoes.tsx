@@ -1,7 +1,7 @@
 import { Fotografias } from "../components/ui/Fotografias";
 import { Imagem } from "./ui/Imagem";
 import { Botao } from "./ui/Botao";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { aspetos, type NotasAspetos, pedido, type Festa, type Opinioes } from "../api";
 import type { useConta } from "../useConta";
@@ -10,7 +10,8 @@ import { media, Pontuacao } from "./Festa";
 import { Denunciar, Responder } from "./Moderacao";
 
 const chaves = Object.keys(aspetos) as (keyof typeof aspetos)[];
-export function Avaliacoes({ festa, conta, entrar, atualizar }: {
+export function Avaliacoes({ festa, conta, entrar, atualizar, aoCarregar }: {
+  aoCarregar: () => void;
   festa: Festa; conta: ReturnType<typeof useConta>; entrar: () => void; atualizar: () => void;
 }) {
   const url = "/api/catalogo/edicoes/" + festa.id + "/avaliacoes/";
@@ -25,6 +26,10 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
   const [parciais, pontuar] = useState<NotasAspetos>({});
   const [nota, avaliar] = useState(0);
   const [texto, escrever] = useState("");
+
+  useLayoutEffect(() => {
+    if (dados || erro) aoCarregar();
+  }, [dados, erro, aoCarregar]);
 
   useEffect(() => {
     const c = new AbortController();
@@ -76,17 +81,16 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
 
   return <section className="opinioes" id="avaliacoes" aria-label="Avaliações da festa">
     <div className="linha-nota"><h2>Avaliações</h2><Pontuacao notas={festa.notas} /></div>
-    {festa.notas.demonstracao && <p className="explicacao">Estas opiniões são exemplos fictícios do calendário de 2026.</p>}
     {erro && <p role="alert">{erro}</p>}
     {mensagem && <p role="status">{mensagem}</p>}
     {!dados ? erro ? <Botao variante="texto" onClick={() => recarregar(n => n + 1)}>Tentar novamente</Botao> :
       <p role="status">A carregar avaliações…</p> : <>
-      <div className="medias">
+      {chaves.some(k => dados.aspetos[k] != null) && <div className="medias">
         {chaves.map(k => dados.aspetos[k] != null && <div key={k}>
           <span>{aspetos[k]}</span><b>{media.format(dados.aspetos[k]!)}</b>
           <meter value={dados.aspetos[k]!} max={5} aria-label={aspetos[k]} />
         </div>)}
-      </div>
+      </div>}
       {!conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar para avaliar</Botao> :
         festa.organizador === conta.utilizador.id ? null : aEditar ? <form className="opiniao-form" onSubmit={e => { e.preventDefault(); enviar(false, e.currentTarget); }}>
           <fieldset>
@@ -142,7 +146,6 @@ export function Avaliacoes({ festa, conta, entrar, atualizar }: {
         <div><b>{a.minha ? "A tua avaliação" : a.nome}</b>
           <span className="pontuacao">{[1,2,3,4,5].map(i => <Star aria-hidden="true" size={16} key={i} fill={a.estrelas >= i ? "currentColor" : "none"} />)}<span className="sr">{a.estrelas} / 5</span></span>
         </div>
-        {a.demonstracao && <small>Demonstração</small>}
         {a.fotografia && <Imagem src={a.fotografia} alt={"Fotografia da avaliação de " + a.nome}/>}
         {a.etiquetas.length > 0 && <p className="atributos">{a.etiquetas.join(" · ")}</p>}
         {a.comentario && <p>{a.comentario}</p>}
