@@ -47,6 +47,11 @@ class EdicaoFesta(models.Model):
     )
     destaque = models.PositiveSmallIntegerField(default=1000)
     fonte = models.URLField(blank=True, max_length=500)
+    chave_externa = models.CharField(
+        max_length=90, null=True, blank=True, unique=True
+    )
+    revisao_externa = models.CharField(max_length=64, blank=True)
+    cartaz_url = models.URLField(blank=True, max_length=600)
     capa = models.SlugField(blank=True)
     autor_foto = models.CharField(max_length=180, blank=True)
     fonte_foto = models.URLField(blank=True, max_length=600)
@@ -87,11 +92,21 @@ class ItemCartaz(models.Model):
     )
     artista = models.CharField(max_length=160, blank=True)
     atividade = models.CharField(max_length=180)
-    inicio = models.DateTimeField()
+    inicio = models.DateTimeField(null=True, blank=True)
+    dia = models.DateField(null=True, blank=True)
     fonte = models.URLField(max_length=500, blank=True)
 
     class Meta:
         ordering = ["inicio", "pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(inicio__isnull=False, dia__isnull=True)
+                    | models.Q(inicio__isnull=True, dia__isnull=False)
+                ),
+                name="cartaz_hora_ou_dia",
+            ),
+        ]
 
 
 class MediaEdicao(models.Model):

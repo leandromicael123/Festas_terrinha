@@ -6,6 +6,7 @@ services:
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Defina DJANGO_SECRET_KEY}
       FESTAS_HOST: ${FESTAS_HOST:-localhost}
+      FESTAS_HSTS_COMPLETO: ${FESTAS_HSTS_COMPLETO:-0}
     volumes:
       - base:/dados
       - imagens:/srv/media
@@ -16,12 +17,26 @@ services:
       timeout: 4s
       retries: 20
     restart: unless-stopped
+  agenda:
+    build:
+      context: ./backend
+      target: producao
+    command: ["python", "manage.py", "sincronizar_agenda", "--continuo"]
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Defina DJANGO_SECRET_KEY}
+    volumes:
+      - base:/dados
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
   frontend:
     build:
       context: ./frontend
       target: producao
     environment:
       FESTAS_HOST: ${FESTAS_HOST:-localhost}
+      FESTAS_HSTS_COMPLETO: ${FESTAS_HSTS_COMPLETO:-0}
     ports:
       - "${FESTAS_BIND:-127.0.0.1}:${FESTAS_HTTPS:-8443}:443"
     depends_on:

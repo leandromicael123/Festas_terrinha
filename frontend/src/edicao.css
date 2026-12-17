@@ -67,16 +67,9 @@
 .comunidade section > p { line-height: 1.5 }
 .comunidade h2 { font-size: clamp(22px,2vw,30px); font-weight: 800 }
 .linha-nota { justify-content: space-between; flex-wrap: wrap; row-gap: 4px }
-.linha-nota .pontuacao { font-size: 17px }
-.medias { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 12px 22px }
-.medias div { display: grid; grid-template-columns: 1fr auto; font-size: 14px }
-.medias meter { width: 100%; grid-column: span 2; height: 14px }
-.medias meter::-webkit-meter-bar { background: #e6eae7; border: 0; border-radius: 2px }
-.medias meter::-webkit-meter-optimum-value { background: var(--verde) }
 .comentarios { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
 .opinioes article { padding: 18px 18px 0; border: 1px solid #cdd4ce; border-radius: 8px }
 .opinioes article > div { flex-wrap: wrap; gap: 5px }
-.opinioes article .pontuacao { gap: 2px }
 .opinioes article p { margin-block: 10px; line-height: 1.5 }
 .opinioes dl { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 5px 16px; color: var(--texto); font-size: 14px }
 .opinioes dl div { gap: 4px }
@@ -140,7 +133,6 @@
   .edicao aside p b::after { content: " · "; color: var(--texto); font-weight: 400 }
   .edicao aside div { align-items: baseline }
   .edicao aside div svg { align-self: flex-start }
-  .medias { gap: 8px 18px }
   .opinioes article { padding: 14px 14px 0 }
   .opiniao-form fieldset.parciais { grid-template-columns: 1fr 1fr }
   .edicao h1 { font-size: 36px }

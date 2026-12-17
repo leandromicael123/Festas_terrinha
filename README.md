@@ -1,6 +1,6 @@
 # Festas da Terrinha
 
-Pesquisa de festas e romarias em Portugal por localidade, data, categoria e artista. A página inicial apresenta o arquivo de 2026 com 12 edições e 45 horários. Em «Ver 2027» estão as duas edições com datas confirmadas no Funchal e em Portimão.
+Pesquisa de festas e romarias em Portugal por localidade, data, categoria e artista. A página inicial apresenta o arquivo de 2026 com 12 edições e 45 horários. Em [«Ver 2027»](http://127.0.0.1:5173/?ano=2027) estão 81 edições dos 18 distritos e das duas regiões autónomas na recolha de 17 de dezembro de 2026. A agenda inclui 26 ligações para cartazes e 243 atividades, 158 com hora publicada.
 
 ## Arranque com Docker
 
@@ -18,6 +18,7 @@ python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py carregar_2026
 python manage.py carregar_programas
+python manage.py sincronizar_agenda --arquivo
 python manage.py runserver 127.0.0.1:8001
 ```
 
@@ -33,6 +34,10 @@ npm run dev -- --host 127.0.0.1
 Abrir [a pesquisa](http://127.0.0.1:5173/) ou [os resultados de junho](http://127.0.0.1:5173/?inicio=2026-06-01&fim=2026-06-30). A porta 8001 evita a reserva de portas do Windows neste computador. Para a porta padrão 8000, usar `python manage.py runserver` e omitir a variável BACKEND_URL. Em Linux ou macOS ativar o ambiente com `source .venv/bin/activate` e usar `export BACKEND_URL=http://127.0.0.1:8001`.
 
 A base de trabalho fica em `backend/db.sqlite3`. As importações preservam os registos e decisões de moderação existentes. Só as opiniões de participantes visíveis contam para as médias. A instalação inicial não inclui avaliações.
+
+O serviço `agenda` do Docker consulta as quatro fontes de 2027 no arranque e depois de 24 em 24 horas. Para o mesmo efeito na instalação local, executar `python manage.py sincronizar_agenda --continuo` num terceiro terminal com o ambiente Python ativo em `backend/`. Para atualizar uma vez, omitir `--continuo`. O modo `--arquivo` preenche lacunas a partir da última recolha incluída no projeto.
+
+As sugestões na ficha usam a proximidade entre datas e locais, a categoria e os artistas. Em desenvolvimento, «Ver exemplo de avaliações» permite ver três opiniões fictícias quando a ficha ainda não tem avaliações. A pré-visualização não envia dados à API e fica fora da compilação de produção.
 
 Para conferir os dados com as APIs de Viana do Castelo e Barcelos, executar `python manage.py carregar_programas --online --simular`. A [documentação das fontes](backend/docs/arranque.md) explica o que é verificado e como importar. A consulta do site usa a base local.
 
@@ -71,7 +76,7 @@ Os testes TypeScript iniciam Vite na porta 15173 e Django na 18000 com SQLite em
 ## Guias
 
 - [Guião de apresentação, validação e entrega](docs/entrega.md)
-
+- [Descoberta, recomendações e critérios de ordenação](docs/descoberta.md)
 - [Identidade visual, paleta de cores e componentes](DESIGN.md)
 - [Pesquisa, origem dos dados e decisões de desenho](docs/pesquisa.md)
 - [Backend e sessão](backend/docs/arranque.md)

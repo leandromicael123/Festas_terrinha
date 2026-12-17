@@ -4,7 +4,8 @@ export interface ItemCartaz {
   edicao: number;
   artista: string;
   atividade: string;
-  inicio: string;
+  inicio: string | null;
+  dia: string | null;
 }
 
 // Fotografia ou vídeo de uma edição: só um dos dois campos vem preenchido

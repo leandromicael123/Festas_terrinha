@@ -1,5 +1,7 @@
 import { CalendarDays, List, ArrowDownUp, ChevronDown, SlidersHorizontal, X } from "lucide-react";
-import { categorias, datas, inicial, ordens, type Filtros } from "../pesquisa";
+import { useRef } from "react";
+import { Categorias } from "./Categorias";
+import { datas, inicial, ordens, type Filtros } from "../pesquisa";
 import { Botao } from "./ui/Botao";
 
 type Props = {
@@ -14,6 +16,7 @@ type Props = {
 };
 
 export function BarraFiltros({ filtros: f, total, titulo, calendario, alternar, aplicar, limpar, abrir }: Props) {
+  const referencia = useRef<HTMLDivElement>(null);
   const favoritas = Boolean(f.favoritos);
   const anoBase = favoritas ? "" : inicial.ano;
   const opcoes = { ...ordens, destaques: f.ano ? "Destaques de " + f.ano : ordens.destaques };
@@ -29,11 +32,12 @@ export function BarraFiltros({ filtros: f, total, titulo, calendario, alternar, 
   ];
   const filtrar = ativos.some(([valor]) => valor);
   return <>
-    <div className="ferramentas">
-      <div className="categorias" role="group" aria-label="Categorias">
-        {["", ...categorias].map(c => <Botao key={c} aria-pressed={f.categoria === c}
-          onClick={() => aplicar({ categoria: c })}>{c || "Todas"}</Botao>)}
-      </div>
+    <div ref={referencia} className="ferramentas">
+      <Categorias valor={f.categoria} escolher={categoria => {
+        const barra = referencia.current;
+        if (barra && barra.getBoundingClientRect().top <= 0) barra.scrollIntoView();
+        aplicar({ categoria });
+      }} />
       <div className="controlos">
         <h2 className="titulo-mobile">{titulo}</h2>
         <Botao variante="icone" className="agenda-mobile" onClick={alternar}

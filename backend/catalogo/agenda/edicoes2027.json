@@ -1,0 +1,3119 @@
+[
+  {
+    "id": "romaria-6520",
+    "nome": "Festa de Santo Amaro em Bustelo (Terras de Bouro)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-de-santo-amaro-em-bustelo-terras-de-bouro/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/12/cartaz-festa-de-santo-amaro-em-bustelo-2027.jpg",
+    "data_inicio": "2027-01-15",
+    "data_fim": "2027-01-17",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Bustelo",
+    "concelho": "Terras de Bouro",
+    "distrito": "Braga",
+    "latitude": 41.749077,
+    "longitude": -8.296149,
+    "recinto": "Bustelo, Terras de Bouro"
+  },
+  {
+    "id": "romaria-6516",
+    "nome": "Festa em Honra de Nossa Senhora da Serra da Boa Viagem em Buarcos (Figueira da Foz)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-em-honra-de-nossa-senhora-da-serra-da-boa-viagem-em-buarcos-figueira-da-foz/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/12/cartaz-festa-senhora-da-serra-da-boa-viagem-buarcos-2027.jpg",
+    "data_inicio": "2027-02-04",
+    "data_fim": "2027-02-08",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Serra da Boa Viagem",
+    "concelho": "Figueira da Foz",
+    "distrito": "Coimbra",
+    "latitude": 40.190389,
+    "longitude": -8.86404,
+    "recinto": "Serra da Boa Viagem, Figueira da Foz"
+  },
+  {
+    "id": "romaria-6510",
+    "nome": "Festa em Honra de Santo Amaro em Santo Amaro da Amoreira (Figueira da Foz)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-em-honra-de-santo-amaro-em-santo-amaro-da-amoreira-figueira-da-foz/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/12/Festas-Santo-Amaro-Amoreira-2027.webp",
+    "data_inicio": "2027-01-16",
+    "data_fim": "2027-01-18",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-16",
+        "hora": "20:30",
+        "atividade": "Atuação",
+        "artista": "Manuel Milheiro",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "22:30",
+        "atividade": "Atuação",
+        "artista": "DJ Monike e DJ JMV (João Viana)",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "08:00",
+        "atividade": "Salva de 21 Tiros",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "09:00",
+        "atividade": "Arruada dos Gaiteiros (Gaiteiro Popular 1921 / Gaiteiros Quiaenses)",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "14:00",
+        "atividade": "Arruada da Banda Filarmónica Sociedade Boa União Alhadense – SBUA",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "15:45",
+        "atividade": "Missa",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "18:30",
+        "atividade": "Atuação",
+        "artista": "Rancho do Saltadouro",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "20:00",
+        "atividade": "Atuação",
+        "artista": "José Fernandes (Teclista / Vocalista)",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-18",
+        "hora": "20:30",
+        "atividade": "Atuação",
+        "artista": "Duo Ki Dança",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      },
+      {
+        "dia": "2027-01-18",
+        "hora": "",
+        "atividade": "Durante o baile – Sorteio do Carneiro",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-alhadas/"
+      }
+    ],
+    "localidade": "Santo Amaro da Amoreira",
+    "concelho": "Figueira da Foz",
+    "distrito": "Coimbra",
+    "latitude": 40.200401,
+    "longitude": -8.802423,
+    "recinto": "Santo Amaro da Amoreira, Figueira da Foz"
+  },
+  {
+    "id": "romaria-6466",
+    "nome": "Romaria de Santo Amaro em Belinho (Esposende)",
+    "fonte": "https://aromariadeportugal.pt/l/romaria-de-santo-amaro-em-belinho-esposende/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/12/Festas-Santo-Amaro-Belinho-2027.webp",
+    "data_inicio": "2027-01-06",
+    "data_fim": "2027-01-31",
+    "categoria": "Romarias",
+    "programa": [
+      {
+        "dia": "2027-01-16",
+        "hora": "15:00",
+        "atividade": "Atuação",
+        "artista": "Banda Myllenium",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "18:30",
+        "atividade": "Missa Solene na Capela",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "21:15",
+        "atividade": "Atuação",
+        "artista": "DJ Orlando Graça (das 21:15 às 00:00)",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "23:00",
+        "atividade": "Sessão de Fogo de Artifício",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "09:00",
+        "atividade": "Entrada da Fanfarra de Neiva",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "09:15",
+        "atividade": "Entrada da Banda de Música de Belinho",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "10:00",
+        "atividade": "Saída da Procissão da Igreja Paroquial para a Capela",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "10:45",
+        "atividade": "Missa campal, no recinto, cantada pela Banda de Música de Belinho",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "15:00",
+        "atividade": "Atuação",
+        "artista": "Banda de Música",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-23",
+        "hora": "21:30",
+        "atividade": "Atuação",
+        "artista": "Brand New Band",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-24",
+        "hora": "10:00",
+        "atividade": "Missa no recinto, cantada pelo Coro da Manhã",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "10:00",
+        "atividade": "Missa no recinto, cantada pelo Coro Senhora da Guia",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "15:30",
+        "atividade": "Atuação",
+        "artista": "Cláudia Silva",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "16:30",
+        "atividade": "Atuação",
+        "artista": "Bombocas",
+        "fonte": "https://agendadeconcertos.com/festa/romaria-de-santo-amaro-2026-belinho/"
+      }
+    ],
+    "localidade": "Belinho",
+    "concelho": "Esposende",
+    "distrito": "Braga",
+    "latitude": 41.592921,
+    "longitude": -8.784512,
+    "recinto": "Belinho, Esposende"
+  },
+  {
+    "id": "romaria-6462",
+    "nome": "Festa em Honra do Mártir São Sebastião em Sá-Barrocas (Aveiro)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-em-honra-do-martir-sao-sebastiao-em-sa-barrocas-aveiro/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-20",
+    "data_fim": "2027-01-24",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Sá-Barrocas",
+    "concelho": "Aveiro",
+    "distrito": "Aveiro",
+    "latitude": 40.646372,
+    "longitude": -8.642962,
+    "recinto": "Sá-Barrocas, Aveiro"
+  },
+  {
+    "id": "romaria-6453",
+    "nome": "Romaria dos Santos Mártires de Marrocos em Travassô (Águeda)",
+    "fonte": "https://aromariadeportugal.pt/l/romaria-dos-santos-martires-de-marrocos-em-travasso-agueda/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/12/cartaz-santos-martires-de-marrocos-2027.jpg",
+    "data_inicio": "2027-01-15",
+    "data_fim": "2027-01-17",
+    "categoria": "Romarias",
+    "programa": [],
+    "localidade": "Travassô",
+    "concelho": "Águeda",
+    "distrito": "Aveiro",
+    "latitude": 40.596527,
+    "longitude": -8.505986,
+    "recinto": "Travassô, Águeda"
+  },
+  {
+    "id": "romaria-6448",
+    "nome": "Festa dos Compadres em Santana",
+    "fonte": "https://aromariadeportugal.pt/l/festa-dos-compadres-em-santana/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/12/cartaz-festa-dos-compadres-2027.jpg",
+    "data_inicio": "2027-01-30",
+    "data_fim": "2027-01-31",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Santana",
+    "concelho": "Santana",
+    "distrito": "Madeira",
+    "latitude": 32.804907,
+    "longitude": -16.881301,
+    "recinto": "Santana"
+  },
+  {
+    "id": "romaria-6443",
+    "nome": "Festa das Varas do Fumeiro em Aranhas (Penamacor)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-das-varas-do-fumeiro-em-aranhas-penamacor/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-22",
+    "data_fim": "2027-01-24",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Aranhas",
+    "concelho": "Penamacor",
+    "distrito": "Castelo Branco",
+    "latitude": 40.111296,
+    "longitude": -7.12003,
+    "recinto": "Aranhas, Penamacor"
+  },
+  {
+    "id": "romaria-6439",
+    "nome": "Festas em Honra de Santo Amaro e Santo António em Ortigosa (Leiria)",
+    "fonte": "https://aromariadeportugal.pt/l/festas-em-honra-de-santo-amaro-e-santo-antonio-em-ortigosa-leiria/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/11/Festas-Ortigosa-2027.webp",
+    "data_inicio": "2027-01-15",
+    "data_fim": "2027-01-18",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-15",
+        "hora": "21:30",
+        "atividade": "Abertura do arraial",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "Katedral Music (Virtual Tour ’26)",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "23:50",
+        "atividade": "Atuação",
+        "artista": "DJ Mello",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "09:00",
+        "atividade": "Alvorada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "10:00",
+        "atividade": "Chegada da Filarmónica de Soutocico",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "12:30",
+        "atividade": "Missa e Procissão em Honra de Santo António",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "17:00",
+        "atividade": "Despedida da Filarmónica",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "18:00",
+        "atividade": "Atuação",
+        "artista": "Escola de Dança Underground Crew",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "David Antunes & The Midnight Band com participação de Carolina Ligeiro",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "23:50",
+        "atividade": "Atuação",
+        "artista": "DJ Nuno Fernandez",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "24:00",
+        "atividade": "Espetáculo de fogo de artifício",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "09:00",
+        "atividade": "Alvorada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "10:00",
+        "atividade": "Chegada da Filarmónica de Chãs",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "12:00",
+        "atividade": "Missa e Procissão em Honra de Santo Amaro",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "15:00",
+        "atividade": "Venda de andores e ofertas",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "17:00",
+        "atividade": "Despedida da Filarmónica",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "18:30",
+        "atividade": "Atuação",
+        "artista": "Rancho Folclórico Flores da Primavera",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "Remember – Tributo 80 & 90",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "23:45",
+        "atividade": "Atuação",
+        "artista": "DJ Bello",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-18",
+        "hora": "19:00",
+        "atividade": "Missa por intenção de todas as pessoas que contribuíram para a realização dos festejos",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-18",
+        "hora": "20:30",
+        "atividade": "Atuação",
+        "artista": "Fábio Tacho",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-18",
+        "hora": "23:45",
+        "atividade": "Realização do sorteio",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      },
+      {
+        "dia": "2027-01-18",
+        "hora": "24:00",
+        "atividade": "Encerramento dos festejos",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-ortigosa/"
+      }
+    ],
+    "localidade": "Ortigosa",
+    "concelho": "Leiria",
+    "distrito": "Leiria",
+    "latitude": 39.830755,
+    "longitude": -8.840571,
+    "recinto": "Ortigosa, Leiria"
+  },
+  {
+    "id": "romaria-6435",
+    "nome": "Festa de Santo Tirso em Paramos (Espinho)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-de-santo-tirso-em-paramos-espinho/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-29",
+    "data_fim": "2027-01-31",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Paramos",
+    "concelho": "Espinho",
+    "distrito": "Aveiro",
+    "latitude": 40.972998,
+    "longitude": -8.623702,
+    "recinto": "Paramos, Espinho"
+  },
+  {
+    "id": "romaria-6433",
+    "nome": "Festa de Santo Amaro em Donim (Guimarães)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-de-santo-amaro-em-donim-guimaraes/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/12/Festas-Santo-Amaro-Donim-2027.webp",
+    "data_inicio": "2027-01-15",
+    "data_fim": "2027-01-17",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-15",
+        "hora": "09:00",
+        "atividade": "Durante o dia música gravada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "20:00",
+        "atividade": "Missa cantada em honra de Santo Amaro",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "21:00",
+        "atividade": "Atuação",
+        "artista": "Rancho Folclórico Póvoa de Lanhoso",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "Grupo Folclórico Souto S. Salvador",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "23:00",
+        "atividade": "Atuação",
+        "artista": "Desgarrada com Borguinha de Braga e Naty Vieira",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "00:00",
+        "atividade": "Fogo de artifício",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "09:00",
+        "atividade": "Peditório pelo Grupo de Bombos da Freguesia",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "17:00",
+        "atividade": "Missa em honra de Santo Amaro",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "Quim Barreiros",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "00:00",
+        "atividade": "Grande sessão de fogo de artifício",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "10:00",
+        "atividade": "Missa cantada em honra de Santo Amaro",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "14:00",
+        "atividade": "Entrada da Banda Musical das Caldas das Taipas",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "14:30",
+        "atividade": "Entrada da Fanfarra de Barco",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "15:00",
+        "atividade": "Atos religiosos, terço e sermão",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "15:45",
+        "atividade": "Majestosa procissão",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "17:15",
+        "atividade": "Despedida da Fanfarra de Barco",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "17:30",
+        "atividade": "Despedida da Banda Musical das Caldas das Taipas",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "18:00",
+        "atividade": "Sessão de fogo de encerramento",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-amaro-donim/"
+      }
+    ],
+    "localidade": "Donim",
+    "concelho": "Guimarães",
+    "distrito": "Braga",
+    "latitude": 41.530861,
+    "longitude": -8.302023,
+    "recinto": "Donim, Guimarães"
+  },
+  {
+    "id": "romaria-6420",
+    "nome": "Festas de Nossa Senhora da Boa Viagem na Aguçadoura (Póvoa de Varzim)",
+    "fonte": "https://aromariadeportugal.pt/l/festas-de-nossa-senhora-da-boa-viagem-na-agucadoura-povoa-de-varzim/",
+    "cartaz_url": "",
+    "data_inicio": "2027-07-22",
+    "data_fim": "2027-07-25",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Aguçadoura",
+    "concelho": "Póvoa de Varzim",
+    "distrito": "Porto",
+    "latitude": 41.428896,
+    "longitude": -8.778416,
+    "recinto": "Aguçadoura, Póvoa de Varzim"
+  },
+  {
+    "id": "romaria-6348",
+    "nome": "Festas de Santa Eulália em Oliveira do Douro (Vila Nova de Gaia)",
+    "fonte": "https://aromariadeportugal.pt/l/festas-de-santa-eulalia-em-oliveira-do-douro-vila-nova-de-gaia/",
+    "cartaz_url": "",
+    "data_inicio": "2027-08-20",
+    "data_fim": "2027-08-23",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Oliveira do Douro",
+    "concelho": "Vila Nova de Gaia",
+    "distrito": "Porto",
+    "latitude": 41.125998,
+    "longitude": -8.576258,
+    "recinto": "Oliveira do Douro, Vila Nova de Gaia"
+  },
+  {
+    "id": "romaria-5890",
+    "nome": "Queima das Fitas do Porto",
+    "fonte": "https://aromariadeportugal.pt/l/queima-das-fitas-do-porto/",
+    "cartaz_url": "",
+    "data_inicio": "2027-05-01",
+    "data_fim": "2027-05-08",
+    "categoria": "Festivais",
+    "programa": [],
+    "localidade": "Porto",
+    "concelho": "Porto",
+    "distrito": "Porto",
+    "latitude": 41.172426,
+    "longitude": -8.684087,
+    "recinto": "Porto"
+  },
+  {
+    "id": "romaria-5802",
+    "nome": "Festa do Queijo Serra da Estrela em Oliveira do Hospital",
+    "fonte": "https://aromariadeportugal.pt/l/festa-do-queijo-serra-da-estrela-em-oliveira-do-hospital/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/12/cartaz-festa-do-queijo-serra-da-estrela-2027.jpg",
+    "data_inicio": "2027-03-13",
+    "data_fim": "2027-03-14",
+    "categoria": "Gastronomia",
+    "programa": [
+      {
+        "dia": "2027-03-13",
+        "hora": "09:30",
+        "atividade": "Abertura ao público (encerramento às 2h00, se as condições climáticas o permitirem)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-queijo-serra-da-estrela-em-oliveira-do-hospital/"
+      },
+      {
+        "dia": "2027-03-13",
+        "hora": "",
+        "atividade": "Ao longo dos dois dias (dia e hora não indicados): provas de queijo e vinhos do Dão, demonstrações de tosquia e de fabrico de queijo ao vivo, exposição animal",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-queijo-serra-da-estrela-em-oliveira-do-hospital/"
+      },
+      {
+        "dia": "2027-03-14",
+        "hora": "09:30",
+        "atividade": "Abertura ao público (encerramento às 20h00)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-queijo-serra-da-estrela-em-oliveira-do-hospital/"
+      }
+    ],
+    "localidade": "Oliveira do Hospital",
+    "concelho": "Oliveira do Hospital",
+    "distrito": "Coimbra",
+    "latitude": 40.360842,
+    "longitude": -7.862219,
+    "recinto": "Oliveira do Hospital"
+  },
+  {
+    "id": "romaria-5196",
+    "nome": "Mil Diabos à Solta em Vinhais",
+    "fonte": "https://aromariadeportugal.pt/l/mil-diabos-a-solta-em-vinhais/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-13",
+    "data_fim": "2027-02-13",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Vinhais",
+    "concelho": "Vinhais",
+    "distrito": "Bragança",
+    "latitude": 41.83578,
+    "longitude": -7.000836,
+    "recinto": "Vinhais"
+  },
+  {
+    "id": "romaria-5165",
+    "nome": "Festa de São Sebastião em Câmara de Lobos",
+    "fonte": "https://aromariadeportugal.pt/l/festa-de-sao-sebastiao-em-camara-de-lobos/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-16",
+    "data_fim": "2027-01-17",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Câmara de Lobos",
+    "concelho": "Câmara de Lobos",
+    "distrito": "Madeira",
+    "latitude": 32.648237,
+    "longitude": -16.975334,
+    "recinto": "Câmara de Lobos"
+  },
+  {
+    "id": "romaria-5025",
+    "nome": "A Morte e os Diabos em Vinhais",
+    "fonte": "https://aromariadeportugal.pt/l/a-morte-e-os-diabos-em-vinhais/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-10",
+    "data_fim": "2027-02-10",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Vinhais",
+    "concelho": "Vinhais",
+    "distrito": "Bragança",
+    "latitude": 41.83578,
+    "longitude": -7.000836,
+    "recinto": "Vinhais"
+  },
+  {
+    "id": "romaria-5020",
+    "nome": "Festival do Entrudo em Santulhão (Vimioso)",
+    "fonte": "https://aromariadeportugal.pt/l/festival-do-entrudo-em-santulhao-vimioso/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-07",
+    "data_fim": "2027-02-09",
+    "categoria": "Festivais",
+    "programa": [],
+    "localidade": "Santulhão",
+    "concelho": "Vimioso",
+    "distrito": "Bragança",
+    "latitude": 41.564569,
+    "longitude": -6.622889,
+    "recinto": "Santulhão, Vimioso"
+  },
+  {
+    "id": "romaria-4999",
+    "nome": "Feira de Caça, Pesca e Desenvolvimento Rural em Vilar Formoso (Almeida)",
+    "fonte": "https://aromariadeportugal.pt/l/feira-de-caca-pesca-e-desenvolvimento-rural-em-vilar-formoso-almeida/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-29",
+    "data_fim": "2027-01-31",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Vilar Formoso",
+    "concelho": "Almeida",
+    "distrito": "Guarda",
+    "latitude": 40.609915,
+    "longitude": -6.83331,
+    "recinto": "Vilar Formoso, Almeida"
+  },
+  {
+    "id": "romaria-4998",
+    "nome": "Feira das Tradições e Atividades Económicas em Pinhel",
+    "fonte": "https://aromariadeportugal.pt/l/feira-das-tradicoes-e-atividades-economicas-em-pinhel/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-05",
+    "data_fim": "2027-02-07",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Pinhel",
+    "concelho": "Pinhel",
+    "distrito": "Guarda",
+    "latitude": 40.774761,
+    "longitude": -7.065024,
+    "recinto": "Pinhel"
+  },
+  {
+    "id": "romaria-4991",
+    "nome": "Entrudo dos Máscaros em Vila Boa (Vinhais)",
+    "fonte": "https://aromariadeportugal.pt/l/entrudo-dos-mascaros-em-vila-boa-vinhais/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-09",
+    "data_fim": "2027-02-09",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Vila Boa",
+    "concelho": "Vinhais",
+    "distrito": "Bragança",
+    "latitude": 41.805444,
+    "longitude": -6.925802,
+    "recinto": "Vila Boa, Vinhais"
+  },
+  {
+    "id": "romaria-4988",
+    "nome": "Desfile de Carnaval de Ourém",
+    "fonte": "https://aromariadeportugal.pt/l/desfile-de-carnaval-de-ourem/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-07",
+    "data_fim": "2027-02-07",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Ourém",
+    "concelho": "Ourém",
+    "distrito": "Santarém",
+    "latitude": 39.657789,
+    "longitude": -8.577803,
+    "recinto": "Ourém"
+  },
+  {
+    "id": "romaria-4976",
+    "nome": "Carnaval de Mira",
+    "fonte": "https://aromariadeportugal.pt/l/carnaval-de-mira/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-07",
+    "data_fim": "2027-02-09",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Mira",
+    "concelho": "Mira",
+    "distrito": "Coimbra",
+    "latitude": 40.429496,
+    "longitude": -8.737633,
+    "recinto": "Mira"
+  },
+  {
+    "id": "romaria-4973",
+    "nome": "Carnaval de Almodôvar",
+    "fonte": "https://aromariadeportugal.pt/l/carnaval-de-almodovar/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/cartaz-carnaval-de-almodovar-2027.jpg",
+    "data_inicio": "2027-02-09",
+    "data_fim": "2027-02-09",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Almodôvar",
+    "concelho": "Almodôvar",
+    "distrito": "Beja",
+    "latitude": 37.512818,
+    "longitude": -8.060289,
+    "recinto": "Almodôvar"
+  },
+  {
+    "id": "romaria-4967",
+    "nome": "Sabores de Chaves em Chaves",
+    "fonte": "https://aromariadeportugal.pt/l/sabores-de-chaves-em-chaves/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-29",
+    "data_fim": "2027-01-31",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Chaves",
+    "concelho": "Chaves",
+    "distrito": "Vila Real",
+    "latitude": 41.747799,
+    "longitude": -7.46576,
+    "recinto": "Chaves"
+  },
+  {
+    "id": "romaria-4965",
+    "nome": "Festival de Sabores Mirandeses em Miranda do Douro",
+    "fonte": "https://aromariadeportugal.pt/l/festival-de-sabores-mirandeses-em-miranda-do-douro/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-12",
+    "data_fim": "2027-02-14",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Miranda do Douro",
+    "concelho": "Miranda do Douro",
+    "distrito": "Bragança",
+    "latitude": 41.495934,
+    "longitude": -6.27469,
+    "recinto": "Miranda do Douro"
+  },
+  {
+    "id": "romaria-4959",
+    "nome": "Feira do Fumeiro em Vieira do Minho",
+    "fonte": "https://aromariadeportugal.pt/l/feira-do-fumeiro-em-vieira-do-minho/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-29",
+    "data_fim": "2027-01-31",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Vieira do Minho",
+    "concelho": "Vieira do Minho",
+    "distrito": "Braga",
+    "latitude": 41.634055,
+    "longitude": -8.140172,
+    "recinto": "Vieira do Minho"
+  },
+  {
+    "id": "romaria-4958",
+    "nome": "Feira da Caça e Turismo e Festa dos Caçadores do Norte em Macedo de Cavaleiros",
+    "fonte": "https://aromariadeportugal.pt/l/feira-da-caca-e-turismo-em-macedo-de-cavaleiros/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-28",
+    "data_fim": "2027-01-31",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Macedo de Cavaleiros",
+    "concelho": "Macedo de Cavaleiros",
+    "distrito": "Bragança",
+    "latitude": 41.536306,
+    "longitude": -6.965007,
+    "recinto": "Macedo de Cavaleiros"
+  },
+  {
+    "id": "romaria-4808",
+    "nome": "Festival de Charolas «Cidade de Tavira»",
+    "fonte": "https://aromariadeportugal.pt/l/festival-de-charolas-em-tavira/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-03",
+    "data_fim": "2027-01-03",
+    "categoria": "Festivais",
+    "programa": [],
+    "localidade": "Tavira",
+    "concelho": "Tavira",
+    "distrito": "Faro",
+    "latitude": 37.1249,
+    "longitude": -7.648766,
+    "recinto": "Tavira"
+  },
+  {
+    "id": "romaria-4804",
+    "nome": "Festa do Menino e do Farandulo em Tó (Mogadouro)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-e-do-farandulo-em-to-mogadouro/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-01",
+    "data_fim": "2027-01-01",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Tó",
+    "concelho": "Mogadouro",
+    "distrito": "Bragança",
+    "latitude": 41.323631,
+    "longitude": -6.566163,
+    "recinto": "Tó, Mogadouro"
+  },
+  {
+    "id": "romaria-4689",
+    "nome": "Feira do Queijo do Alentejo em Serpa",
+    "fonte": "https://aromariadeportugal.pt/l/feira-do-queijo-do-alentejo-em-serpa/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-26",
+    "data_fim": "2027-02-28",
+    "categoria": "Gastronomia",
+    "programa": [
+      {
+        "dia": "2027-02-26",
+        "hora": "11:00",
+        "atividade": "Feira aberta até às 23h00; tasquinhas até às 02h00",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/feira-do-queijo-do-alentejo-em-serpa/"
+      },
+      {
+        "dia": "2027-02-27",
+        "hora": "11:00",
+        "atividade": "Feira aberta até às 23h00; tasquinhas até às 02h00",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/feira-do-queijo-do-alentejo-em-serpa/"
+      },
+      {
+        "dia": "2027-02-28",
+        "hora": "11:00",
+        "atividade": "Feira aberta até às 22h00; tasquinhas até às 23h00",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/feira-do-queijo-do-alentejo-em-serpa/"
+      }
+    ],
+    "localidade": "Serpa",
+    "concelho": "Serpa",
+    "distrito": "Beja",
+    "latitude": 37.947691,
+    "longitude": -7.59276,
+    "recinto": "Serpa"
+  },
+  {
+    "id": "romaria-4289",
+    "nome": "Festa do Menino em Vila Chã de Braciosa (Miranda do Douro)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/cartaz-festa-do-menino-vila-cha-de-braciosa-2027.jpg",
+    "data_inicio": "2027-01-01",
+    "data_fim": "2027-01-01",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-12-25",
+        "hora": "08:30",
+        "atividade": "Ajuntamento para ir à lenha da Velha",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-12-25",
+        "hora": "13:00",
+        "atividade": "Chegada ao lugar e almoço",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-12-27",
+        "hora": "14:30",
+        "atividade": "Concerto de uma banda filarmónica",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-01-01",
+        "hora": "08:30",
+        "atividade": "Alvorada e começo do peditório, com a Velha, o Bailador e a Bailadeira",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-01-01",
+        "hora": "14:30",
+        "atividade": "Missa solene em honra do Menino Jesus",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-01-01",
+        "hora": "16:00",
+        "atividade": "Acender da fogueira",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-01-01",
+        "hora": "21:30",
+        "atividade": "Arraial com um grupo musical",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-01-01",
+        "hora": "00:00",
+        "atividade": "Arrematação das chouriças",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      },
+      {
+        "dia": "2027-01-01",
+        "hora": "00:30",
+        "atividade": "DJ",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-vila-cha-de-braciosa-miranda-do-douro/"
+      }
+    ],
+    "localidade": "Vila Chã de Braciosa",
+    "concelho": "Miranda do Douro",
+    "distrito": "Bragança",
+    "latitude": 41.427516,
+    "longitude": -6.344139,
+    "recinto": "Vila Chã de Braciosa, Miranda do Douro"
+  },
+  {
+    "id": "romaria-4221",
+    "nome": "Samora Equestre em Samora Correia (Benavente)",
+    "fonte": "https://aromariadeportugal.pt/l/samora-equestre-em-samora-correia-benavente/",
+    "cartaz_url": "",
+    "data_inicio": "2027-05-28",
+    "data_fim": "2027-05-30",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Samora Correia",
+    "concelho": "Benavente",
+    "distrito": "Santarém",
+    "latitude": 38.936662,
+    "longitude": -8.875338,
+    "recinto": "Samora Correia, Benavente"
+  },
+  {
+    "id": "romaria-4185",
+    "nome": "Noite de Reis no Porto Santo",
+    "fonte": "https://aromariadeportugal.pt/l/noite-de-reis-no-porto-santo/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-05",
+    "data_fim": "2027-01-05",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-05",
+        "hora": "20:00",
+        "atividade": "Receção dos grupos no hall da Câmara Municipal",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/noite-de-reis-no-porto-santo/"
+      },
+      {
+        "dia": "2027-01-05",
+        "hora": "21:00",
+        "atividade": "Atuação de um tenor, acompanhado por um grupo de cantares, no Largo das Palmeiras",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/noite-de-reis-no-porto-santo/"
+      },
+      {
+        "dia": "2027-01-05",
+        "hora": "22:00",
+        "atividade": "Atuação dos restantes grupos convidados, no Largo das Palmeiras",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/noite-de-reis-no-porto-santo/"
+      }
+    ],
+    "localidade": "Vila Baleira",
+    "concelho": "Porto Santo",
+    "distrito": "Madeira",
+    "latitude": 33.05872,
+    "longitude": -16.335629,
+    "recinto": "Vila Baleira, Porto Santo"
+  },
+  {
+    "id": "romaria-4180",
+    "nome": "Bolo-Rei Gigante em Pombal",
+    "fonte": "https://aromariadeportugal.pt/l/bolo-rei-gigante-em-pombal/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-06",
+    "data_fim": "2027-01-06",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-06",
+        "hora": "16:00",
+        "atividade": "Partilha do Bolo de Rei Gigante no Jardim do Cardal",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/bolo-rei-gigante-em-pombal/"
+      }
+    ],
+    "localidade": "Pombal",
+    "concelho": "Pombal",
+    "distrito": "Leiria",
+    "latitude": 39.915902,
+    "longitude": -8.629086,
+    "recinto": "Pombal"
+  },
+  {
+    "id": "romaria-4012",
+    "nome": "Feira do Cavalo em Ponte de Lima",
+    "fonte": "https://aromariadeportugal.pt/l/feira-do-cavalo-em-ponte-de-lima/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/cartaz-feira-do-cavalo-de-ponte-de-lima-2027.jpg",
+    "data_inicio": "2027-07-01",
+    "data_fim": "2027-07-04",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Ponte de Lima",
+    "concelho": "Ponte de Lima",
+    "distrito": "Viana do Castelo",
+    "latitude": 41.771727,
+    "longitude": -8.583412,
+    "recinto": "Ponte de Lima"
+  },
+  {
+    "id": "romaria-3873",
+    "nome": "Marchas Populares de Almada",
+    "fonte": "https://aromariadeportugal.pt/l/marchas-populares-de-almada/",
+    "cartaz_url": "",
+    "data_inicio": "2027-06-23",
+    "data_fim": "2027-06-23",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-06-23",
+        "hora": "",
+        "atividade": "Desfile das dez marchas na Avenida António José Gomes, Cova da Piedade",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/marchas-populares-de-almada/"
+      },
+      {
+        "dia": "2027-07-03",
+        "hora": "",
+        "atividade": "Desfile das dez marchas no Pavilhão do Complexo Municipal dos Desportos «Cidade de Almada»",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/marchas-populares-de-almada/"
+      }
+    ],
+    "localidade": "Almada",
+    "concelho": "Almada",
+    "distrito": "Setúbal",
+    "latitude": 38.672311,
+    "longitude": -9.155682,
+    "recinto": "Almada"
+  },
+  {
+    "id": "romaria-3592",
+    "nome": "Festa dos Reis em Salsas (Bragança)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/cartaz-festa-dos-reis-de-salsas-2027.jpg",
+    "data_inicio": "2027-01-09",
+    "data_fim": "2027-01-10",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-03",
+        "hora": "",
+        "atividade": "Saída dos caretos pelas ruas da aldeia (à tarde)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-06",
+        "hora": "",
+        "atividade": "Peditório das almas",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "10:00",
+        "atividade": "Abertura da feirinha (artesanato e venda de produtos regionais)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "",
+        "atividade": "Tasquinhas para comer no local e animação com concertinas e gaiteiros",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "14:30",
+        "atividade": "Concerto de um grupo de gaiteiros",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "15:30",
+        "atividade": "Início do desfile pelas ruas da aldeia",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "16:45",
+        "atividade": "Atuação de vários grupos na estação",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "17:30",
+        "atividade": "Queimada",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "18:00",
+        "atividade": "Queima do ano velho e fogo de artifício",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "11:00",
+        "atividade": "Cantar dos Reis pelas ruas da aldeia, com um grupo e a população",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "12:30",
+        "atividade": "Almoço comunitário para a freguesia, com animação (inscrição obrigatória até 6 de janeiro)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-dos-reis-em-salsas-braganca/"
+      }
+    ],
+    "localidade": "Salsas",
+    "concelho": "Bragança",
+    "distrito": "Bragança",
+    "latitude": 41.637382,
+    "longitude": -6.815906,
+    "recinto": "Salsas, Bragança"
+  },
+  {
+    "id": "romaria-3372",
+    "nome": "Festa do Menino em Panque (Barcelos)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-panque-barcelos/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-01",
+    "data_fim": "2027-01-03",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-01",
+        "hora": "",
+        "atividade": "Animação musical com um grupo musical e um DJ",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-panque-barcelos/"
+      },
+      {
+        "dia": "2027-01-02",
+        "hora": "",
+        "atividade": "Animação musical com um DJ e um tocador de concertina",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-panque-barcelos/"
+      },
+      {
+        "dia": "2027-01-03",
+        "hora": "",
+        "atividade": "Animação com concertinas",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-do-menino-em-panque-barcelos/"
+      }
+    ],
+    "localidade": "Panque",
+    "concelho": "Barcelos",
+    "distrito": "Braga",
+    "latitude": 41.634559,
+    "longitude": -8.595147,
+    "recinto": "Panque, Barcelos"
+  },
+  {
+    "id": "romaria-3204",
+    "nome": "Festas de São Sebastião em Serzedo (Guimarães)",
+    "fonte": "https://aromariadeportugal.pt/l/festas-de-sao-sebastiao-em-serzedo-guimaraes/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-23",
+    "data_fim": "2027-01-24",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Serzedo",
+    "concelho": "Guimarães",
+    "distrito": "Braga",
+    "latitude": 41.404052,
+    "longitude": -8.233029,
+    "recinto": "Serzedo, Guimarães"
+  },
+  {
+    "id": "romaria-3071",
+    "nome": "Feira de São Martinho em Tó (Mogadouro)",
+    "fonte": "https://aromariadeportugal.pt/l/feira-de-sao-martinho-em-to-mogadouro/",
+    "cartaz_url": "",
+    "data_inicio": "2027-11-13",
+    "data_fim": "2027-11-14",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Tó",
+    "concelho": "Mogadouro",
+    "distrito": "Bragança",
+    "latitude": 41.323631,
+    "longitude": -6.566163,
+    "recinto": "Tó, Mogadouro"
+  },
+  {
+    "id": "romaria-1800",
+    "nome": "Auto dos Reis Magos em Figueira (Penafiel)",
+    "fonte": "https://aromariadeportugal.pt/l/auto-dos-reis-magos-em-figueira-penafiel/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-08",
+    "data_fim": "2027-01-10",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Figueira",
+    "concelho": "Penafiel",
+    "distrito": "Porto",
+    "latitude": 41.112382,
+    "longitude": -8.3466,
+    "recinto": "Figueira, Penafiel"
+  },
+  {
+    "id": "romaria-1232",
+    "nome": "Carnaval de Sines",
+    "fonte": "https://aromariadeportugal.pt/l/carnaval-de-sines/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/cartaz-carnaval-de-sines-2027.jpg",
+    "data_inicio": "2027-02-05",
+    "data_fim": "2027-02-10",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-02-07",
+        "hora": "",
+        "atividade": "Carnaval na Avenida General Humberto Delgado: carros alegóricos, sátira e grupos carnavalescos (horas por anunciar)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/carnaval-de-sines/"
+      },
+      {
+        "dia": "2027-02-08",
+        "hora": "",
+        "atividade": "Carnaval na Avenida General Humberto Delgado (horas por anunciar)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/carnaval-de-sines/"
+      },
+      {
+        "dia": "2027-02-09",
+        "hora": "",
+        "atividade": "Carnaval na Avenida General Humberto Delgado (horas por anunciar)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/carnaval-de-sines/"
+      }
+    ],
+    "localidade": "Sines",
+    "concelho": "Sines",
+    "distrito": "Setúbal",
+    "latitude": 37.957952,
+    "longitude": -8.866674,
+    "recinto": "Sines"
+  },
+  {
+    "id": "romaria-832",
+    "nome": "Peregrinação ao Sameiro em Braga",
+    "fonte": "https://aromariadeportugal.pt/l/peregrinacao-ao-sameiro-em-braga/",
+    "cartaz_url": "",
+    "data_inicio": "2027-06-06",
+    "data_fim": "2027-06-06",
+    "categoria": "Romarias",
+    "programa": [],
+    "localidade": "Braga",
+    "concelho": "Braga",
+    "distrito": "Braga",
+    "latitude": 41.541816,
+    "longitude": -8.369537,
+    "recinto": "Braga"
+  },
+  {
+    "id": "romaria-810",
+    "nome": "Festa de São Tiago em Rio Meão (Santa Maria da Feira)",
+    "fonte": "https://aromariadeportugal.pt/l/festa-de-sao-tiago-em-rio-meao-santa-maria-da-feira/",
+    "cartaz_url": "",
+    "data_inicio": "2027-07-23",
+    "data_fim": "2027-07-27",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Rio Meão",
+    "concelho": "Santa Maria da Feira",
+    "distrito": "Aveiro",
+    "latitude": 40.957753,
+    "longitude": -8.580708,
+    "recinto": "Rio Meão, Santa Maria da Feira"
+  },
+  {
+    "id": "romaria-732",
+    "nome": "Mostra Silves Capital da Laranja",
+    "fonte": "https://aromariadeportugal.pt/l/mostra-silves-capital-da-laranja/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-12",
+    "data_fim": "2027-02-14",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Silves",
+    "concelho": "Silves",
+    "distrito": "Faro",
+    "latitude": 37.185982,
+    "longitude": -8.446481,
+    "recinto": "Silves"
+  },
+  {
+    "id": "romaria-707",
+    "nome": "Feira Franca em Avis",
+    "fonte": "https://aromariadeportugal.pt/l/feira-franca-em-avis/",
+    "cartaz_url": "",
+    "data_inicio": "2027-07-23",
+    "data_fim": "2027-07-25",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Avis",
+    "concelho": "Avis",
+    "distrito": "Portalegre",
+    "latitude": 39.05595,
+    "longitude": -7.889744,
+    "recinto": "Avis"
+  },
+  {
+    "id": "romaria-638",
+    "nome": "Festas de Nossa Senhora da Boa Viagem na Ericeira (Mafra)",
+    "fonte": "https://aromariadeportugal.pt/l/festas-de-nossa-senhora-da-boa-viagem-na-ericeira-mafra/",
+    "cartaz_url": "",
+    "data_inicio": "2027-08-06",
+    "data_fim": "2027-08-15",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Ericeira",
+    "concelho": "Mafra",
+    "distrito": "Lisboa",
+    "latitude": 38.964851,
+    "longitude": -9.418187,
+    "recinto": "Ericeira, Mafra"
+  },
+  {
+    "id": "romaria-555",
+    "nome": "Carnaval da Mealhada",
+    "fonte": "https://aromariadeportugal.pt/l/carnaval-da-mealhada/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-07",
+    "data_fim": "2027-02-09",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Mealhada",
+    "concelho": "Mealhada",
+    "distrito": "Aveiro",
+    "latitude": 40.380038,
+    "longitude": -8.452731,
+    "recinto": "Mealhada"
+  },
+  {
+    "id": "romaria-582",
+    "nome": "Ruas Floridas em Redondo",
+    "fonte": "https://aromariadeportugal.pt/l/ruas-floridas-em-redondo/",
+    "cartaz_url": "",
+    "data_inicio": "2027-07-31",
+    "data_fim": "2027-08-08",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Redondo",
+    "concelho": "Redondo",
+    "distrito": "Évora",
+    "latitude": 38.646569,
+    "longitude": -7.546711,
+    "recinto": "Redondo"
+  },
+  {
+    "id": "romaria-546",
+    "nome": "Festas da Praia na Praia da Vitória",
+    "fonte": "https://aromariadeportugal.pt/l/festas-da-praia-na-praia-da-vitoria/",
+    "cartaz_url": "",
+    "data_inicio": "2027-07-30",
+    "data_fim": "2027-08-08",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Praia da Vitória",
+    "concelho": "Praia da Vitória",
+    "distrito": "Açores",
+    "latitude": 38.731041,
+    "longitude": -27.060349,
+    "recinto": "Praia da Vitória"
+  },
+  {
+    "id": "romaria-405",
+    "nome": "Romaria de Nossa Senhora d’Agonia em Viana do Castelo",
+    "fonte": "https://aromariadeportugal.pt/l/romaria-de-nossa-senhora-d-agonia-em-viana-do-castelo/",
+    "cartaz_url": "",
+    "data_inicio": "2027-08-15",
+    "data_fim": "2027-08-22",
+    "categoria": "Romarias",
+    "programa": [],
+    "localidade": "Viana do Castelo",
+    "concelho": "Viana do Castelo",
+    "distrito": "Viana do Castelo",
+    "latitude": 41.692875,
+    "longitude": -8.837923,
+    "recinto": "Viana do Castelo"
+  },
+  {
+    "id": "romaria-404",
+    "nome": "Queima das Fitas em Coimbra",
+    "fonte": "https://aromariadeportugal.pt/l/queima-das-fitas-em-coimbra/",
+    "cartaz_url": "",
+    "data_inicio": "2027-05-21",
+    "data_fim": "2027-05-29",
+    "categoria": "Festivais",
+    "programa": [],
+    "localidade": "Coimbra",
+    "concelho": "Coimbra",
+    "distrito": "Coimbra",
+    "latitude": 40.208822,
+    "longitude": -8.427385,
+    "recinto": "Coimbra"
+  },
+  {
+    "id": "romaria-392",
+    "nome": "Festa dos Tabuleiros em Tomar",
+    "fonte": "https://aromariadeportugal.pt/l/festa-dos-tabuleiros-em-tomar/",
+    "cartaz_url": "",
+    "data_inicio": "2027-07-03",
+    "data_fim": "2027-07-12",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Tomar",
+    "concelho": "Tomar",
+    "distrito": "Santarém",
+    "latitude": 39.603601,
+    "longitude": -8.415034,
+    "recinto": "Tomar"
+  },
+  {
+    "id": "romaria-385",
+    "nome": "Feira de São Mateus em Viseu",
+    "fonte": "https://aromariadeportugal.pt/l/feira-de-sao-mateus-em-viseu/",
+    "cartaz_url": "",
+    "data_inicio": "2027-08-05",
+    "data_fim": "2027-09-05",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Viseu",
+    "concelho": "Viseu",
+    "distrito": "Viseu",
+    "latitude": 40.663978,
+    "longitude": -7.912813,
+    "recinto": "Viseu"
+  },
+  {
+    "id": "romaria-338",
+    "nome": "Festa da Flor no Funchal",
+    "fonte": "https://aromariadeportugal.pt/l/festa-da-flor-no-funchal/",
+    "cartaz_url": "",
+    "data_inicio": "2027-04-29",
+    "data_fim": "2027-05-30",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Funchal",
+    "concelho": "Funchal",
+    "distrito": "Madeira",
+    "latitude": 32.649568,
+    "longitude": -16.908805,
+    "recinto": "Funchal"
+  },
+  {
+    "id": "romaria-326",
+    "nome": "Carnaval de Estarreja",
+    "fonte": "https://aromariadeportugal.pt/l/carnaval-de-estarreja/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-30",
+    "data_fim": "2027-02-09",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Estarreja",
+    "concelho": "Estarreja",
+    "distrito": "Aveiro",
+    "latitude": 40.752409,
+    "longitude": -8.565815,
+    "recinto": "Estarreja"
+  },
+  {
+    "id": "romaria-334",
+    "nome": "Feira do Queijo Serra da Estrela em Celorico da Beira",
+    "fonte": "https://aromariadeportugal.pt/l/feira-do-queijo-serra-da-estrela-em-celorico-da-beira/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-12",
+    "data_fim": "2027-02-14",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Celorico da Beira",
+    "concelho": "Celorico da Beira",
+    "distrito": "Guarda",
+    "latitude": 40.633662,
+    "longitude": -7.392768,
+    "recinto": "Celorico da Beira"
+  },
+  {
+    "id": "romaria-333",
+    "nome": "Feira do Fumeiro em Vinhais",
+    "fonte": "https://aromariadeportugal.pt/l/feira-do-fumeiro-em-vinhais/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/cartaz-feira-do-fumeiro-de-vinhais-2027.jpg",
+    "data_inicio": "2027-02-11",
+    "data_fim": "2027-02-14",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Vinhais",
+    "concelho": "Vinhais",
+    "distrito": "Bragança",
+    "latitude": 41.825805,
+    "longitude": -7.001474,
+    "recinto": "Vinhais"
+  },
+  {
+    "id": "romaria-330",
+    "nome": "Entrudo Chocalheiro em Podence (Macedo de Cavaleiros)",
+    "fonte": "https://aromariadeportugal.pt/l/entrudo-chocalheiro-em-podence-macedo-de-cavaleiros/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/cartaz-entrudo-chocalheiro-podence-2027.jpg",
+    "data_inicio": "2027-02-06",
+    "data_fim": "2027-02-09",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Podence",
+    "concelho": "Macedo de Cavaleiros",
+    "distrito": "Bragança",
+    "latitude": 41.592511,
+    "longitude": -6.927237,
+    "recinto": "Podence, Macedo de Cavaleiros"
+  },
+  {
+    "id": "romaria-329",
+    "nome": "Carnaval de Torres Vedras",
+    "fonte": "https://aromariadeportugal.pt/l/carnaval-de-torres-vedras/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-04",
+    "data_fim": "2027-02-10",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Torres Vedras",
+    "concelho": "Torres Vedras",
+    "distrito": "Lisboa",
+    "latitude": 39.091108,
+    "longitude": -9.256921,
+    "recinto": "Torres Vedras"
+  },
+  {
+    "id": "romaria-325",
+    "nome": "Carnaval da Madeira no Funchal",
+    "fonte": "https://aromariadeportugal.pt/l/carnaval-da-madeira-no-funchal/",
+    "cartaz_url": "",
+    "data_inicio": "2027-02-03",
+    "data_fim": "2027-02-14",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Funchal",
+    "concelho": "Funchal",
+    "distrito": "Madeira",
+    "latitude": 32.647159,
+    "longitude": -16.905244,
+    "recinto": "Funchal"
+  },
+  {
+    "id": "romaria-287",
+    "nome": "Feira Gastronómica do Porco em Boticas",
+    "fonte": "https://aromariadeportugal.pt/l/feira-gastronomica-do-porco-em-boticas/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-07",
+    "data_fim": "2027-01-10",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Boticas",
+    "concelho": "Boticas",
+    "distrito": "Vila Real",
+    "latitude": 41.693022,
+    "longitude": -7.657731,
+    "recinto": "Boticas"
+  },
+  {
+    "id": "romaria-277",
+    "nome": "Feira do Fumeiro e Presunto de Barroso em Montalegre",
+    "fonte": "https://aromariadeportugal.pt/l/feira-do-fumeiro-e-presunto-de-barroso-em-montalegre/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/cartaz-feira-do-fumeiro-de-montalegre-2027.jpg",
+    "data_inicio": "2027-01-21",
+    "data_fim": "2027-01-24",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Montalegre",
+    "concelho": "Montalegre",
+    "distrito": "Vila Real",
+    "latitude": 41.824533,
+    "longitude": -7.78855,
+    "recinto": "Montalegre"
+  },
+  {
+    "id": "romaria-278",
+    "nome": "Festas em Honra do Senhor Santo Amaro em Santa Cruz (Madeira)",
+    "fonte": "https://aromariadeportugal.pt/l/festas-em-honra-do-senhor-santo-amaro-em-santa-cruz/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-14",
+    "data_fim": "2027-01-17",
+    "categoria": "Festas populares",
+    "programa": [],
+    "localidade": "Santa Cruz",
+    "concelho": "Santa Cruz",
+    "distrito": "Madeira",
+    "latitude": 32.688348,
+    "longitude": -16.788097,
+    "recinto": "Santa Cruz"
+  },
+  {
+    "id": "romaria-274",
+    "nome": "Festas em Honra de São Gonçalinho em Aveiro",
+    "fonte": "https://aromariadeportugal.pt/l/festas-em-honra-de-sao-goncalinho-em-aveiro/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/12/Festas-Sao-Goncalinho-2027.webp",
+    "data_inicio": "2027-01-07",
+    "data_fim": "2027-01-11",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-07",
+        "hora": "09:00",
+        "atividade": "Salva de 21 tiros",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-07",
+        "hora": "09:30",
+        "atividade": "Arruada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-07",
+        "hora": "18:00",
+        "atividade": "Eucaristia",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-07",
+        "hora": "21:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Tuna Feminina da Associação Académica da Universidade de Aveiro",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-07",
+        "hora": "22:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Tuna Universitária de Aveiro",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-07",
+        "hora": "23:30",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Peter Storm & The Blues Society",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-08",
+        "hora": "00:00",
+        "atividade": "Atuação",
+        "artista": "Grupo Coral Vera Cruz (Capela)",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-08",
+        "hora": "01:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "ATMUS",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-08",
+        "hora": "09:00",
+        "atividade": "Salva de 21 tiros",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-08",
+        "hora": "14:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Animação Sénior",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-08",
+        "hora": "18:30",
+        "atividade": "Palco Audiodecor – Mercado do Peixe",
+        "artista": "Wild Fire",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-08",
+        "hora": "20:00",
+        "atividade": "Palco Audiodecor – Mercado do Peixe",
+        "artista": "Jambalaya",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-08",
+        "hora": "22:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Marisa Liz",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "00:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "DJ Overule",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "09:00",
+        "atividade": "Salva de 21 tiros",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "09:30",
+        "atividade": "Arruada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "10:00",
+        "atividade": "Palco Audiodecor – Mercado do Peixe",
+        "artista": "São Gonçalinho Kids",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "15:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Faina",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "16:00",
+        "atividade": "Palco Audiodecor – Mercado do Peixe",
+        "artista": "Pagode da Malandragem",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "19:00",
+        "atividade": "Eucaristia",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "20:00",
+        "atividade": "Palco Audiodecor – Mercado do Peixe",
+        "artista": "Triskle",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "22:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Os Quatro e Meia",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "00:00",
+        "atividade": "Espectáculo Pirotécnico",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "00:30",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "DJ Zé Gabriel & DJ André Neto",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "09:00",
+        "atividade": "Salva de 21 tiros",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "10:30",
+        "atividade": "Eucaristia com Grupo Coral Vera Cruz",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "15:00",
+        "atividade": "Atuação",
+        "artista": "Banda de Golães (Fafe) (Coreto Praça do Peixe)",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "17:30",
+        "atividade": "Palco Audiodecor – Mercado do Peixe",
+        "artista": "Rádio Mutante",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "20:00",
+        "atividade": "Palco Audiodecor – Mercado do Peixe",
+        "artista": "Acoustic Box",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "22:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "OF 12 de Abril + Manel Cruz",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-11",
+        "hora": "00:00",
+        "atividade": "Espectáculo Pirotécnico",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-11",
+        "hora": "09:00",
+        "atividade": "Salva de 21 tiros",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-11",
+        "hora": "09:30",
+        "atividade": "Eucaristia",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-11",
+        "hora": "10:30",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Papa Cavacas",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-11",
+        "hora": "18:00",
+        "atividade": "Grande Arruada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-11",
+        "hora": "22:00",
+        "atividade": "Palco Glicínias – Rossio",
+        "artista": "Pimbamix by Insert Coin convida Mónica Sintra, Luciana Abreu e Micaela",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      },
+      {
+        "dia": "2027-01-12",
+        "hora": "00:00",
+        "atividade": "Espectáculo Piromusical",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-sao-goncalinho-aveiro/"
+      }
+    ],
+    "localidade": "Aveiro",
+    "concelho": "Aveiro",
+    "distrito": "Aveiro",
+    "latitude": 40.643287,
+    "longitude": -8.655168,
+    "recinto": "Aveiro"
+  },
+  {
+    "id": "romaria-265",
+    "nome": "Festa das Fogaceiras em Santa Maria da Feira",
+    "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/",
+    "cartaz_url": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/cartaz-festa-das-fogaceiras-2027.jpg",
+    "data_inicio": "2027-01-20",
+    "data_fim": "2027-01-20",
+    "categoria": "Feiras",
+    "programa": [
+      {
+        "dia": "2027-01-08",
+        "hora": "21:00",
+        "atividade": "Mostra de fabrico da fogaça da Feira",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-09",
+        "hora": "10:30",
+        "atividade": "Investidura dos Escudeiros",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "14:30",
+        "atividade": "Serviço educativo «Fogaceira à janela» (até 16h00)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-10",
+        "hora": "15:30",
+        "atividade": "Serviço educativo «A minha família vai ao museu! E a tua?»",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "10:30",
+        "atividade": "Capítulo da confraria da fogaça",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "15:00",
+        "atividade": "Serviço educativo «Domingo da família» (até 16h30)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-18",
+        "hora": "20:00",
+        "atividade": "«Fogaça com todos»",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-20",
+        "hora": "10:30",
+        "atividade": "Cortejo Cívico",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-20",
+        "hora": "10:30",
+        "atividade": "Concurso de desenho «As fogaceiras na rua» (até 17h30)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-20",
+        "hora": "11:00",
+        "atividade": "Missa solene com bênção das fogaças",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-20",
+        "hora": "15:30",
+        "atividade": "Procissão das Fogaceiras",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-20",
+        "hora": "18:00",
+        "atividade": "Cerimónia de entrega de distinções honoríficas",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-20",
+        "hora": "21:30",
+        "atividade": "Teatro de revista «O que tivemos...»",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      },
+      {
+        "dia": "2027-01-30",
+        "hora": "21:30",
+        "atividade": "Concerto de encerramento da programação cultural, com as quatro bandas filarmónicas do concelho e um cantor (lotação esgotada)",
+        "artista": "",
+        "fonte": "https://aromariadeportugal.pt/l/festa-das-fogaceiras-em-santa-maria-da-feira/"
+      }
+    ],
+    "localidade": "Santa Maria da Feira",
+    "concelho": "Santa Maria da Feira",
+    "distrito": "Aveiro",
+    "latitude": 40.923946,
+    "longitude": -8.542085,
+    "recinto": "Santa Maria da Feira"
+  },
+  {
+    "id": "concertos-31351",
+    "nome": "Feira do Porco Alentejano em Ourique",
+    "fonte": "https://agendadeconcertos.com/festa/feira-do-porco-alentejano-ourique/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/11/Feira-Porco-Alentejano-2027-Ourique.webp",
+    "data_inicio": "2027-03-19",
+    "data_fim": "2027-03-21",
+    "categoria": "Gastronomia",
+    "programa": [],
+    "localidade": "Ourique",
+    "concelho": "Ourique",
+    "distrito": "Beja",
+    "latitude": 37.652833,
+    "longitude": -8.22499,
+    "recinto": "Ourique"
+  },
+  {
+    "id": "concertos-21854",
+    "nome": "Festas de Carnide (Santo Elias)",
+    "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/11/Festas-Santo-Elias-Carnide-2027.webp",
+    "data_inicio": "2027-08-05",
+    "data_fim": "2027-08-09",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-08-05",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Foka Energie",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-06",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Kura",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-06",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Organista Nuno Ropio",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-06",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Remember Bagunçada",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-06",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "DJ Alexx Fernandes",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-07",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Karetus",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-07",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Anabela & Ângelo Miguel",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-07",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Spice Boys",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-07",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "DJ Lino F",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-08",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "David Antunes",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-08",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Duo Tomané",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-08",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "DJ Alexandremix",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-08",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "DJ André L",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-09",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Rosinha",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-09",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Graciano Ricardo",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-09",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "DJ Hugo Rafael",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      },
+      {
+        "dia": "2027-08-09",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "DJ Vito + Guy H",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-carnide-santo-elias/"
+      }
+    ],
+    "localidade": "Carnide",
+    "concelho": "Pombal",
+    "distrito": "Leiria",
+    "latitude": 39.887137,
+    "longitude": -8.727024,
+    "recinto": "Carnide"
+  },
+  {
+    "id": "concertos-19577",
+    "nome": "Festas de Erra (Senhora do Vale)",
+    "fonte": "https://agendadeconcertos.com/festa/festas-de-erra-senhora-do-vale/",
+    "cartaz_url": "",
+    "data_inicio": "2027-07-23",
+    "data_fim": "2027-07-25",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-07-23",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Nuno Ribeiro",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-erra-senhora-do-vale/"
+      },
+      {
+        "dia": "2027-07-24",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "HMB",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-erra-senhora-do-vale/"
+      },
+      {
+        "dia": "2027-07-25",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Los Romeros",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-erra-senhora-do-vale/"
+      }
+    ],
+    "localidade": "Erra",
+    "concelho": "Coruche",
+    "distrito": "Santarém",
+    "latitude": 38.997476,
+    "longitude": -8.448686,
+    "recinto": "Erra"
+  },
+  {
+    "id": "concertos-15539",
+    "nome": "Festas de Deão",
+    "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/11/Festas-Deao-2027.webp",
+    "data_inicio": "2027-08-26",
+    "data_fim": "2027-08-30",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-08-26",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Zé Amaro",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/"
+      },
+      {
+        "dia": "2027-08-27",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Os Quatro e Meia",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/"
+      },
+      {
+        "dia": "2027-08-27",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Dillaz",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/"
+      },
+      {
+        "dia": "2027-08-28",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Mariza",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/"
+      },
+      {
+        "dia": "2027-08-28",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Richie Campbell",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/"
+      },
+      {
+        "dia": "2027-08-29",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Calema",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/"
+      },
+      {
+        "dia": "2027-08-30",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Sons do Minho",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-deao-senhor-dos-aflitos/"
+      }
+    ],
+    "localidade": "Deão",
+    "concelho": "Viana do Castelo",
+    "distrito": "Viana do Castelo",
+    "latitude": 41.70694,
+    "longitude": -8.70257,
+    "recinto": "Deão"
+  },
+  {
+    "id": "concertos-15340",
+    "nome": "FACIT em Tábua",
+    "fonte": "https://agendadeconcertos.com/festa/facit-tabua/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/11/Facit-Tabua-2027.webp",
+    "data_inicio": "2027-06-23",
+    "data_fim": "2027-06-27",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Tábua",
+    "concelho": "Tábua",
+    "distrito": "Coimbra",
+    "latitude": 40.360554,
+    "longitude": -8.030439,
+    "recinto": "Tábua"
+  },
+  {
+    "id": "concertos-13107",
+    "nome": "Boom Festival na Albufeira de Idanha-a-Nova",
+    "fonte": "https://agendadeconcertos.com/festa/boom-festival-2027-na-albufeira-de-idanha-a-nova/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2025/12/Bom-Festival-2027.webp",
+    "data_inicio": "2027-07-18",
+    "data_fim": "2027-07-25",
+    "categoria": "Feiras",
+    "programa": [],
+    "localidade": "Albufeira de Idanha-a-Nova",
+    "concelho": "Idanha-a-nova",
+    "distrito": "Castelo Branco",
+    "latitude": 39.948779,
+    "longitude": -7.18637,
+    "recinto": "Albufeira de Idanha-a-Nova"
+  },
+  {
+    "id": "concertos-13056",
+    "nome": "Festas de Sismaria, Monte Redondo (Santo António)",
+    "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/12/Festas-Sismaria-Monte-Redondo-2027.jpg",
+    "data_inicio": "2027-01-29",
+    "data_fim": "2027-01-31",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-29",
+        "hora": "19:00",
+        "atividade": "Abertura do Arraial",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-29",
+        "hora": "19:30",
+        "atividade": "Abertura do Restaurante com Sopa e Porco no Espeto",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-29",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "Grupo Ondas (Camião Palco), DJ Fonseca e Bailarinas e DJ Leonel Vieira",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-30",
+        "hora": "12:00",
+        "atividade": "Abertura do Restaurante",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-30",
+        "hora": "21:30",
+        "atividade": "Atuação",
+        "artista": "Grupo d’Alma e Corazon (Mega Camião Palco), Tuga o Baile DJs e DJ Leonel Vieira",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "09:00",
+        "atividade": "Alvorada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "10:00",
+        "atividade": "Recolha de Andores com Filarmónica",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "12:00",
+        "atividade": "Abertura do Restaurante",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "14:30",
+        "atividade": "Missa Solene em Honra de Santo António, seguida de Procissão com a Filarmónica N.ª Sr.ª da Piedade – Monte Redondo e entrega do Guião",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "16:00",
+        "atividade": "Venda de Andores",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      },
+      {
+        "dia": "2027-01-31",
+        "hora": "18:00",
+        "atividade": "Atuação",
+        "artista": "Rancho Folclórico “Rosa d’Alegria” da Sismaria e Sorteio de Rifas",
+        "fonte": "https://agendadeconcertos.com/festa/festa-de-santo-antonio-sismaria/"
+      }
+    ],
+    "localidade": "Sismaria, Monte Redondo",
+    "concelho": "Leiria",
+    "distrito": "Leiria",
+    "latitude": 39.880931,
+    "longitude": -8.863494,
+    "recinto": "Sismaria, Monte Redondo"
+  },
+  {
+    "id": "concertos-12504",
+    "nome": "Festas de Filhós (Santo Amaro)",
+    "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/",
+    "cartaz_url": "",
+    "data_inicio": "2027-01-15",
+    "data_fim": "2027-01-17",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-01-15",
+        "hora": "08:00",
+        "atividade": "Alvorada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "12:00",
+        "atividade": "Almoços",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "15:00",
+        "atividade": "Missa e Procissão com a Banda da Ribeira",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "19:00",
+        "atividade": "Serviços de Jantar",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-15",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "RH+",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "08:00",
+        "atividade": "Alvorada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "12:00",
+        "atividade": "Almoços",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "18:00",
+        "atividade": "Demonstração de Karaté com Clube de Karaté Amicale Alcanena",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "19:00",
+        "atividade": "Serviços de Jantar",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-16",
+        "hora": "22:00",
+        "atividade": "Atuação",
+        "artista": "FH5",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "02:00",
+        "atividade": "Atuação",
+        "artista": "DJ Africangroove",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "08:00",
+        "atividade": "Alvorada",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "08:30",
+        "atividade": "Passeio de bicicleta",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "12:00",
+        "atividade": "Almoços",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "17:30",
+        "atividade": "Atuação",
+        "artista": "Emanuel Moura",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "19:00",
+        "atividade": "Serviços de Jantar",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      },
+      {
+        "dia": "2027-01-17",
+        "hora": "20:00",
+        "atividade": "Atuação",
+        "artista": "Ved’Noize",
+        "fonte": "https://agendadeconcertos.com/festa/festas-de-santo-amaro-2026-filhos/"
+      }
+    ],
+    "localidade": "Filhós, Alcanena",
+    "concelho": "Alcanena",
+    "distrito": "Santarém",
+    "latitude": 39.436676,
+    "longitude": -8.657652,
+    "recinto": "Filhós, Alcanena"
+  },
+  {
+    "id": "concertos-11355",
+    "nome": "Festas de Escapães (Senhora do Alívio)",
+    "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-do-alivio-escapaes/",
+    "cartaz_url": "https://agendadeconcertos.com/wp-content/uploads/2026/11/Festas-Escapares-2027.webp",
+    "data_inicio": "2027-07-02",
+    "data_fim": "2027-07-04",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-07-02",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Miguel Gameiro & Pólo Norte",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-do-alivio-escapaes/"
+      },
+      {
+        "dia": "2027-07-02",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Afterparty DJ Miguel Teixeira",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-do-alivio-escapaes/"
+      },
+      {
+        "dia": "2027-07-03",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Nuno Casais",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-do-alivio-escapaes/"
+      },
+      {
+        "dia": "2027-07-03",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Pedra & Cal",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-do-alivio-escapaes/"
+      },
+      {
+        "dia": "2027-07-04",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Banda Kontalento",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-do-alivio-escapaes/"
+      }
+    ],
+    "localidade": "Escapães, Santa Maria da Feira",
+    "concelho": "Santa Maria da Feira",
+    "distrito": "Aveiro",
+    "latitude": 40.921426,
+    "longitude": -8.515068,
+    "recinto": "Escapães, Santa Maria da Feira"
+  },
+  {
+    "id": "concertos-9785",
+    "nome": "Festas de Fornos (Senhora da Saúde)",
+    "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/",
+    "cartaz_url": "",
+    "data_inicio": "2027-08-13",
+    "data_fim": "2027-08-16",
+    "categoria": "Festas populares",
+    "programa": [
+      {
+        "dia": "2027-08-13",
+        "hora": "",
+        "atividade": "Procissão de Velas",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-13",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Grupo Folclórico das Lavradeiras da Meadela",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-13",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Grupo Folclórico Santa Marta Portuzelo",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-14",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Sónia Costa",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-14",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Ricardo Azevedo",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-15",
+        "hora": "",
+        "atividade": "Missa Solene",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-15",
+        "hora": "",
+        "atividade": "Procissão",
+        "artista": "",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-15",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Banda de Música de Arrifana",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-15",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Banda Musical de S. Tiago de Lobão",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-16",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Marcus",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      },
+      {
+        "dia": "2027-08-16",
+        "hora": "",
+        "atividade": "Atuação",
+        "artista": "Toy",
+        "fonte": "https://agendadeconcertos.com/festa/festas-da-senhora-da-saude-fornos/"
+      }
+    ],
+    "localidade": "Fornos, Santa Maria da Feira",
+    "concelho": "Santa Maria da Feira",
+    "distrito": "Aveiro",
+    "latitude": 40.916229,
+    "longitude": -8.533074,
+    "recinto": "Fornos, Santa Maria da Feira"
+  },
+  {
+    "id": "alive",
+    "nome": "NOS Alive",
+    "categoria": "Festivais",
+    "data_inicio": "2027-07-08",
+    "data_fim": "2027-07-10",
+    "fonte": "https://nosalive.com/",
+    "localidade": "Algés",
+    "distrito": "Lisboa",
+    "concelho": "Oeiras",
+    "recinto": "Passeio Marítimo de Algés",
+    "cartaz_url": "",
+    "latitude": 38.6957,
+    "longitude": -9.2316,
+    "programa": [
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Paris Paloma",
+        "fonte": "https://nosalive.com/paris-paloma-confirmada-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Kehlani",
+        "fonte": "https://nosalive.com/kehlani-confirmada-no-palco-nos-do-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Trinix",
+        "fonte": "https://nosalive.com/trinix-confirmados-no-palco-heineken-do-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Branko",
+        "fonte": "https://nosalive.com/branko-confirmado-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Gang Of Youths",
+        "fonte": "https://nosalive.com/gang-of-youths-sobem-ao-palno-nos-dia-9-de-julho/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Seu Jorge",
+        "fonte": "https://nosalive.com/seu-jorge-e-a-nova-confirmacao-do-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Dream Boat",
+        "fonte": "https://nosalive.com/dream-boat-confirmados-no-nos-alive27-dia-8-julho/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Alta Avenue",
+        "fonte": "https://nosalive.com/alta-avenue-atuam-no-dia-8-de-julho-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Leon Bridges",
+        "fonte": "https://nosalive.com/leon-bridges-confirma-presenca-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Spoon",
+        "fonte": "https://nosalive.com/spoon-no-dia-9-de-julho-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Placebo",
+        "fonte": "https://nosalive.com/placebo-confirmados-no-palco-nos-do-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Pond",
+        "fonte": "https://nosalive.com/pond-sobem-ao-palco-heineken-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Violet Grohl",
+        "fonte": "https://nosalive.com/violet-grohl-atua-no-palco-heineken-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Noga Erez",
+        "fonte": "https://nosalive.com/noga-erez-estreia-se-no-nos-alive27-no-dia-8-de-julho/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "5 Seconds Of Summer",
+        "fonte": "https://nosalive.com/5-seconds-of-summer-confirmados-na-19a-edicao-do-nos-alive/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Balu Brigada",
+        "fonte": "https://nosalive.com/balu-brigada-no-nos-alive27-no-dia-9-de-julho/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Tom Misch",
+        "fonte": "https://nosalive.com/tom-misch-confirmado-no-palco-heineken-do-nos-alive/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "Sofia Isella",
+        "fonte": "https://nosalive.com/sofia-isella-e-a-nova-confirmacao-do-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "The xx",
+        "fonte": "https://nosalive.com/the-xx-confirmados-na-19a-edicao-do-nos-alive/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Jungle",
+        "fonte": "https://nosalive.com/jungle-confirmados-no-nos-alive27-no-primeiro-dia-do-festival/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco Heineken",
+        "artista": "James Blake",
+        "fonte": "https://nosalive.com/james-blake-e-a-primeira-confirmacao-do-palco-heineken-do-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-09",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Faith No More",
+        "fonte": "https://nosalive.com/os-lendarios-faith-no-more-confirmados-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Passeio Marítimo de Algés",
+        "artista": "The Strokes",
+        "fonte": "https://nosalive.com/the-strokes-confirmam-presenca-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Beirut",
+        "fonte": "https://nosalive.com/beirut-confirma-presenca-no-nos-alive27/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Myles Smith",
+        "fonte": "https://nosalive.com/myles-smith-confirmado-no-palco-nos-no-dia-10-de-julho/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "sombr",
+        "fonte": "https://nosalive.com/sombr-confirmado-no-palco-nos-no-dia-10-de-julho/"
+      },
+      {
+        "dia": "2027-07-08",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "The Neighbourhood",
+        "fonte": "https://nosalive.com/the-neighbourhood-confirmados-para-o-palco-nos-no-dia-8-de-julho/"
+      },
+      {
+        "dia": "2027-07-10",
+        "hora": "",
+        "atividade": "Palco NOS",
+        "artista": "Tame Impala",
+        "fonte": "https://nosalive.com/tame-impala-confirmados-para-o-palco-nos-no-dia-10-de-julho/"
+      }
+    ]
+  },
+  {
+    "id": "acores-119608",
+    "nome": "Grande Baile de Carnaval",
+    "categoria": "Festas populares",
+    "localidade": "Ponta Delgada",
+    "concelho": "Ponta Delgada",
+    "distrito": "Açores",
+    "recinto": "Coliseu Micaelense",
+    "cartaz_url": "",
+    "latitude": 37.7449,
+    "longitude": -25.6751,
+    "data_inicio": "2027-02-05",
+    "fonte": "https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/",
+    "data_fim": "2027-02-08",
+    "programa": [
+      {
+        "dia": "2027-02-05",
+        "hora": "23:00",
+        "atividade": "Grande Baile de Carnaval",
+        "artista": "",
+        "fonte": "https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/"
+      },
+      {
+        "dia": "2027-02-08",
+        "hora": "23:00",
+        "atividade": "Grande Baile de Carnaval",
+        "artista": "",
+        "fonte": "https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/"
+      },
+      {
+        "dia": "2027-02-05",
+        "hora": "",
+        "atividade": "Palco principal",
+        "artista": "Coliseum Orchestra",
+        "fonte": "https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/"
+      },
+      {
+        "dia": "2027-02-05",
+        "hora": "",
+        "atividade": "Palco principal",
+        "artista": "Stereo Mode",
+        "fonte": "https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/"
+      },
+      {
+        "dia": "2027-02-08",
+        "hora": "",
+        "atividade": "Palco principal",
+        "artista": "Coliseum Orchestra",
+        "fonte": "https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/"
+      },
+      {
+        "dia": "2027-02-08",
+        "hora": "",
+        "atividade": "Palco principal",
+        "artista": "Stereo Mode",
+        "fonte": "https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/"
+      }
+    ]
+  }
+]

@@ -1,11 +1,24 @@
 services:
   backend:
     build: ./backend
-    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py carregar_2026 && python manage.py carregar_programas && exec python manage.py runserver 0.0.0.0:8000"]
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py carregar_2026 && python manage.py carregar_programas && python manage.py sincronizar_agenda --arquivo && exec python manage.py runserver 0.0.0.0:8000"]
     ports:
       - "127.0.0.1:${DJANGO_PORT:-8001}:8000"
     volumes:
       - ./backend:/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  agenda:
+    build: ./backend
+    command: ["python", "manage.py", "sincronizar_agenda", "--continuo"]
+    volumes:
+      - ./backend:/app
+    depends_on:
+      backend:
+        condition: service_healthy
   frontend:
     build: ./frontend
     ports:

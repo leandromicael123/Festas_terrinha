@@ -13,6 +13,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "output"
 CAPTURAS = (
+    "1366-2027", "390-2027", "1366-sugestoes", "390-sugestoes",
+    "1366-notas", "390-notas", "390-alive",
     "1366-inicio", "1366-filtros", "1366-ficha",
     "390-inicio", "390-filtros", "390-ficha", "390-cartaz",
 )
@@ -29,6 +31,7 @@ def preparar_base(backend):
         ["migrate", "--noinput", "--verbosity", "0"],
         ["carregar_2026"],
         ["carregar_programas"],
+        ["sincronizar_agenda", "--arquivo"],
         ["migrate", "--check"],
     ):
         subprocess.run(

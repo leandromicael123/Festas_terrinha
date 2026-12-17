@@ -7,6 +7,7 @@ python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py carregar_2026
 python manage.py carregar_programas
+python manage.py sincronizar_agenda --arquivo
 python manage.py runserver
 ```
 
@@ -57,11 +58,38 @@ O primeiro comando consulta duas APIs públicas e reverte as alterações à bas
 - A [API da Romaria d’Agonia](https://festasdagonia.com/wp-json/wp/v2/pages?slug=programa) fornece sete horários do [programa de Viana do Castelo](https://festasdagonia.com/programa/).
 - A [API do Município de Barcelos](https://www.cm-barcelos.pt/wp-json/wp/v2/posts/100916) fornece o horário de Mariza na [Festa das Cruzes](https://www.cm-barcelos.pt/2026/04/barcelos-em-contagem-decrescente-para-a-festa-das-cruzes/).
 
-O importador lê o conteúdo publicado no WordPress, extrai horas e nomes para a seleção revista e compara os horários. Se faltar uma atuação, o horário divergir ou uma API falhar, o comando termina sem importação parcial. Rever a publicação original e corrigir a seleção antes de repetir. Os restantes 37 horários foram recolhidos das fontes ligadas em cada cartaz. Não há sincronização periódica nem publicação automática de eventos desconhecidos.
+O importador lê o conteúdo publicado no WordPress, extrai horas e nomes para a seleção revista e compara os horários. Se faltar uma atuação, o horário divergir ou uma API falhar, o comando termina sem importação parcial. Rever a publicação original e corrigir a seleção antes de repetir. Os restantes 37 horários foram recolhidos das fontes ligadas em cada cartaz. A verificação do arquivo de 2026 é manual.
 
 As datas da [Festa da Flor](https://www.visitmadeira.com/pt/a-acontecer/eventos/festa-da-flor/) e do [Festival da Sardinha](https://vivaportimao.pt/noticias/noticia?idNoticia=3046) em 2027 têm fonte própria. As fichas usam fotografias de arquivo e pontos de referência das festas. Os horários e preços de 2026 ficam associados à edição desse ano.
 
+## Sincronização de 2027
+
+O serviço `agenda` corre em separado do servidor web. As falhas externas ficam nos registos e a pesquisa usa a cópia local. A sincronização normal grava cada edição numa transação. As opções são as seguintes.
+
+| Comando em backend/ | Operação |
+|---|---|
+| `python manage.py sincronizar_agenda --arquivo` | Carrega apenas edições em falta do [arquivo datado de 17 de dezembro de 2026](../catalogo/agenda/edicoes2027.json). |
+| `python manage.py sincronizar_agenda --simular` | Consulta as fontes e reverte a escrita no fim. |
+| `python manage.py sincronizar_agenda` | Faz uma atualização pela rede e mostra o balanço. |
+| `python manage.py sincronizar_agenda --continuo` | Repete a atualização 24 horas após o fim da anterior. Usar só um processo por base. |
+
+A pesquisa automática é feita através das APIs REST do WordPress. O [cliente HTTP](../catalogo/agenda/cliente.py) restringe os pedidos aos quatro domínios em HTTPS, limita o tamanho das respostas, pagina os resultados e rejeita redirecionamentos.
+
+- [A Romaria de Portugal](https://aromariadeportugal.pt/wp-json/wp/v2/festa?search=2027&per_page=1) fornece datas e referências no campo `ar_datas`. O estado agendado, as datas e o local são conferidos com os dados estruturados da ficha. A recolha exclui datas estimadas.
+- [Agenda de Concertos](https://agendadeconcertos.com/wp-json/wp/v2/festa?search=2027&per_page=1) permite descobrir festas pelo ano. As fichas públicas complementam a API com local, datas, cartazes e programa. Os cruzamentos conhecidos estão em [portugal.py](../catalogo/agenda/portugal.py).
+- Os anúncios do [NOS Alive](https://nosalive.com/wp-json/wp/v2/posts?per_page=1) associam artistas aos dias de julho em Algés. Quando há várias fontes, cada atuação liga ao anúncio respetivo.
+- O [ByAçores](https://byacores.com/wp-json/wp/v2/agenda?search=2027&per_page=1) publica os dados do [Grande Baile de Carnaval](https://byacores.com/agenda/sao-miguel/festividades/grande-baile-de-carnaval-2027-coliseu-micaelense-sgibpm/). A ficha apresenta a hora local de Ponta Delgada.
+
+As duas últimas integrações tratam esses eventos específicos. As duas primeiras descobrem novos identificadores de festas. A lista de municípios da [GeoAPI de Portugal](https://geoapi.pt/) permite normalizar nomes. Os resultados da rede dependem dos campos publicados e da estrutura das páginas. Rever alterações de formato, novos cruzamentos e cancelamentos. Um programa mais curto ou a falta de um cartaz previamente recolhido requer revisão. A ausência de uma festa na API não a apaga.
+
+A chave externa identifica a origem e o ano. Uma assinatura dos dados importados protege correções locais. Edições ocultadas, transferidas ou já existentes na mesma festa mantêm a decisão local. A ficha de uma edição aprovada inclui `cartaz_url`, `cartaz` e até seis `semelhantes`. Cada sugestão contém o motivo da seleção. A resposta das avaliações inclui `total`, `media_estrelas` e as médias por aspeto calculadas sobre todas as páginas visíveis.
+
 ## Horários e fotografias
+
+Quando apenas se conhece o dia, `ItemCartaz.dia` substitui `inicio`. Uma restrição na base exige exatamente um dos dois campos. O formulário da organização continua a exigir hora. As atuações dos Açores usam `Atlantic/Azores` e as da Madeira usam `Atlantic/Madeira`.
+
+As [capas de 2027](../catalogo/agenda/capas.json) têm autor, referência e licença. São imagens de arquivo da festa, da região ou do tema. Foram convertidas para WebP e redimensionadas. A galeria faz o recorte no ecrã. As miniaturas são geradas com `npm run imagens` em `frontend/`. Só as capas revistas são incluídas localmente. Uma festa nova pode usar o manjerico até ter fotografia licenciada. Os cartazes ligam ao original publicado pela fonte.
+
 
 As datas de uma edição são datas civis. Para as atuações, `ItemCartaz.inicio` guarda data e hora com fuso. O projeto usa `USE_TZ = True` e `TIME_ZONE = "Europe/Lisbon"`. Em Lisboa, uma atuação às 21h de 15 de junho corresponde às 20h UTC.
 

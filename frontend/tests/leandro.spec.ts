@@ -204,7 +204,7 @@ for (const width of [390, 1440]) {
         expect((await escrever(page.request, `/api/denuncias/${tipo}/${alvo}/`, {motivo})).status()).toBe(204);
       }
       await page.goto(`/edicoes/${id}`);
-      await expect(page.locator(".opinioes .linha-nota .pontuacao b")).toHaveText("4,0");
+      await expect(page.locator(".opinioes .nota-geral b")).toHaveText("4,0 em 5");
       await page.locator(".opinioes article").filter({hasText: "Opinião para análise"}).getByText("Denunciar", {exact: true}).click();
       await page.getByLabel("Motivo da denúncia").fill(motivo);
       await page.getByText("Enviar denúncia").click();
@@ -235,7 +235,7 @@ for (const width of [390, 1440]) {
       await expect(page.getByText("Comentário para análise", {exact: true})).toHaveCount(0);
       await expect(page.getByText("Opinião para análise", {exact: true})).toHaveCount(0);
       await expect(page.getByText("Publicação mantida", {exact: true})).toBeVisible();
-      await expect(page.locator(".opinioes .linha-nota .pontuacao b")).toHaveText("3,0");
+      await expect(page.locator(".opinioes .nota-geral b")).toHaveText("3,0 em 5");
       await expect(page.getByRole("meter", {name: "Música"})).toHaveCount(0);
       await rever(page, `moderacao-${width}`);
       await page.goto(`/?ano=2030&q=${encodeURIComponent(dados.nome)}&nota=4`);

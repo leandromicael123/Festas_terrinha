@@ -11,9 +11,10 @@ type Props = {
   abrir: (item: Festa, opinioes?: boolean) => void;
   destaque?: boolean;
   mostrarAno?: boolean;
+  motivo?: string;
 };
 
-export function CartaoFesta({ festa, conta, abrir, destaque = false, mostrarAno }: Props) {
+export function CartaoFesta({ festa, conta, abrir, destaque = false, mostrarAno, motivo }: Props) {
   const nome = festa.nome_festa;
   const data = datas(festa.data_inicio, festa.data_fim) + (mostrarAno ? " " + festa.ano : "");
   return <li className="cartao-festa">
@@ -22,6 +23,7 @@ export function CartaoFesta({ festa, conta, abrir, destaque = false, mostrarAno 
       {destaque ? <>
         <b>{nome}</b>
         <span className="terra">{festa.localidade}</span>
+        {motivo && <span className="motivo">{motivo}</span>}
         <time dateTime={festa.data_inicio}>{data}</time>
         {festa.preco !== null && <span className="preco-mobile">{preco(festa.preco)}</span>}
       </> : <>

@@ -1,12 +1,13 @@
 import { Botao } from "./ui/Botao";
 import { useState, useEffect, useRef } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, CalendarDays, MapPin, Ticket, ExternalLink, Images, Navigation, Share2 } from "lucide-react";
-import { pedido, type Ficha } from "../api";
+import { pedido, type Ficha, type Festa } from "../api";
 import { datas, preco } from "../pesquisa";
 import galeria from "../galeria.json";
 import type { useConta } from "../useConta";
 import { AvisoConta, Guardar, Pontuacao } from "./Festa";
 import { Avaliacoes } from "./Avaliacoes";
+import { Destaques } from "./Destaques";
 import { Programa } from "./Programa";
 import { Dialogo } from "./ui/Dialogo";
 import Publicacoes from "../publicacoes/Publicacoes";
@@ -26,7 +27,7 @@ function Galeria({f}: {f: Ficha}) {
       {i === 0 && <span><Images size={17} />{fotos.length === 1 ? "Ver fotografia" : "Ver as " + fotos.length + " fotografias"}</span>}
     </Botao>)}
     {aberta !== null && <Dialogo titulo={f.nome_festa} classe="ampliada" fechar={() => abrir(null)}>
-      <img src={foto.src} alt={f.nome_festa + " em " + f.localidade} />
+      <img src={foto.src} alt={f.capa?.startsWith("pt-") ? "Arquivo de " + f.localidade : f.nome_festa + " em " + f.localidade} />
       <div className="acoes">
         {fotos.length > 1 && <Botao aria-label="Fotografia anterior" onClick={() => abrir((aberta + fotos.length - 1) % fotos.length)}><ChevronLeft /></Botao>}
         <span>{aberta+1} / {fotos.length}</span>
@@ -37,7 +38,8 @@ function Galeria({f}: {f: Ficha}) {
   </div>;
 }
 
-export function Edicao({conta, entrar, voltar}: {
+export function Edicao({conta, entrar, voltar, abrir}: {
+  abrir: (item: Festa, opinioes?: boolean) => void;
   conta: ReturnType<typeof useConta>; entrar: () => void; voltar: () => void;
 }) {
   const [f, definir] = useState<Ficha>();
@@ -109,6 +111,7 @@ export function Edicao({conta, entrar, voltar}: {
     <div className="conteudo-edicao">
       <div className="apresentacao">
         <Galeria f={f} />
+        {f.capa?.startsWith("pt-") && <small className="arquivo">Fotografia de arquivo da festa ou da localidade</small>}
         {f.descricao && !(f.ano > 2026 && f.capa && !f.cartaz.length) && <p>{f.descricao}</p>}
       </div>
       <aside>
@@ -124,7 +127,7 @@ export function Edicao({conta, entrar, voltar}: {
         </a>}
       </aside>
       <div className="comunidade">
-        <Programa horarios={f.cartaz} />
+        <Programa horarios={f.cartaz} cartazUrl={f.cartaz_url} distrito={f.distrito} />
         {f.videos.length > 0 && <section className="videos">
           <h2>Vídeos da organização</h2>
           {f.videos.map((url,i) => <a key={i} href={url} target="_blank" rel="noreferrer">
@@ -138,5 +141,6 @@ export function Edicao({conta, entrar, voltar}: {
           atualizar={() => atualizar(n => n+1)} />
       </div>
     </div>
+    {!!f.semelhantes?.length && <Destaques relacionadas festas={f.semelhantes} conta={conta} abrir={abrir} />}
   </main>;
 }

@@ -80,6 +80,26 @@ class CartazTests(TestCase):
             "inicio": inicio,
         }
 
+    def test_anunciar_hora_local_numa_atuacao_dos_acores(self):
+        self.client.force_login(self.o1)
+        self.e1.festa.distrito = "Açores"
+        self.e1.festa.save()
+        item = ItemCartaz.objects.create(
+            edicao=self.e1, dia=self.e1.data_fim, atividade="Concerto"
+        )
+        dados = self.client.get(self.url_cartaz).json()[0]
+        self.assertIsNone(dados["inicio"])
+        self.assertEqual(dados["dia"], "2027-06-13")
+        resposta = self.client.put(
+            f"/api/catalogo/itemcartaz/{item.pk}/",
+            json.dumps(self.atuacao("Concerto", "2027-06-13T23:45")),
+            content_type="application/json",
+        )
+        self.assertEqual(resposta.status_code, 204)
+        item.refresh_from_db()
+        self.assertIsNone(item.dia)
+        self.assertEqual(item.inicio.isoformat(), "2027-06-13T23:45:00+00:00")
+
     def test_09a_atuacoes_por_ordem_uma_foto_e_um_video(self):
         self.client.force_login(self.o1)
         self.assertEqual(

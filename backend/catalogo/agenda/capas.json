@@ -1,0 +1,541 @@
+{
+  "romaria-6520": {
+    "capa": "pt-terras-de-bouro",
+    "autor_foto": "Cosbaly",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Pa%C3%A7os_do_concelho_Terras_de_Bouro.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-6516": {
+    "capa": "pt-figueira-da-foz",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Figueira_da_Foz_-_Portugal_(12303340164)_(cropped).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-6510": {
+    "capa": "pt-alhadas",
+    "autor_foto": "Joehawkins",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Alhadas_de_Cima,_Rua_do_Areal.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-6466": {
+    "capa": "pt-belinho",
+    "autor_foto": "Belinho Esposende",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Santuario_da_Senhora_da_Guia,_Belinho.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "romaria-6462": {
+    "capa": "pt-aveiro",
+    "autor_foto": "Michael Gaylard from Horsham, UK",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Ilha_Dos_Puxadoiros_(47261194681)_(cropped).jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-6453": {
+    "capa": "pt-agueda",
+    "autor_foto": "Jprsousapt",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Rua_Luis_de_Cam%C3%B5es,_%C3%81gueda.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-6448": {
+    "capa": "pt-santana-madeira",
+    "autor_foto": "Paul Mannix",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Traditional_thatched_houses_(palheiros),_Santana,_Madeira,_Portugal.jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-6443": {
+    "capa": "pt-penamacor",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Penamacor_-_Portugal_(13286096024).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-6439": {
+    "capa": "pt-leiria",
+    "autor_foto": "Jocelyn Erskine-Kellie from London, UK",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Leiria_(25746536508)_(cropped).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-6435": {
+    "capa": "pt-espinho-portugal",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Espinho_1_(Portugal).jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-6433": {
+    "capa": "pt-donim",
+    "autor_foto": "Joseolgon",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Ponte_de_Donim_(1).jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-6420": {
+    "capa": "pt-arquivo-6420",
+    "autor_foto": "Vitor Oliveira",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/12/igreja-nossa-senhora-da-boa-viagem-agucadoura.jpg"
+  },
+  "romaria-6348": {
+    "capa": "pt-vila-nova-de-gaia",
+    "autor_foto": "Marco Varisco from Albany, New York, USA",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Sandeman_(3897743435)_(2).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-5890": {
+    "capa": "pt-cortejo-do-porto",
+    "autor_foto": "Joseolgon",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Cortejo_Acad%C3%A9mico_da_Queima_das_Fitas_do_Porto_2025_01.jpg",
+    "licenca": "CC BY 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "romaria-5802": {
+    "capa": "pt-queijo-serra-da-estrela",
+    "autor_foto": "Hipersyl",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Queijo_Serra_da_Estrela_DOP_-_Isabel_Porf%C3%ADrio_Reis_(Fornos_de_Algodres).jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-5196": {
+    "capa": "pt-vinhais-portugal",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Vinhais_-_Portugal_(26001745868).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-5165": {
+    "capa": "pt-arquivo-5165",
+    "autor_foto": "Asurnipal",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/sao-sebastiao-camara-de-lobos-igreja-exterior.jpg"
+  },
+  "romaria-5025": {
+    "capa": "pt-vinhais-freguesia",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Vinhais_-_Portugal_(38975842135).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-5020": {
+    "capa": "pt-vimioso",
+    "autor_foto": "User:Dantadd",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Vimioso06.jpg",
+    "licenca": "CC BY-SA 2.5",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.5"
+  },
+  "romaria-4999": {
+    "capa": "pt-arquivo-4999",
+    "autor_foto": "Alvesgaspar",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/feira-caca-vilar-formoso-estacao-azulejos.jpg"
+  },
+  "romaria-4998": {
+    "capa": "pt-arquivo-4998",
+    "autor_foto": "Ken & Nyetta",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/feira-tradicoes-pinhel-castelo-torre-de-menagem.jpg"
+  },
+  "romaria-4991": {
+    "capa": "pt-ousilhao",
+    "autor_foto": "Reis Quarteu",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Monte_de_Santa_Comba_-_Ousilh%C3%A3o,_Vinhais_-_04.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-4988": {
+    "capa": "pt-ourem-portugal",
+    "autor_foto": "pfig [2]",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Ourem-CCBYSA.jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-4976": {
+    "capa": "pt-praia-de-mira",
+    "autor_foto": "Carlos Goulão (atribuída)",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:PraiadeMira.JPG",
+    "licenca": "Public domain",
+    "url_licenca": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "romaria-4973": {
+    "capa": "pt-almodovar",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Almod%C3%B4var_-_Portugal_(52354736114).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-4967": {
+    "capa": "pt-chaves-portugal",
+    "autor_foto": "António Amen",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Chaves-Castelo_de_Chaves_(1).jpg",
+    "licenca": "CC BY-SA 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "romaria-4965": {
+    "capa": "pt-miranda-do-douro",
+    "autor_foto": "Dantadd",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:S%C3%A9_de_Miranda_do_Douro.jpg",
+    "licenca": "CC BY-SA 2.5",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.5"
+  },
+  "romaria-4959": {
+    "capa": "pt-vieira-do-minho",
+    "autor_foto": "Stephen Colebourne from London, UK",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:C%C3%A2mara_Municipal_de_Vieira_do_Minho_Portugal.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-4958": {
+    "capa": "pt-macedo-de-cavaleiros",
+    "autor_foto": "kArlOz kUnhA",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Macedo_de_Cavaleiros.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "romaria-4808": {
+    "capa": "pt-tavira",
+    "autor_foto": "Miguel Vieira [2]",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:TaviraCastle-CCBY.jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-4804": {
+    "capa": "pt-to",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Capela_de_Santo_Cristo_-_T%C3%B3_-_Portugal_(18997026106).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-4689": {
+    "capa": "pt-serpa",
+    "autor_foto": "Bunks",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Serpa1.JPG",
+    "licenca": "CC BY 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "romaria-4289": {
+    "capa": "pt-vila-cha-de-braciosa",
+    "autor_foto": "Reis Quarteu",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Igreja_de_Vila_Ch%C3%A3_da_Braciosa,_Miranda_do_Douro_-_02.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-4221": {
+    "capa": "pt-arquivo-4221",
+    "autor_foto": "Vitor Oliveira",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/11/samora-correia-rio-commons.jpg"
+  },
+  "romaria-4185": {
+    "capa": "pt-vila-baleira",
+    "autor_foto": "cat_collector",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Porto_Santo_(22361800223).jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-4180": {
+    "capa": "pt-bolo-rei",
+    "autor_foto": "José Conçalves",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Bolo_Rei_-_Natal.JPG",
+    "licenca": "CC BY-SA 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "romaria-4012": {
+    "capa": "pt-ponte-de-lima",
+    "autor_foto": "Bextrel",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Ponte.de.lima.20.01.2023.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-3873": {
+    "capa": "pt-almada",
+    "autor_foto": "Juntas",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Vista_de_Almada_by_Juntas_(cropped).jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-3592": {
+    "capa": "pt-braganca-portugal",
+    "autor_foto": "Reis Quarteu",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Cruzeiro_do_Outeiro_4_(cropped).jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-3372": {
+    "capa": "pt-panque",
+    "autor_foto": "Joseolgon",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Cruzeiro_de_Panque.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-3204": {
+    "capa": "pt-arquivo-3204",
+    "autor_foto": "Hbarros69",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/sao-sebastiao-serzedo-capela-senhora-do-amparo.jpg"
+  },
+  "romaria-3071": {
+    "capa": "pt-mogadouro",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Mogadouro_-_Portugal_(15579917469).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-1800": {
+    "capa": "pt-penafiel",
+    "autor_foto": "Pedro from Maia (Porto), Portugal",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:The_old_world_ahead_V_(8007549645).jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-1232": {
+    "capa": "pt-sines",
+    "autor_foto": "Claus Bunks aka Afrobrasil on flickr",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Sines_houses.JPG",
+    "licenca": "Public domain",
+    "url_licenca": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "romaria-832": {
+    "capa": "pt-santuario-do-sameiro",
+    "autor_foto": "Kent Wang",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Exterior_of_Bas%C3%ADlica_Nossa_Senhora_do_Sameiro_76.jpg",
+    "licenca": "CC BY 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "romaria-810": {
+    "capa": "pt-arquivo-810",
+    "autor_foto": "Rui T. Pinto",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/igreja-sao-tiago-rio-meao.jpg"
+  },
+  "romaria-732": {
+    "capa": "pt-silves-portugal",
+    "autor_foto": "Lacobrigo",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Cidade_de_Silves.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "romaria-707": {
+    "capa": "pt-avis",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Avis4.jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-638": {
+    "capa": "pt-mafra-portugal",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Miradouro_da_Praia_da_Baleia_-_Ericeira_-_Portugal_(2265282634)_(cropped).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-555": {
+    "capa": "pt-arquivo-555",
+    "autor_foto": "Vitor Oliveira",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/cine-teatro-messias-mealhada.jpg"
+  },
+  "romaria-582": {
+    "capa": "pt-redondo",
+    "autor_foto": "GualdimG",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_da_Re%C3%BAblica,_Redondo_02.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-546": {
+    "capa": "pt-praia-da-vitoria",
+    "autor_foto": "José Luís Ávila Silveira/Pedro Noronha e Costa 16:08, 19 July 2007 (UTC)",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Ba%C3%ADa_da_Praia_da_Vit%C3%B3ria,_Praia_Grande,_ilha_Terceira,_A%C3%A7ores,_Portugal.jpg",
+    "licenca": "Public domain",
+    "url_licenca": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "romaria-404": {
+    "capa": "pt-coimbra",
+    "autor_foto": "Leandro Neumann Ciuffo",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Coimbra_e_o_rio_Mondego_(6167200429)_(cropped).jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "romaria-392": {
+    "capa": "pt-festa-dos-tabuleiros",
+    "autor_foto": "Jornal Cidade de Tomar",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Festa_dos_Tabuleiros_2011.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-326": {
+    "capa": "pt-estarreja",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_de_Estarreja_-_Portugal_(31116503564)_(cropped).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-334": {
+    "capa": "pt-celorico-da-beira",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Castelo_de_Celorico_da_Beira_-_Portugal_(247302363).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-333": {
+    "capa": "pt-vinhais-portugal",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Vinhais_-_Portugal_(26001745868).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-330": {
+    "capa": "pt-caretos-de-podence",
+    "autor_foto": "Rosino",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Podence_2008_17.jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-329": {
+    "capa": "pt-arquivo-329",
+    "autor_foto": "_morgado",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0/",
+    "fonte_foto": "https://aromariadeportugal.pt/wp-content/uploads/2026/10/carnaval-torres-vedras-carro-alegorico.jpg"
+  },
+  "romaria-325": {
+    "capa": "pt-carnaval-da-madeira",
+    "autor_foto": "Dr. Thomas Liptak",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Funchal,_Cortejo_Aleg%C3%B3rico_de_Carnaval_(2026)_06.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-287": {
+    "capa": "pt-boticas",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Boticas_-_Portugal_(7315853692)_(cropped).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-277": {
+    "capa": "pt-montalegre",
+    "autor_foto": "Francisco Miguel Rodrigues at Portuguese Wikipedia",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Castelo_montalegre.JPG",
+    "licenca": "Public domain",
+    "url_licenca": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "romaria-278": {
+    "capa": "pt-santa-cruz",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_de_Santa_Cruz_-_Portugal_(1182247471).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "romaria-274": {
+    "capa": "pt-festas-sao-goncalinho-2020",
+    "autor_foto": "JonJon86",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Festas_S%C3%A3o_Gon%C3%A7alinho_2020.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "romaria-265": {
+    "capa": "pt-festa-das-fogaceiras",
+    "autor_foto": "L'Éclipse",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Fogaceiras.jpg",
+    "licenca": "CC BY 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "concertos-31351": {
+    "capa": "pt-ourique",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Ourique_-_Portugal_(2218375549).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "concertos-21854": {
+    "capa": "pt-pombal-portugal",
+    "autor_foto": "MarioM",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Pombal1.jpg",
+    "licenca": "Public domain",
+    "url_licenca": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "concertos-19577": {
+    "capa": "pt-coruche",
+    "autor_foto": "Pedro from Maia (Porto), Portugal",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Coruche_DSC_0432_(53208699654).jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "concertos-15539": {
+    "capa": "pt-viana-do-castelo",
+    "autor_foto": "Graeme Churchard from Bristol (51.4414, -2.5242), UK",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Viana_do_Castelo,_Portugal-1_(8610169337)_(cropped).jpg",
+    "licenca": "CC BY 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "concertos-15340": {
+    "capa": "pt-tabua",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Tribunal_de_T%C3%A1bua_02.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "concertos-13107": {
+    "capa": "pt-boom-festival",
+    "autor_foto": "Serialslb",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Dance_Temple-Boom_2012.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "concertos-13056": {
+    "capa": "pt-monte-redondo-leiria",
+    "autor_foto": "Threeohsix",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Vista_aproximada_do_Fontan%C3%A1rio_em_Monte_Redondo.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "concertos-12504": {
+    "capa": "pt-alcanena",
+    "autor_foto": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Alcanena_-_Portugal_(5979765746).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "concertos-11355": {
+    "capa": "pt-escapaes",
+    "autor_foto": "Alegna13",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Igreja_Paroquial_de_Escap%C3%A3es.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "concertos-9785": {
+    "capa": "pt-fornos-santa-maria-da-feira",
+    "autor_foto": "Rui T. Pinto",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Igreja_de_Fornos.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "alive": {
+    "capa": "pt-optimus-alive",
+    "autor_foto": "Bene Riobó",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Refused_no_Optimus_Alive.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "acores-119608": {
+    "capa": "pt-ponta-delgada",
+    "autor_foto": "El Coleccionista de Instantes Fotografía & Video",
+    "fonte_foto": "https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico_de_Ponta_Delgada_%E2%80%93_Isla_de_San_Miguel_%E2%80%93_Azores_%E2%80%93_Portugal_(36363460886)_(cropped).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "url_licenca": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
+}

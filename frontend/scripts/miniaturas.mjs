@@ -2,6 +2,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const capas = JSON.parse(await readFile("../backend/catalogo/calendario2026.json", "utf8"));
+const agenda = JSON.parse(await readFile("../backend/catalogo/agenda/capas.json", "utf8"));
+capas.push(...Object.values(agenda).map(edicao => ({edicao})));
 const larguras = [160, 320, 480, 720];
 const variantes = {};
 await mkdir("public/festas/mini", {recursive: true});

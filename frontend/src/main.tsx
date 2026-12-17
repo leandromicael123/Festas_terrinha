@@ -24,6 +24,7 @@ import "./styles.css";
 import "./descoberta.css";
 import "./edicao.css";
 import "./styles/mobile.css";
+import "./styles/descobrir.css";
 import CalendarioEdicoes from "./mapa/CalendarioEdicoes";
 
 const Mapa = lazy(() => import("./components/Mapa"));
@@ -37,7 +38,10 @@ function App() {
   const painel = caminho === "/organizador";
   const abrir = useCallback((item: Festa, reviews = false) => {
     const destino = "/edicoes/" + item.id;
-    history.pushState({ origem: location.search }, "", destino + (reviews ? "#avaliacoes" : ""));
+    const pesquisa = location.pathname === "/";
+    const origem = pesquisa ? location.search : history.state?.origem;
+    const passos = pesquisa ? 1 : (history.state?.passos ?? 0) + 1;
+    history.pushState({ origem, passos }, "", destino + (reviews ? "#avaliacoes" : ""));
     navegar(destino);
     window.scrollTo(0,0);
   }, []);
@@ -136,7 +140,7 @@ function App() {
   const paginas = Math.ceil((dados?.total || 0) / 12);
   const pagina = Number(f.pagina);
   const voltar = () => {
-    if (history.state?.origem != null) history.back();
+    if (history.state?.origem != null) history.go(-(history.state.passos ?? 1));
     else location.assign("/" + (history.state?.origem || ""));
   };
   return <>
@@ -145,7 +149,7 @@ function App() {
       destino={detalhe || painel ? null : mapa ? "mapa" : favoritas ? "favoritos" : "explorar"}
       local={f.concelho || f.distrito || "Todo o país"} data={data} comData={Boolean(f.inicio || f.fim)}
       pesquisar={() => aplicar({ q: texto.trim() })} />
-    {detalhe ? <Edicao key={caminho} conta={conta} entrar={() => mostrar("conta")} voltar={voltar} /> :
+    {detalhe ? <Edicao abrir={abrir} key={caminho} conta={conta} entrar={() => mostrar("conta")} voltar={voltar} /> :
       painel ? <Organizador key={conta.utilizador?.id} conta={conta} entrar={() => mostrar("conta")} /> :
     <main className="largura">
       <div className="titulo">

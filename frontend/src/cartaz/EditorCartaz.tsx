@@ -15,15 +15,12 @@ interface Props {
 
 const VAZIO = { artista: "", atividade: "", inicio: "T" };
 
-// data e hora de cada atuação na lista, sempre na hora de Lisboa ("12/06/2027, 21:00")
-const formatoInicio = new Intl.DateTimeFormat("pt-PT", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Europe/Lisbon",
-});
+// A API devolve a hora civil do recinto com o respetivo desvio UTC.
+function horario(item: ItemCartaz) {
+  const dia = item.inicio?.slice(0, 10) ?? item.dia;
+  const hora = item.inicio?.slice(11, 16) ?? "Hora por anunciar";
+  return [dia?.split("-").reverse().join("/"), hora].filter(Boolean).join(", ");
+}
 
 // Editor do cartaz (página P7): acrescentar, alterar e apagar atuações
 function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
@@ -118,8 +115,8 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
   const alterar = (item: ItemCartaz) => {
     setEmAlteracao(item.id);
     setMensagem("");
-    // a API devolve a hora de Lisboa com o fuso no fim; o campo datetime-local quer só "AAAA-MM-DDTHH:MM"
-    setCampos({ artista: item.artista, atividade: item.atividade, inicio: item.inicio.substring(0, 16) });
+    const inicio = item.inicio?.slice(0, 16) ?? (item.dia ?? "") + "T";
+    setCampos({ artista: item.artista, atividade: item.atividade, inicio });
   };
 
   const cancelar = () => {
@@ -153,7 +150,7 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
       {pronto && itens.length > 0 && (
         <ul className="atuacoes">
           {itens.map(item => <li key={item.id}>
-            <div><time>{formatoInicio.format(new Date(item.inicio))}</time>
+            <div><time>{horario(item)}</time>
               <strong>{item.atividade}</strong> {item.artista}</div>
             <Botao variante="texto" onClick={() => alterar(item)} disabled={aEnviar}>Alterar</Botao>
             <Botao variante="texto" onClick={() => apagar(item)} disabled={aEnviar}>Apagar</Botao>

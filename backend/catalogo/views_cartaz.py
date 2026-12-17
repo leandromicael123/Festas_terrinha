@@ -4,6 +4,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 
+from .fusos import zona_da_festa
 from .models import EdicaoFesta, ItemCartaz, MediaEdicao
 from .serializers_cartaz import ItemCartazSerializer, MediaEdicaoSerializer
 
@@ -26,9 +27,12 @@ def pode_editar(utilizador, edicao):
     return validado and edicao.organizador == utilizador
 
 
-# uma atuação tem de começar num dos dias da edição, contados na hora de Lisboa
+def contexto(edicao):
+    return {"zona": zona_da_festa(edicao.festa.distrito)}
+
+
 def dentro_da_edicao(inicio, edicao):
-    dia = timezone.localtime(inicio).date()
+    dia = timezone.localdate(inicio, zona_da_festa(edicao.festa.distrito))
     return edicao.data_inicio <= dia and dia <= edicao.data_fim
 
 
@@ -44,13 +48,16 @@ def cartaz(request, edicao_id):
     if not pode_ver(request.user, edicao):
         return Response(status=status.HTTP_404_NOT_FOUND)
     if request.method == "GET":
-        # o modelo ItemCartaz já ordena as atuações pela data e hora de início
-        serializer = ItemCartazSerializer(edicao.cartaz.all(), many=True)
+        serializer = ItemCartazSerializer(
+            edicao.cartaz.all(), many=True, context=contexto(edicao)
+        )
         return Response(serializer.data)
     elif request.method == "POST":
         if not pode_editar(request.user, edicao):
             return Response(status=status.HTTP_403_FORBIDDEN)
-        serializer = ItemCartazSerializer(data=request.data)
+        serializer = ItemCartazSerializer(
+            data=request.data, context=contexto(edicao)
+        )
         if serializer.is_valid() and dentro_da_edicao(
             serializer.validated_data["inicio"], edicao
         ):
@@ -70,13 +77,15 @@ def item_cartaz(request, item_id):
     if not pode_editar(request.user, item.edicao):
         return Response(status=status.HTTP_403_FORBIDDEN)
     if request.method == "PUT":
-        serializer = ItemCartazSerializer(item, data=request.data)
+        serializer = ItemCartazSerializer(
+            item, data=request.data, context=contexto(item.edicao)
+        )
         # a atuação continua na mesma edição e tem de ficar dentro dos dias
         # dessa edição
         if serializer.is_valid() and dentro_da_edicao(
             serializer.validated_data["inicio"], item.edicao
         ):
-            serializer.save()
+            serializer.save(dia=None)
             return Response(status=status.HTTP_204_NO_CONTENT)
     elif request.method == "DELETE":
         item.delete()

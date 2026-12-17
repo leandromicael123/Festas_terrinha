@@ -9,7 +9,9 @@ from rest_framework.response import Response
 
 from comunidade.views import com_notas, publicacoes
 
+from .fusos import zona_da_festa
 from .models import EdicaoFesta, Festa
+from .semelhantes import semelhantes
 from .serializers import ANO_MAXIMO, ANO_MINIMO, ResultadoSerializer
 
 
@@ -33,9 +35,17 @@ def ficha(request, pk, por_festa=False):
         .order_by("-data_inicio")
         .values("id", "ano", "data_inicio")
     )
-    dados["cartaz"] = list(
-        edicao.cartaz.values("artista", "atividade", "inicio", "fonte")
+    dados["cartaz_url"] = edicao.cartaz_url
+    zona = zona_da_festa(edicao.festa.distrito)
+    dados["cartaz"] = sorted(
+        edicao.cartaz.values("artista", "atividade", "inicio", "dia", "fonte"),
+        key=lambda i: (
+            i["dia"] or localdate(i["inicio"], zona),
+            i["inicio"] is None,
+            i["inicio"],
+        ),
     )
+    dados["semelhantes"] = semelhantes(edicao)
     dados["publicacoes"] = publicacoes(edicao, request.user)
     media = edicao.multimedia.order_by("pk")
     dados["videos"] = [m.video_url for m in media if m.video_url]

@@ -147,7 +147,18 @@ test("editor de cartaz e multimédia respeita datas e aceita fotografias e víde
     latitude:"37.12", longitude:"-8.67", preco:"0"
   })) await editor.locator('[name="'+nome+'"]').fill(valor);
   await editor.getByText("Enviar para aprovação").click();
+  await page.route("**/api/catalogo/cartaz/*/", async route => {
+    const resposta = await route.fetch();
+    const dia = {id: 300, atividade: "Desfile", artista: "", inicio: null, dia: "2026-07-14"};
+    await route.fulfill({response: resposta, json: [dia]});
+  }, {times: 1});
   await page.locator(".gestao article").filter({hasText:"Festa do Mercado"}).getByText("Cartaz e multimédia").click();
+  await expect(editor.locator(".atuacoes")).toContainText("14/07/2026");
+  await expect(editor.locator(".atuacoes")).toContainText("Hora por anunciar");
+  await editor.locator(".atuacoes").getByText("Alterar").click();
+  await expect(editor.locator("[type=date]")).toHaveValue("2026-07-14");
+  await expect(editor.getByLabel("Hora de início")).toHaveValue("");
+  await editor.locator(".editor-cartaz").getByText("Cancelar").click();
   await editor.getByLabel("Atividade").fill("Baile");
   const data = editor.locator("[type=date]");
   await data.fill("2026-07-16");

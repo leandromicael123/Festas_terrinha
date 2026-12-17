@@ -166,7 +166,7 @@ for (const largura of [320, 390, 412, 600, 768, 980, 981, 1024, 1536]) {
     expect(medidas.flor).toBe("50% 18%");
     const categorias = page.getByRole("group", { name: "Categorias" });
     if (largura <= 980) {
-      await expect(categorias).toBeHidden();
+      await expect(categorias).toBeVisible();
       await page.getByText("Filtros", { exact: true }).click();
       await page.getByRole("combobox", { name: "Categoria", exact: true }).selectOption("Festivais");
       await page.getByText("Aplicar filtros").click();

@@ -155,7 +155,7 @@ As famílias são servidas localmente através de Fontsource. No telemóvel, o c
 
 **Telemóvel.** A zona fica junto à marca e a pesquisa ocupa a linha seguinte. O destaque mostra uma fotografia panorâmica, a data, o nome, a localidade e o preço quando conhecido. Pode ser percorrido com o dedo ou com as setas. Na lista, a fotografia quadrada mede entre 100 e 140 px. A barra inferior dá acesso a Explorar, Mapa, Favoritos e à conta.
 
-Até 980 px, a categoria abre no painel de filtros. Ao escolher uma zona, o visitante pode corrigir o concelho antes de aplicar. O filtro de datas mantém-se quando se muda a zona. O ano limita os distritos e concelhos no próprio painel. A partir de 700 px, a categoria e a avaliação mínima ficam lado a lado. Em telemóvel, o botão para aplicar permanece acessível durante a deslocação.
+A faixa de categorias permanece acessível ao descer na lista. Em ecrãs estreitos, as setas percorrem grupos de nomes completos. Também é possível deslizar, usar o teclado ou escolher a categoria no painel de filtros. Ao escolher uma zona, o visitante pode corrigir o concelho antes de aplicar. O filtro de datas mantém-se quando se muda a zona. O ano limita os distritos e concelhos no próprio painel. A partir de 700 px, a categoria e a avaliação mínima ficam lado a lado. Em telemóvel, o botão para aplicar permanece acessível durante a deslocação.
 
 Em janelas com largura a partir de 981 px e altura até 880 px, a pesquisa ocupa menos altura para mostrar a primeira fila de resultados com as localidades. Nos destaques com o mesmo nível de interesse damos prioridade às festas ausentes dessa fila.
 
@@ -180,6 +180,9 @@ Usa espaço e divisórias finas para separar os resultados. Reserva o círculo p
 | [AcessoOrganizador](frontend/src/components/AcessoOrganizador.tsx) | Pedido de acesso, estado pendente e atualização da validação. Partilhado pelo menu da conta e pela área do organizador. |
 | [Dialogo](frontend/src/components/ui/Dialogo.tsx) | Filtros, conta, galeria e denúncias. Abre na base do telemóvel |
 | [Cabecalho](frontend/src/components/Cabecalho.tsx) | Marca, pesquisa, localização e navegação |
+| [Categorias](frontend/src/components/Categorias.tsx) | Faixa horizontal, seleção e navegação com toque ou teclado |
+| [ResumoAvaliacoes](frontend/src/components/ResumoAvaliacoes.tsx) | Nota global, estrelas, número de opiniões por edição e barras de 0 a 5 em verde `#19805B` sobre `--linha` |
+| [Destaques](frontend/src/components/Destaques.tsx) | Carrossel de destaques ou de recomendações com motivo e regresso à pesquisa |
 | [BarraFiltros](frontend/src/components/BarraFiltros.tsx) | Categorias, ordenação e remoção de filtros ativos |
 | [EscolherFiltros](frontend/src/components/EscolherFiltros.tsx) | Seleção de datas, de zona ou de todos os critérios |
 | [CartaoFesta](frontend/src/components/CartaoFesta.tsx) | Um único componente para os destaques e os resultados |

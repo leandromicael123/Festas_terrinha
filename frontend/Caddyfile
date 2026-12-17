@@ -1,4 +1,11 @@
+(hsts-0) {
+  header >Strict-Transport-Security "max-age=3600"
+}
+(hsts-1) {
+  header >Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+}
 {$FESTAS_HOST:localhost} {
+  import hsts-{$FESTAS_HSTS_COMPLETO:0}
   encode zstd gzip
   header {
     X-Content-Type-Options nosniff

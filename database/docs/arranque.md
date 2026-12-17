@@ -10,10 +10,11 @@ Com o ambiente Python ativo, executar em `backend/`:
 python manage.py migrate
 python manage.py carregar_2026
 python manage.py carregar_programas
+python manage.py sincronizar_agenda --arquivo
 python manage.py showmigrations contas catalogo comunidade
 ```
 
-As migrações criam as tabelas, índices e chaves estrangeiras. O comando `carregar_2026` acrescenta 12 edições com fontes e fotografias. O comando `carregar_programas` acrescenta os horários e duas edições de 2027. Ambos preservam edições existentes.
+As migrações criam as tabelas, índices e chaves estrangeiras. O comando `carregar_2026` acrescenta 12 edições com fontes e fotografias. O comando `carregar_programas` acrescenta os horários e duas edições de 2027. O comando `sincronizar_agenda --arquivo` acrescenta outras 79 edições a partir da recolha revista. A migração `0004_agenda_externa` inclui uma chave de origem única, uma assinatura para proteger alterações locais e uma restrição que distingue um dia anunciado de uma hora exata. Consultar o [guia de sincronização](../../backend/docs/arranque.md).
 
 A cópia histórica `database/db_demo.sqlite3` é anterior à pesquisa. Iniciar uma base limpa com as migrações acima. O comando legado `carregar_demo` destina-se exclusivamente aos testes isolados.
 

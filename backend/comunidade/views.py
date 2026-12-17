@@ -97,6 +97,7 @@ def avaliacoes(request, pk):
             "aspetos": medias,
             "medias_aspetos": medias,
             "media_estrelas": global_,
+            "total": paginador.page.paginator.count,
             "etiquetas_possiveis": ETIQUETAS,
             "minha": apresentar(minha, user) if minha else None,
             "avaliacoes": [apresentar(n, user) for n in pagina],
