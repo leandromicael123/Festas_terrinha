@@ -6,10 +6,12 @@ from django.core.management.utils import get_random_secret_key
 
 
 def development_key(directory):
-    """Keep local sessions valid across restarts, including simultaneous first starts."""
+    """Preserva as sessões locais mesmo em arranques simultâneos."""
     target = directory / ".django-secret"
     if not target.exists():
-        with NamedTemporaryFile(dir=directory, prefix=".django-secret-", delete=False) as tmp:
+        with NamedTemporaryFile(
+            dir=directory, prefix=".django-secret-", delete=False
+        ) as tmp:
             tmp.write(get_random_secret_key().encode())
         try:
             os.link(tmp.name, target)

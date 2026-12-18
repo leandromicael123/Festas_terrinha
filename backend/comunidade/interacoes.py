@@ -75,12 +75,16 @@ def publicacoes(request, edicao_id):
 
 @api_view(["GET", "POST"])
 @permission_classes([IsAuthenticated])
-def favoritos(request, ids=False):
+def favoritos(request):
     if request.method == "GET":
         lista = Favorito.objects.filter(
             user=request.user, edicao__aprovada=True
         ).select_related("edicao__festa")
-        if ids:
+        # Os cartões só precisam dos identificadores das edições guardadas.
+        detalhes = request.query_params.get("detalhes", "0")
+        if detalhes not in ("0", "1"):
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+        if detalhes == "0":
             return Response(list(lista.values_list("edicao_id", flat=True)))
         serializer = FavoritoSerializer(lista, many=True)
         return Response(serializer.data)

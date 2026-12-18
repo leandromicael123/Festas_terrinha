@@ -27,6 +27,10 @@ class CatalogoBaseTests(TestCase):
         base = "/api/catalogo/edicoes/"
         lista = self.client.get(base).json()
         self.assertEqual([r["id"] for r in lista], [visivel.pk])
-        self.assertEqual(self.client.get(f"{base}{visivel.pk}/").json(), lista[0])
-        self.assertEqual(self.client.get(f"{base}{pendente.pk}/").status_code, 404)
+        self.assertEqual(
+            self.client.get(f"{base}{visivel.pk}/").json(), lista[0]
+        )
+        self.assertEqual(
+            self.client.get(f"{base}{pendente.pk}/").status_code, 404
+        )
         self.assertIsInstance(lista[0]["latitude"], float)

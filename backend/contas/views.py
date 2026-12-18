@@ -94,6 +94,7 @@ def sessao(request):
 
 
 def resposta_sessao(request):
+    """Entrega o token CSRF atual após cada mudança de sessão."""
     user = request.user
     perfil = getattr(user, "perfil", None)
     return JsonResponse(

@@ -67,7 +67,7 @@ class AvaliacoesTests(TestCase):
         cls.e1 = EdicaoFesta.objects.get(festa__nome="Arraial do Largo")
         cls.e1.organizador = cls.o1
         cls.e1.save()
-        cls.url = f"/api/comunidade/avaliacoes/{cls.e1.pk}/"
+        cls.url = f"/api/catalogo/edicoes/{cls.e1.pk}/avaliacoes/"
 
     @classmethod
     def tearDownClass(cls):
@@ -82,7 +82,7 @@ class AvaliacoesTests(TestCase):
 
     def responder(self, conta, avaliacao, corpo):
         self.client.force_login(conta)
-        url_resposta = f"/api/comunidade/avaliacao/{avaliacao.pk}/resposta/"
+        url_resposta = f"/api/avaliacoes/{avaliacao.pk}/resposta/"
         resposta = self.client.put(
             url_resposta, corpo, content_type="application/json"
         )
@@ -311,7 +311,7 @@ class AvaliacoesTests(TestCase):
         de_u2.refresh_from_db()
         self.assertEqual(de_u2.resposta, "")
         # sem sessão, e avaliação que não existe
-        url_resposta = f"/api/comunidade/avaliacao/{de_u2.pk}/resposta/"
+        url_resposta = f"/api/avaliacoes/{de_u2.pk}/resposta/"
         self.assertEqual(
             self.client.put(
                 url_resposta, "{}", content_type="application/json"
@@ -323,7 +323,7 @@ class AvaliacoesTests(TestCase):
         )
         self.client.force_login(self.o1)
         resposta = self.client.put(
-            "/api/comunidade/avaliacao/999999/resposta/",
+            "/api/avaliacoes/999999/resposta/",
             "{}",
             content_type="application/json",
         )

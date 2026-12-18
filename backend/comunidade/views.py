@@ -76,7 +76,7 @@ def avaliacoes(request, pk):
     if request.method != "GET":
         return guardar_nota(request, edicao)
     notas = edicao.notas_visiveis().select_related("user__perfil")
-    medias = {c: getattr(edicao, "media_" + c) for c in ASPETOS}
+    medias = {aspeto: getattr(edicao, "media_" + aspeto) for aspeto in ASPETOS}
     minha = None
     if user.is_authenticated:
         minha = notas.filter(user=user).first()
@@ -95,13 +95,14 @@ def avaliacoes(request, pk):
             "total": paginador.page.paginator.count,
             "etiquetas_possiveis": ETIQUETAS,
             "minha": apresentar(minha, user) if minha else None,
-            "avaliacoes": [apresentar(n, user) for n in pagina],
+            "avaliacoes": [apresentar(nota, user) for nota in pagina],
             "paginas": paginador.page.paginator.num_pages,
         }
     )
 
 
 def publicacoes(edicao, leitor):
+    """Partilha a mesma moderação entre a ficha pública e o painel."""
     comentarios = (
         ComentarioPost.objects.filter(oculto=False)
         .select_related("user__perfil")
@@ -124,31 +125,33 @@ def publicacoes(edicao, leitor):
     )
     return [
         {
-            "id": p.pk,
-            "texto": p.texto,
-            "data": p.data,
-            "fotos": [foto.fotografia.url for foto in p.fotos.all()],
-            "total": p.total,
-            "gostei": p.gostei,
-            "minha": leitor.pk == p.user_id,
+            "id": publicacao.pk,
+            "texto": publicacao.texto,
+            "data": publicacao.data,
+            "fotos": [foto.fotografia.url for foto in publicacao.fotos.all()],
+            "total": publicacao.total,
+            "gostei": publicacao.gostei,
+            "minha": leitor.pk == publicacao.user_id,
             "autor": getattr(
-                getattr(p.user, "perfil", None), "nome_publico", "Participante"
+                getattr(publicacao.user, "perfil", None),
+                "nome_publico",
+                "Participante",
             ),
             "comentarios": [
                 {
-                    "id": c.pk,
-                    "texto": c.texto,
-                    "minha": leitor.pk == c.user_id,
+                    "id": comentario.pk,
+                    "texto": comentario.texto,
+                    "minha": leitor.pk == comentario.user_id,
                     "autor": getattr(
-                        getattr(c.user, "perfil", None),
+                        getattr(comentario.user, "perfil", None),
                         "nome_publico",
                         "Participante",
                     ),
                 }
-                for c in p.comentarios.all()
+                for comentario in publicacao.comentarios.all()
             ],
         }
-        for p in itens.order_by("-data")
+        for publicacao in itens.order_by("-data")
     ]
 
 
@@ -168,6 +171,7 @@ def denunciar(request, tipo, pk):
     if tipo not in modelos:
         return Response(status=404)
     alvo = get_object_or_404(modelos[tipo], pk=pk, oculto=False)
+    # Repetir uma denúncia em aberto não duplica o trabalho de moderação.
     Denuncia.objects.get_or_create(
         autor=request.user,
         decidida=False,

@@ -39,8 +39,8 @@ ORDENS = {
 }
 
 
-def filtrar(edicoes, params):
-    if params.get("q"):
+def filtrar(edicoes, parametros):
+    if parametros.get("q"):
         texto = Concat(
             "festa__nome",
             Value(" "),
@@ -53,7 +53,8 @@ def filtrar(edicoes, params):
             "recinto",
         )
         edicoes = edicoes.alias(busca=Func(texto, function="normalizar"))
-        for palavra in normalizar(params["q"]).split():
+        # Cada palavra pode corresponder a um local ou a um artista.
+        for palavra in normalizar(parametros["q"]).split():
             artistas = (
                 ItemCartaz.objects.filter(edicao_id=OuterRef("pk"))
                 .alias(nome=Func("artista", function="normalizar"))
@@ -62,28 +63,29 @@ def filtrar(edicoes, params):
             edicoes = edicoes.filter(
                 Q(busca__contains=palavra) | Exists(artistas)
             )
-    if "nota" in params:
-        edicoes = edicoes.filter(media_real__gte=params["nota"])
-    if "concelho" in params:
-        edicoes = edicoes.filter(festa__concelho=params["concelho"])
-    if "categoria" in params:
-        edicoes = edicoes.filter(festa__categoria=params["categoria"])
-    if "distrito" in params:
-        edicoes = edicoes.filter(festa__distrito=params["distrito"])
+    if "nota" in parametros:
+        edicoes = edicoes.filter(media_real__gte=parametros["nota"])
+    if "concelho" in parametros:
+        edicoes = edicoes.filter(festa__concelho=parametros["concelho"])
+    if "categoria" in parametros:
+        edicoes = edicoes.filter(festa__categoria=parametros["categoria"])
+    if "distrito" in parametros:
+        edicoes = edicoes.filter(festa__distrito=parametros["distrito"])
     # Inclui festas em curso no primeiro dia do intervalo.
-    if "inicio" in params:
-        edicoes = edicoes.filter(data_fim__gte=params["inicio"])
-    if "fim" in params:
-        edicoes = edicoes.filter(data_inicio__lte=params["fim"])
-    if params.get("entrada") == "livre":
+    if "inicio" in parametros:
+        edicoes = edicoes.filter(data_fim__gte=parametros["inicio"])
+    if "fim" in parametros:
+        edicoes = edicoes.filter(data_inicio__lte=parametros["fim"])
+    if parametros.get("entrada") == "livre":
         edicoes = edicoes.filter(preco=0)
-    elif params.get("entrada") == "paga":
+    elif parametros.get("entrada") == "paga":
         edicoes = edicoes.filter(preco__gt=0)
-    if "ids" in params:
-        edicoes = edicoes.filter(pk__in=params["ids"].split(","))
-    ordem = ORDENS[params["ordem"]]
-    if params["todos"] and params["ordem"] == "destaques":
+    if "ids" in parametros:
+        edicoes = edicoes.filter(pk__in=parametros["ids"].split(","))
+    ordem = ORDENS[parametros["ordem"]]
+    if parametros["todos"] and parametros["ordem"] == "destaques":
         ordem = ("ano", *ordem)
+    # Desempatar pela chave mantém a ordem entre páginas consecutivas.
     return edicoes.order_by(*ordem, "pk")
 
 
@@ -121,23 +123,23 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
     def pesquisa(self, request):
         filtros = PesquisaSerializer(data=request.query_params)
         filtros.is_valid(raise_exception=True)
-        params = filtros.validated_data
+        parametros = filtros.validated_data
         base = self.get_queryset()
-        if "ano" in params:
-            base = base.filter(ano=params["ano"])
-        if params["proximas"]:
+        if "ano" in parametros:
+            base = base.filter(ano=parametros["ano"])
+        if parametros["proximas"]:
             base = base.filter(data_inicio__gte=localdate())
-        if "perto" in params:
-            base = base.filter(pk__in=params["perto"].split(","))
+        if "perto" in parametros:
+            base = base.filter(pk__in=parametros["perto"].split(","))
         publicas = base
-        if params["favoritos"]:
+        if parametros["favoritos"]:
             if not request.user.is_authenticated:
                 raise NotAuthenticated()
             ids = request.user.favoritos.values("edicao_id")
             publicas = base.filter(pk__in=ids)
-        resultados = filtrar(com_notas(publicas), params)
-        limite = 120 if params["vista"] == "agenda" else POR_PAGINA
-        inicio = (params["pagina"] - 1) * limite
+        resultados = filtrar(com_notas(publicas), parametros)
+        limite = 120 if parametros["vista"] == "agenda" else POR_PAGINA
+        inicio = (parametros["pagina"] - 1) * limite
         pagina = resultados[inicio : inicio + limite]
         areas = list(
             self.get_queryset()
@@ -156,15 +158,15 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
             {
                 a["festa__distrito"]
                 for a in areas
-                if "ano" not in params or a["ano"] == params["ano"]
+                if "ano" not in parametros or a["ano"] == parametros["ano"]
             }
         )
         anos = {a["ano"] for a in areas}
         destaques = []
-        inicio_site = params["todos"] and not (
+        inicio_site = parametros["todos"] and not (
             set(request.query_params) - {"todos", "proximas", "perto"}
         )
-        if inicio_site and params["proximas"]:
+        if inicio_site and parametros["proximas"]:
             destaques = resultados[:8]
         elif inicio_site or not request.query_params:
             # Em empate, reservar a primeira fila da grelha para a lista.

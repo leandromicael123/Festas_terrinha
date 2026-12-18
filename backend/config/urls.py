@@ -38,7 +38,7 @@ urlpatterns = [
     path("api/catalogo/festas/<int:pk>/", ficha, {"por_festa": True}),
     path("api/denuncias/<str:tipo>/<int:pk>/", denunciar),
     path("api/avaliacoes/<int:pk>/resposta/", responder),
-    path("api/contas/favoritos/", favoritos, {"ids": True}),
+    path("api/contas/favoritos/", favoritos),
     path("api/contas/favoritos/<int:edicao_id>/", favorito),
     path("admin/", admin.site.urls),
     path("api/contas/sessao/", sessao),

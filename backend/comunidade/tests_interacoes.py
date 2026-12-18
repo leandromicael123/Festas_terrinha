@@ -30,33 +30,31 @@ class InteracoesTests(TestCase):
     def test_02a_guardar_e_retirar_um_favorito(self):
         self.client.force_login(self.u1)
         self.client.post(
-            "/api/comunidade/favoritos/",
+            "/api/contas/favoritos/",
             {"edicao": self.e1.id},
             content_type="application/json",
         )
-        lista = self.client.get("/api/comunidade/favoritos/").json()
-        self.assertEqual([f["edicao"] for f in lista], [self.e1.id])
-        self.client.delete(f"/api/comunidade/favoritos/{self.e1.id}/")
-        self.assertEqual(
-            self.client.get("/api/comunidade/favoritos/").json(), []
-        )
+        lista = self.client.get("/api/contas/favoritos/").json()
+        self.assertEqual(lista, [self.e1.id])
+        self.client.delete(f"/api/contas/favoritos/{self.e1.id}/")
+        self.assertEqual(self.client.get("/api/contas/favoritos/").json(), [])
 
     def test_02b_guardar_a_mesma_edicao_duas_vezes(self):
         self.client.force_login(self.u1)
         primeira = self.client.post(
-            "/api/comunidade/favoritos/",
+            "/api/contas/favoritos/",
             {"edicao": self.e1.id},
             content_type="application/json",
         )
         segunda = self.client.post(
-            "/api/comunidade/favoritos/",
+            "/api/contas/favoritos/",
             {"edicao": self.e1.id},
             content_type="application/json",
         )
         self.assertEqual(primeira.status_code, 201)
         self.assertEqual(segunda.status_code, 400)
         self.assertEqual(
-            len(self.client.get("/api/comunidade/favoritos/").json()), 1
+            len(self.client.get("/api/contas/favoritos/").json()), 1
         )
         self.assertEqual(
             Favorito.objects.filter(user=self.u1, edicao=self.e1).count(), 1
@@ -107,10 +105,12 @@ class InteracoesTests(TestCase):
     def test_api_unica_e_permissoes_da_edicao(self):
         self.client.force_login(self.u1)
         conta = "/api/contas/favoritos/"
-        comunidade = "/api/comunidade/favoritos/"
+        self.assertEqual(
+            self.client.get(conta + "?detalhes=x").status_code, 400
+        )
         self.client.put(f"{conta}{self.e1.pk}/")
         self.assertEqual(self.client.get(conta).json(), [self.e1.pk])
-        guardados = self.client.get(comunidade).json()
+        guardados = self.client.get(conta, {"detalhes": 1}).json()
         self.assertEqual([f["edicao"] for f in guardados], [self.e1.pk])
         url = "/api/catalogo/edicoes/pesquisa/?favoritos=1&ano=2027"
         self.assertEqual(self.client.get(url).json()["total"], 1)
@@ -119,14 +119,14 @@ class InteracoesTests(TestCase):
         self.client.logout()
         self.assertEqual(self.client.get(url).status_code, 403)
         self.client.force_login(self.u1)
-        self.client.delete(f"{comunidade}{self.e1.pk}/")
+        self.client.delete(f"{conta}{self.e1.pk}/")
         self.assertEqual(self.client.get(conta).json(), [])
         self.e1.aprovada = False
         self.e1.save()
         for url in (self.url_gostos, self.url_comentarios):
             self.assertEqual(self.client.get(url).status_code, 404)
             self.assertEqual(self.client.post(url).status_code, 404)
-        resposta = self.client.post(comunidade, {"edicao": self.e1.pk})
+        resposta = self.client.post(conta, {"edicao": self.e1.pk})
         self.assertEqual(resposta.status_code, 404)
         self.assertFalse(Favorito.objects.exists())
 
