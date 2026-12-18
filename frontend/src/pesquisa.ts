@@ -4,7 +4,7 @@ export const ordens = {
 };
 export const inicial = {
   q: "", ano:"", nota:"", concelho:"", categoria: "", inicio: "", fim: "", distrito: "", entrada: "",
-  ordem: "destaques", favoritos: "", pagina: "1",
+  ordem: "data", favoritos: "", pagina: "1",
 };
 export type Filtros = typeof inicial;
 export const favoritosIniciais: Filtros = { ...inicial, favoritos: "1", ano: "" };

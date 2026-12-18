@@ -168,7 +168,7 @@ for (const width of [390, 1440]) {
       await expect(page.locator(".edicao h1")).toHaveText(`Romaria seguinte ${width}`);
       await page.route("**/catalogo/sugestoes/", r => r.abort());
       await page.goto("/");
-      await expect(page.getByText("Em destaque", {exact: true})).toBeVisible();
+      await expect(page.getByText("Próximas festas", {exact: true})).toBeVisible();
       await expect(page.locator(".resultado")).toHaveCount(12);
     } finally {
       for (const item of criadas) await escrever(org.request, `${gestao}${item.id}/`, item.dados, "PUT");

@@ -46,8 +46,13 @@ def main():
         estrelas_globais=5,
         comentario="Opinião da conta de teste.",
     )
-    # A data das recomendações é fixa apenas neste servidor isolado.
-    with patch("catalogo.gestao.localdate", return_value=date(2026, 12, 16)):
+    # A pesquisa testa o início do calendário. As sugestões pessoais
+    # simulam o fim do ano, quando só restam as duas edições de 2027.
+    with (
+        patch("catalogo.views.localdate", return_value=date(2026, 4, 30)),
+        patch("catalogo.painel.localdate", return_value=date(2026, 4, 30)),
+        patch("catalogo.gestao.localdate", return_value=date(2026, 12, 16)),
+    ):
         call_command(
             "runserver",
             "127.0.0.1:18000",

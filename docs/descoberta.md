@@ -20,7 +20,7 @@ Os destaques seguem as [orientações do W3C para carrosséis](https://www.w3.or
 
 ## Carregamento progressivo
 
-A primeira resposta inclui os destaques, as seleções por categoria e as primeiras doze edições da lista completa. O atalho «Todas as festas» evita percorrer as cinco categorias a cada visita. Cada seleção apresenta uma única edição de cada festa e o ano aparece junto à data.
+A primeira resposta inclui os destaques, as seleções por categoria e as primeiras doze edições da lista completa. O primeiro foco de teclado, «Saltar para os resultados», permite avançar diretamente para a lista. A consulta inicial ordena por data de início e inclui apenas festas que começam hoje ou mais tarde, segundo a hora de Lisboa. Nos filtros é possível consultar o arquivo por ano. A posição é opcional e o navegador calcula quais as edições a uma distância de até 50 km. Cada seleção apresenta uma única edição de cada festa e o ano aparece junto à data.
 
 A [API Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) avisa quando o fim da lista está a menos de 480 px da área visível. A aplicação pede então a página seguinte, permitindo que o navegador determine o momento adequado sem medir posições em cada movimento. A API entrega [páginas numeradas](https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading) com desempate por identificador. O componente aceita apenas um pedido de cada vez e elimina identificadores já presentes.
 

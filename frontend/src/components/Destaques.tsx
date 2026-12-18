@@ -1,12 +1,11 @@
 import { Botao } from "./ui/Botao";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Flame } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Festa } from "../api";
 import type { useConta } from "../useConta";
 import { CartaoFesta } from "./CartaoFesta";
 
-export function Destaques({ festas, conta, abrir, pessoal, relacionadas, proximoAno, mudarAno }: {
-  proximoAno?: number; mudarAno?: (ano: number) => void;
+export function Destaques({ festas, conta, abrir, pessoal, relacionadas }: {
   pessoal?: boolean; relacionadas?: boolean; festas: (Festa & { motivo?: string })[]; conta: ReturnType<typeof useConta>; abrir: (f: Festa, opinioes?: boolean) => void;
 }) {
   const lista = useRef<HTMLUListElement>(null);
@@ -40,10 +39,7 @@ export function Destaques({ festas, conta, abrir, pessoal, relacionadas, proximo
       {relacionadas ? <div>
         <h2 id="titulo-destaques">Quem viu esta festa também viu</h2>
         <p>Sugestões por semelhança</p>
-      </div> : <h2 id="titulo-destaques"><Flame aria-hidden="true" />{pessoal ? "Sugestões para ti" : "Em destaque"}</h2>}
-      {proximoAno && mudarAno && <Botao variante="texto" onClick={() => mudarAno(proximoAno)}>
-        Ver {proximoAno}
-      </Botao>}
+      </div> : <h2 id="titulo-destaques">{pessoal ? "Sugestões para ti" : "Próximas festas"}</h2>}
     </div>
     <div className="carrossel">
       <span className="posicao" aria-live="polite">{indice} / {festas.length}</span>

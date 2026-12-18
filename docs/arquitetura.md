@@ -5,10 +5,14 @@ React e TypeScript apresentam os dados da API Django REST Framework. Há um úni
 | App | Modelos | Utilização |
 |---|---|---|
 | `contas` | PerfilUtilizador, Interesse e o User do Django | Identidade, nome público, preferências, validação do organizador e sessão. |
-| `catalogo` | Festa, EdicaoFesta, ItemCartaz, MediaEdicao | Datas, recinto, coordenadas, aprovação, cartaz e multimédia oficial. |
+| `catalogo` | Festa, EdicaoFesta, ItemCartaz, MediaEdicao, ConsultasDiarias | Datas, recinto, coordenadas, aprovação, cartaz, multimédia oficial e contagem diária de consultas. |
 | `comunidade` | Avaliacao, Post, MediaPost, ComentarioPost, LikePost, Favorito, Denuncia | Atividade dos participantes associada a uma conta e a uma edição. |
 
 O organizador de uma edição é uma chave estrangeira para User. Avaliacao, Post e Favorito referenciam User e EdicaoFesta diretamente na mesma base. O perfil tem a relação 1:1 com User e uma relação N:M com Interesse. A divisão em apps permite trabalhar nas várias funcionalidades e aplicar todas as migrações com um único comando.
+
+## Administração
+
+A página [Visão geral](../backend/templates/admin/painel.html) usa [GestaoSite](../backend/config/admin_site.py) e as permissões de consulta de cada modelo. A agenda, a moderação e os gráficos são calculados pelo [painel](../backend/catalogo/painel.py). A série de 7 ou 30 dias conta pedidos GET de fichas disponíveis. Inclui visitas repetidas e acessos de testes locais. Exclui acessos da equipa autenticada. O registo de estatísticas contém apenas o dia e a contagem.
 
 ## Interface e API integradas
 
@@ -36,6 +40,8 @@ A [pesquisa de 2026](pesquisa.md) apresenta edições aprovadas. As fotografias 
 | 13 | A pesquisa aceita termos do artista no cartaz, recinto, nome e área, com filtros de ano, intervalo, categoria, distrito, concelho, entrada e média mínima. |
 
 O caminho `/festas/<id>` abre a edição em curso ou a próxima. Na ausência dessas edições, abre a última aprovada. O caminho `/edicoes/<id>` abre uma edição específica. A galeria agrega as imagens de arquivo documentadas em `frontend/src/galeria.json` e as fotografias de MediaEdicao. O cartaz usa os registos de ItemCartaz e apresenta as horas de Lisboa.
+
+A opção «Perto de mim» do cabeçalho calcula no navegador a distância entre a posição autorizada e os recintos públicos. A pesquisa, as categorias, o mapa e o calendário recebem o mesmo conjunto de identificadores até 50 km. A pesquisa habitual usa `proximas=1`, com início a partir da data de Lisboa e desempate por identificador. Os anos explícitos e os favoritos permitem consultar edições anteriores.
 
 Em «Na minha área», a preferência do perfil tem prioridade. Se não existir uma correspondência, o navegador pede autorização para comparar as coordenadas no dispositivo com os recintos disponíveis. Sugere o concelho do recinto mais próximo num raio aproximado de 20 km. Uma escolha manual posterior anula a sugestão em curso. O servidor recebe apenas os filtros escolhidos.
 

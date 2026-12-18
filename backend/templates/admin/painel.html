@@ -1,0 +1,103 @@
+{% extends "admin/base_site.html" %}
+{% load log %}
+{% block bodyclass %}gestao{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<nav class="menu" aria-label="Gestão do website" id="gestao">
+  <a class="voltar-painel" href="#content-main">Voltar aos indicadores</a>
+  <a href="{% url 'admin:index' %}" aria-current="page">Visão geral</a>
+  {% for grupo in app_list %}
+    <details open>
+      <summary>{{ grupo.name }}</summary>
+      {% for modelo in grupo.models %}
+        {% if modelo.admin_url %}<a href="{{ modelo.admin_url }}">{{ modelo.name }}</a>
+        {% elif modelo.add_url %}<a href="{{ modelo.add_url }}">Adicionar {{ modelo.name|lower }}</a>{% endif %}
+      {% endfor %}
+    </details>
+  {% endfor %}
+</nav>
+<div id="content-main">
+  <div class="cabeca">
+    <h1>Visão geral</h1>
+    <a class="abrir-gestao" href="#gestao">Menu de gestão</a>
+    <time datetime="{{ hoje|date:'Y-m-d' }}">{{ hoje|date:"j \d\e F \d\e Y" }}</time>
+  </div>
+  {% if not app_list %}<p>Esta conta ainda não tem permissões de gestão.</p>{% endif %}
+  {% if indicadores %}
+    <div class="indicadores">
+      {% for item in indicadores %}
+        <a href="{{ item.url }}">{{ item.nome }}<strong>{{ item.total }}</strong></a>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="quadros">
+    {% if consultas %}
+      <section class="atividade">
+        <div class="cabeca">
+          <h2>Consultas de fichas</h2>
+          <div class="intervalo" aria-label="Período">
+            <a href="?dias=7" {% if consultas.dias == 7 %}aria-current="true"{% endif %}>7 dias</a>
+            <a href="?dias=30" {% if consultas.dias == 30 %}aria-current="true"{% endif %}>30 dias</a>
+          </div>
+        </div>
+        <p>{{ consultas.total }} consulta{{ consultas.total|pluralize }} entre {{ consultas.inicio|date:"j M" }} e {{ hoje|date:"j M" }}</p>
+        {% if not consultas.total %}<p class="sem-consultas">Ainda não há consultas registadas neste período.</p>{% endif %}
+        <div class="colunas dias-{{ consultas.dias }}" role="list" aria-label="Consultas por dia">
+          {% for dia in consultas.serie %}
+            <div role="listitem" aria-label="{{ dia.nome|date:'j F' }}, {{ dia.total }} consulta{{ dia.total|pluralize }}" title="{{ dia.nome|date:'j F' }} · {{ dia.total }}">
+              <i style="height:{{ dia.percentagem }}%"></i>
+              <span>{{ dia.nome|date:"d" }}</span>
+              {% if consultas.dias == 7 %}<b style="bottom:{{ dia.percentagem }}%">{{ dia.total }}</b>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <details class="tabela"><summary>Consultar valores diários</summary>
+          <table><thead><tr><th>Dia</th><th>Consultas</th></tr></thead>
+          <tbody>{% for dia in consultas.serie %}<tr><th>{{ dia.nome|date:"j F" }}</th><td>{{ dia.total }}</td></tr>{% endfor %}</tbody></table>
+        </details>
+      </section>
+    {% endif %}
+    {% if pendentes %}
+      <section>
+        <h2>Por tratar</h2>
+        {% for item in pendentes %}
+          <a class="pendente" href="{{ item.url }}">{{ item.nome }}<strong {% if item.total %}class="aberto"{% endif %}>{{ item.total }}</strong></a>
+        {% endfor %}
+      </section>
+    {% endif %}
+    {% if consultas %}
+      <section>
+        <h2>Próximas edições por mês</h2>
+        {% for mes in meses %}
+          <div class="linha" aria-label="{{ mes.nome|date:'F Y' }}, {{ mes.total }}">
+            <span>{{ mes.nome|date:"M Y"|capfirst }}</span><div><i style="width:{{ mes.percentagem }}%"></i></div><b>{{ mes.total }}</b>
+          </div>
+        {% empty %}<p>Não há edições futuras aprovadas.</p>{% endfor %}
+      </section>
+      <section>
+        <h2>Festas por categoria</h2>
+        {% for grupo in categorias %}
+          <div class="linha categoria">
+            <span>{{ grupo.nome }}</span><div><i style="width:{{ grupo.percentagem }}%"></i></div><b>{{ grupo.total }}</b>
+          </div>
+        {% empty %}<p>Sem festas agendadas.</p>{% endfor %}
+      </section>
+      <section>
+        <h2>A seguir na agenda</h2>
+        {% for edicao in proximas %}
+          <a class="evento" href="{% url 'admin:catalogo_edicaofesta_change' edicao.pk %}"><time>{{ edicao.data_inicio|date:"j M" }}</time>{{ edicao.festa.nome }}</a>
+        {% empty %}<p>A agenda está vazia.</p>{% endfor %}
+      </section>
+    {% endif %}
+    <section>
+      <h2>As minhas alterações</h2>
+      {% get_admin_log 5 as alteracoes for_user user %}
+      {% for acao in alteracoes %}
+        <div class="evento"><time>{{ acao.action_time|date:"j M" }}</time>{{ acao.object_repr }}</div>
+      {% empty %}<p>Ainda não fizeste alterações na administração.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

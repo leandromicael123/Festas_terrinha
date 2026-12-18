@@ -4,7 +4,6 @@ from django.db.models import (
     Exists,
     F,
     Func,
-    Min,
     OuterRef,
     Q,
     Value,
@@ -13,6 +12,7 @@ from django.db.models import (
 )
 from django.db.models.functions import Concat, RowNumber
 from django.utils.decorators import method_decorator
+from django.utils.timezone import localdate
 from django.views.decorators.cache import never_cache
 from rest_framework.decorators import action
 from rest_framework.exceptions import NotAuthenticated
@@ -88,20 +88,19 @@ def filtrar(edicoes, params):
 
 
 def por_categoria(publicas):
-    # Uma só edição por festa na amostra, quatro festas por categoria.
-    unicas = (
-        publicas.order_by()
-        .values("festa_id")
-        .annotate(primeira=Min("pk"))
-        .values("primeira")
+    # Usar a edição mais próxima, mesmo quando foi inserida mais tarde.
+    primeira = (
+        publicas.filter(festa_id=OuterRef("festa_id"))
+        .order_by("data_inicio", "pk")
+        .values("pk")[:1]
     )
     selecao = (
-        publicas.filter(pk__in=unicas)
+        publicas.filter(pk=primeira)
         .annotate(
             posicao=Window(
                 expression=RowNumber(),
                 partition_by=F("festa__categoria"),
-                order_by=["destaque", "data_inicio", "pk"],
+                order_by=["data_inicio", "pk"],
             ),
         )
         .filter(posicao__lte=4)
@@ -126,6 +125,10 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
         base = self.get_queryset()
         if "ano" in params:
             base = base.filter(ano=params["ano"])
+        if params["proximas"]:
+            base = base.filter(data_inicio__gte=localdate())
+        if "perto" in params:
+            base = base.filter(pk__in=params["perto"].split(","))
         publicas = base
         if params["favoritos"]:
             if not request.user.is_authenticated:
@@ -140,6 +143,7 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
             self.get_queryset()
             .order_by("festa__distrito")
             .values(
+                "pk",
                 "ano",
                 "festa__concelho",
                 "festa__distrito",
@@ -158,9 +162,11 @@ class EdicaoPublicaViewSet(ReadOnlyModelViewSet):
         anos = {a["ano"] for a in areas}
         destaques = []
         inicio_site = params["todos"] and not (
-            set(request.query_params) - {"todos"}
+            set(request.query_params) - {"todos", "proximas", "perto"}
         )
-        if inicio_site or not request.query_params:
+        if inicio_site and params["proximas"]:
+            destaques = resultados[:8]
+        elif inicio_site or not request.query_params:
             # Em empate, reservar a primeira fila da grelha para a lista.
             primeira_fila = Case(When(destaque__lte=4, then=1), default=0)
             destaques = resultados.alias(

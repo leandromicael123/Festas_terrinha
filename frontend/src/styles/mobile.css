@@ -1,4 +1,4 @@
-.so-mobile, .escolher-local, .posicao, .preco-mobile, .titulo-mobile, .ordenar-mobile { display: none }
+.so-mobile, .escolher-local, .posicao, .preco-mobile, .ordenar-mobile { display: none }
 
 @media (max-width: 620px) {
   :root {
@@ -77,10 +77,9 @@
     height: 3px;
     background: var(--verde);
   }
-  .titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0 }
   .ver-mapa { display: none }
   .destaques { margin: 10px 0 12px }
-  .destaques h2, .titulo-mobile {
+  .destaques h2 {
     font: 800 clamp(20px,5.6vw,24px)/1.1 "Archivo Variable", Arial, sans-serif;
     letter-spacing: -.035em;
     color: var(--folha);
@@ -118,8 +117,6 @@
     color: var(--texto);
   }
   .controlos { font-size: 15px; gap: 6px; padding-top: 9px }
-  .destaques + .ferramentas { border-top: 1px solid var(--linha) }
-  .titulo-mobile { margin-right: auto }
   .filtros svg { width: 19px; height: 19px }
   .filtros { font-weight: 600; border: 0; padding: 0 6px; color: var(--verde) }
   .ordem { min-width: var(--toque); color: var(--verde) }
@@ -191,7 +188,7 @@
   .escolher-local { font-size: 14px }
   .chamada b { font-size: 17px }
   .chamada .preco-mobile { font-size: 13px }
-  .destaques h2, .titulo-mobile { font-size: 19px }
+  .destaques h2 { font-size: 19px }
   .topo-destaques { gap: 6px; padding-right: 90px }
   .topo-destaques h2 svg { display: none }
   .grelha .ver-opinioes { font-size: 13px }

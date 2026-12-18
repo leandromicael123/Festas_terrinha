@@ -51,12 +51,12 @@ test("intervalo invertido, último dia incluído e mês completo", async ({ page
   await expect(caixa.getByText("Aplicar datas")).toBeDisabled();
   await caixa.getByLabel("Até").fill("2026-08-23");
   await caixa.getByText("Aplicar datas").click();
-  await expect(page.locator(".nome")).toHaveText(["Romaria d’Agonia", "Feira de São Mateus"]);
+  await expect(page.locator(".nome")).toHaveText(["Feira de São Mateus", "Romaria d’Agonia"]);
   await page.getByLabel(/Escolher datas/).click();
   await caixa.getByLabel("Mês completo").selectOption("06");
   await expect(caixa.getByLabel("Mês completo")).toHaveValue("06");
   await caixa.getByText("Aplicar datas").click();
-  await expect(page.locator(".nome")).toHaveText(["São João do Porto", "Santo António"]);
+  await expect(page.locator(".nome")).toHaveText(["Santo António", "São João do Porto"]);
   await page.getByLabel(/Escolher datas/).click();
   await expect(caixa.getByLabel("Mês completo")).toHaveValue("06");
   await caixa.getByLabel("Até").fill("2026-06-15");

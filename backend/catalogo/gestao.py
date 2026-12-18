@@ -1,4 +1,7 @@
-from django.db import transaction
+import logging
+
+from django.db import DatabaseError, transaction
+from django.db.models import F
 from django.shortcuts import get_object_or_404
 from django.utils.timezone import localdate
 from django.views.decorators.cache import never_cache
@@ -10,9 +13,24 @@ from rest_framework.response import Response
 from comunidade.views import com_notas, publicacoes
 
 from .fusos import zona_da_festa
-from .models import EdicaoFesta, Festa
+from .models import ConsultasDiarias, EdicaoFesta, Festa
 from .semelhantes import semelhantes
 from .serializers import ANO_MAXIMO, ANO_MINIMO, ResultadoSerializer
+
+
+def contar_consulta():
+    dia = localdate()
+    try:
+        with transaction.atomic():
+            registos = ConsultasDiarias.objects.filter(dia=dia)
+            if not registos.update(total=F("total") + 1):
+                _, criada = ConsultasDiarias.objects.get_or_create(
+                    dia=dia, defaults={"total": 1}
+                )
+                if not criada:
+                    registos.update(total=F("total") + 1)
+    except DatabaseError:
+        logging.getLogger(__name__).exception("Falha na contagem de fichas")
 
 
 @never_cache
@@ -50,6 +68,8 @@ def ficha(request, pk, por_festa=False):
     media = edicao.multimedia.order_by("pk")
     dados["videos"] = [m.video_url for m in media if m.video_url]
     dados["fotos"] = [m.fotografia.url for m in media if m.fotografia]
+    if request.method == "GET" and not request.user.is_staff:
+        contar_consulta()
     return Response(dados)
 
 

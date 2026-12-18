@@ -20,7 +20,10 @@ export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, loc
 }) {
   const soData = modo === "datas";
   const soLocal = modo === "local";
-  const [ano, mudarAno] = useState(atuais.ano || (soData ? "2026" : ""));
+  const corrente = new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Lisbon"}).slice(0, 4);
+  const base = soData ? corrente : "";
+  const [ano, mudarAno] = useState(atuais.ano || base);
+  const [anoExplicito, marcarAno] = useState(Boolean(atuais.ano));
   const [nota, avaliar] = useState(atuais.nota);
   const [concelho, selecionar] = useState(atuais.concelho);
   const [info, aviso] = useState("");
@@ -64,7 +67,8 @@ export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, loc
   const completo = meses.find(m => m.inicio === inicio && m.fim === fim);
   return <form className="opcoes painel-filtros" data-modo={modo} onSubmit={e => {
     e.preventDefault();
-    if (!invalido) aplicar({ inicio, fim, distrito, entrada, categoria, nota, ano, concelho });
+    const periodo = inicio || fim || anoExplicito ? ano : "";
+    if (!invalido) aplicar({ inicio, fim, distrito, entrada, categoria, nota, ano: periodo, concelho });
   }}>
     {modo === "filtros" && <label>Categoria
       <select value={categoria} onChange={e => escolher(e.target.value)}>
@@ -85,13 +89,13 @@ export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, loc
           const hoje = new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Lisbon"});
           mudarAno(hoje.slice(0,4)); desde(hoje); ate(hoje);
         }}>Hoje</Botao>
-        {(atuais.favoritos || anos.length > 1) && <select aria-label="Ano" value={ano} onChange={e => {
+        <select aria-label="Ano" value={ano} onChange={e => {
           cancelarLocalizacao();
-          mudarAno(e.target.value); desde(""); ate(""); selecionar(""); zona("");
+          marcarAno(true); mudarAno(e.target.value); desde(""); ate(""); selecionar(""); zona("");
         }}>
-          <option value="">Todos os anos</option>
-          {anos.map(a => <option key={a}>{a}</option>)}
-        </select>}
+          <option value="">{atuais.favoritos ? "Todos os anos" : "A partir de hoje"}</option>
+          {[...new Set([...anos, Number(corrente)])].sort().map(a => <option key={a}>{a}</option>)}
+        </select>
       </div>
       {ano && <>
         <div className="datas">
@@ -132,7 +136,7 @@ export function EscolherFiltros({ atuais, modo, aplicar, areas: todas, anos, loc
     <div className="acoes">
       <Botao variante="texto" onClick={() => {
         cancelarLocalizacao();
-        if (!soLocal) { desde(""); ate(""); mudarAno(soData ? "2026" : ""); }
+        if (!soLocal) { desde(""); ate(""); marcarAno(false); mudarAno(base); }
         if (!soData) { selecionar(""); zona(""); }
         if (modo === "filtros") { avaliar(""); custo(""); escolher(""); }
       }}>Limpar</Botao>

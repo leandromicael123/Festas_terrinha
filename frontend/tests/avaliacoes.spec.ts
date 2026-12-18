@@ -4,17 +4,17 @@ for (const width of [390, 1440]) {
   test("destaques, ficha e filtros a " + width + " px", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const faixa = page.getByRole("region", { name: "Em destaque" });
+    const faixa = page.getByRole("region", { name: "Próximas festas" });
     const items = faixa.getByRole("listitem");
     await expect(items).toHaveCount(8);
-    await expect(items.nth(width > 620 ? 4 : 0)).toBeInViewport({ ratio: .99 });
+    await expect(items.nth(width > 620 ? 3 : 0)).toBeInViewport({ ratio: .99 });
     if (width <= 620) await expect(items.nth(1)).not.toBeInViewport();
     await faixa.getByLabel("Mais destaques").click();
     await expect(items.first()).not.toBeInViewport();
     if (width <= 620) await expect(faixa.locator(".posicao")).toHaveText("2 / 8");
     await faixa.getByLabel("Destaques anteriores").click();
     await expect(items.first()).toBeInViewport({ ratio: .99 });
-    await items.first().locator(".chamada").click();
+    await items.filter({hasText: "Santo António"}).locator(".chamada").click();
     await page.getByLabel("Ver avaliações").click();
     await expect(page.getByRole("article").first()).toBeVisible();
     await page.getByText("Voltar à pesquisa").click();

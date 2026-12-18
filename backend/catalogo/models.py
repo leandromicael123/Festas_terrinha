@@ -5,6 +5,13 @@ from django.db import models
 from comunidade.notas import classificar, visiveis
 
 
+class ConsultasDiarias(models.Model):
+    """Pedidos de fichas públicas, sem guardar identificação ou posição."""
+
+    dia = models.DateField(primary_key=True)
+    total = models.PositiveIntegerField(default=0)
+
+
 class Festa(models.Model):
     nome = models.CharField(max_length=160)
     localidade = models.CharField(max_length=120)

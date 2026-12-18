@@ -76,6 +76,10 @@ class ResultadoSerializer(EdicaoSerializer):
 
 class PesquisaSerializer(serializers.Serializer):
     todos = serializers.BooleanField(default=False)
+    proximas = serializers.BooleanField(default=False)
+    perto = serializers.RegexField(
+        r"^[0-9]{1,15}(,[0-9]{1,15}){0,999}$", required=False
+    )
     vista = serializers.ChoiceField(
         choices=("lista", "agenda"), default="lista"
     )
@@ -107,6 +111,12 @@ class PesquisaSerializer(serializers.Serializer):
         if "nota" in attrs and not isfinite(attrs["nota"]):
             raise serializers.ValidationError("Indique uma nota válida.")
         guardadas = attrs["favoritos"] or "ids" in attrs
+        if attrs["proximas"]:
+            if guardadas:
+                raise serializers.ValidationError("Período inválido.")
+            attrs["todos"] = True
+            if "ordem" not in self.initial_data:
+                attrs["ordem"] = "data"
         if attrs["todos"] and any(
             chave in attrs for chave in ("ano", "inicio", "fim")
         ):

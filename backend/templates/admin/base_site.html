@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'gestao/administracao.css' %}">
+{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block branding %}
+  <a class="marca" href="{% url 'admin:index' %}" aria-label="Festas da Terrinha">
+    <img src="{% static 'gestao/manjerico.svg' %}" alt="">
+    <span>Festas da<br>Terrinha</span>
+  </a>
+  <span class="area">Administração</span>
+{% endblock %}
+{% block welcome-msg %}{% endblock %}
+{% block userlinks %}
+  <a href="{{ site_url }}">Ver site</a>
+  {% if user.has_usable_password %}
+    <a href="{% url 'admin:password_change' %}">Palavra-passe</a>
+  {% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}<button type="submit">Sair</button>
+  </form>
+{% endblock %}

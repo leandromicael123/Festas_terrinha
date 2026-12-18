@@ -15,7 +15,9 @@ test("cartaz com artistas, fontes e datas confirmadas de 2027", async ({page}) =
   await programa.getByText("Ver menos").click();
   await expect(programa.getByRole("listitem")).toHaveCount(3);
   await page.goto("/");
-  await page.getByText("Ver 2027").click();
+  await page.getByRole("button", {name: "Filtros", exact: true}).click();
+  await page.getByLabel("Ano", {exact: true}).selectOption("2027");
+  await page.getByText("Aplicar filtros").click();
   await expect(page.locator(".nome")).toHaveText(["Festa da Flor", "Festival da Sardinha"]);
   await page.locator(".resultado").first().click();
   await expect(page.getByText("Preço por confirmar")).toBeVisible();
@@ -27,9 +29,9 @@ test("imagens responsivas e alternativa quando falha uma miniatura", async ({pag
   await page.setViewportSize({width: 390, height: 844});
   await page.route("**/festas/mini/agonia-*.webp", r => r.abort());
   await page.goto("/");
-  await page.locator(".salto-lista").click();
+  await page.locator(".grelha .resultado").filter({hasText: "Agonia"}).scrollIntoViewIfNeeded();
   const imagens = page.locator(".grelha img");
-  await expect.poll(() => imagens.first().evaluate((el: HTMLImageElement) =>
+  await expect.poll(() => page.locator(".grelha .agonia").evaluate((el: HTMLImageElement) =>
     el.naturalWidth > 0 && el.currentSrc.endsWith("/festas/agonia.webp"))).toBe(true);
   await expect.poll(() => imagens.nth(1).evaluate((el: HTMLImageElement) =>
     el.naturalWidth > 0 && el.currentSrc.includes("/festas/mini/"))).toBe(true);

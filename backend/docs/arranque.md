@@ -18,7 +18,7 @@ Django ouve por defeito em **http://127.0.0.1:8000**. Se a porta estiver reserva
 | Método | Caminho | Resultado |
 |---|---|---|
 | GET | `/api/catalogo/edicoes/` | Lista pública de edições aprovadas, ordenadas por data e id. |
-| GET | `/api/catalogo/edicoes/pesquisa/` | Sem parâmetros, consulta 2026. A página inicial usa `?todos=1` para receber todos os anos, destaques e até quatro festas por categoria. Não se pode combinar `todos=1` com um ano ou intervalo. A lista tem até 12 resultados por página. Com `vista=agenda`, até 120. |
+| GET | `/api/catalogo/edicoes/pesquisa/` | Sem parâmetros, consulta 2026. A página inicial usa `?proximas=1` para receber edições que começam hoje ou mais tarde, por ordem cronológica, e até quatro festas distintas por categoria. `perto` aceita até mil identificadores de edições para filtrar a zona calculada pelo navegador. `?todos=1` mantém o arquivo completo. Não se pode combinar `todos=1` com um ano ou intervalo. A lista tem até 12 resultados por página. Com `vista=agenda`, até 120. |
 | POST | `/api/contas/registo/` | Cria a conta com username, password e nome público no campo nome. Inicia sessão e devolve o novo token CSRF. |
 | GET | `/api/catalogo/edicoes/<id>/avaliacoes/` | Opiniões públicas, oito por página, e a do próprio utilizador autenticado. |
 | PUT, DELETE | `/api/catalogo/edicoes/<id>/avaliacoes/` | Guarda ou remove a opinião da conta com sessão ativa. PUT recebe estrelas_globais de 1 a 5 e comentario até 1000 caracteres, que pode ficar vazio. |

@@ -1,6 +1,6 @@
 # Festas da Terrinha
 
-Pesquisa de festas e romarias em Portugal por localidade, data, categoria e artista. A página inicial reúne 93 edições. Cada uma das cinco categorias apresenta até quatro festas e dá acesso aos restantes resultados em «Ver mais». A lista completa carrega mais 12 edições de cada vez. O arquivo de 2026 inclui 12 edições e 45 horários. Em [«Ver 2027»](http://127.0.0.1:5173/?ano=2027) estão 81 edições dos 18 distritos e das duas regiões autónomas na recolha de 17 de dezembro de 2026. A agenda inclui 26 ligações para cartazes e 243 atividades, 158 com hora publicada.
+Pesquisa de festas e romarias em Portugal por localidade, data, categoria e artista. A página inicial mostra as edições aprovadas que começam hoje ou mais tarde, por ordem de início. Cada uma das cinco categorias apresenta até quatro festas e dá acesso aos restantes resultados em «Ver mais». A lista completa carrega mais 12 edições de cada vez. O arquivo de 2026 inclui 12 edições e 45 horários. Na [agenda de 2027](http://127.0.0.1:5173/?ano=2027) estão 81 edições dos 18 distritos e das duas regiões autónomas na recolha de 17 de dezembro de 2026. A agenda inclui 26 ligações para cartazes e 243 atividades, 158 com hora publicada.
 
 ## Arranque com Docker
 
@@ -48,7 +48,7 @@ Em «Entrar», escolher «Criar uma conta» para guardar favoritos e avaliar fes
 
 Na pesquisa, o botão Calendário identifica os dias com festas e permite abrir a ficha sem perder os filtros. No telemóvel fica junto de Filtros. Para atualizar o concelho e os interesses, abre o menu da conta e escolhe «Editar perfil e interesses».
 
-A pesquisa começa com todos os anos. Em «Favoritos» aparecem as edições guardadas de todos os anos. Escolhe um ano em «Filtros» para consultar um mês ou um intervalo de datas. A lista, o mapa e o calendário mantêm essa seleção. Se o servidor demorar a confirmar a sessão, a página aguarda antes de mostrar os favoritos.
+Por defeito, a pesquisa começa no dia de hoje em Portugal continental. Com autorização já concedida, o site usa a localização atual num raio de 50 km. Para autorizar, escolhe «Perto de mim». Para voltar à agenda nacional, desativa «Até 50 km». O cálculo corre no navegador e a API recebe os identificadores das edições na área. Sem autorização, podes escolher manualmente o distrito ou o concelho. Em «Favoritos» aparecem as edições guardadas de todos os anos. Escolhe um ano em «Filtros» para consultar um mês ou um intervalo de datas. A lista, o mapa e o calendário mantêm essa seleção. Se o servidor demorar a confirmar a sessão, a página aguarda antes de mostrar os favoritos.
 
 Na ficha podes partilhar texto e fotografias, comentar, colocar gostos e denunciar conteúdo. As avaliações aceitam notas por aspeto, etiquetas e uma fotografia. O organizador pode responder e gerir o programa em «Cartaz e multimédia».
 
@@ -58,7 +58,9 @@ Se já tiveres uma base do branch mobile ou da comunidade, consulta [como atuali
 
 Podes pedir acesso de organizador no registo, no menu da conta ou na [área do organizador](http://127.0.0.1:5173/organizador). Depois da decisão da administração, escolhe «Verificar validação» para atualizar o estado do pedido. Se a ligação falhar, podes tentar novamente.
 
-Para administrar o projeto localmente, cria um administrador com `python manage.py createsuperuser` no ambiente do backend e abre a [administração Django](http://127.0.0.1:5173/admin/). Na lista de perfis, seleciona os pedidos confirmados e escolhe «Validar organizadores».
+Para administrar o projeto localmente, cria um administrador com `python manage.py createsuperuser` no ambiente do backend e abre a [administração Django](http://127.0.0.1:5173/admin/). O painel mostra próximas edições, contas ativas, favoritos, avaliações públicas e indicadores por mês e categoria. Em «Por tratar» podes abrir as edições, os pedidos de organizador e as denúncias pendentes. Na lista de perfis, seleciona os pedidos confirmados e escolhe «Validar organizadores».
+
+O gráfico de 7 ou 30 dias conta pedidos GET de fichas de festas concluídos com sucesso, excluindo contas da equipa. Uma pessoa pode consultar a mesma ficha várias vezes. O contador diário guarda apenas a data e o total a partir da migração `0005_consultas_diarias`. As avaliações de exemplo ficam fora das estatísticas.
 
 Cada criação ou alteração de edição precisa de aprovação. Na administração, selecionar a edição e escolher «Aprovar edições». Na lista de denúncias, rever o texto e escolher «Ocultar conteúdo» ou «Manter conteúdo». A [arquitetura](docs/arquitetura.md) descreve as regras de acesso e a pesquisa.
 

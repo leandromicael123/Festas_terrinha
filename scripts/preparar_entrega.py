@@ -17,6 +17,7 @@ CAPTURAS = (
     "1366-notas", "390-notas", "390-alive",
     "1366-inicio", "1366-filtros", "1366-ficha",
     "390-inicio", "390-filtros", "390-ficha", "390-cartaz",
+    "390-admin", "1366-admin",
 )
 
 

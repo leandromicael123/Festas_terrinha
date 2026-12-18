@@ -10,9 +10,35 @@ from .models import (
     Post,
 )
 
-admin.site.register(
-    [Avaliacao, Post, MediaPost, ComentarioPost, LikePost, Favorito]
-)
+admin.site.register([MediaPost, LikePost])
+
+
+@admin.register(Avaliacao)
+class Opinioes(admin.ModelAdmin):
+    list_display = (
+        "edicao",
+        "user",
+        "estrelas_globais",
+        "oculto",
+        "demonstracao",
+    )
+    list_filter = ("oculto", "demonstracao")
+    search_fields = ("user__username", "edicao__festa__nome", "comentario")
+    list_select_related = ("user", "edicao__festa")
+
+
+@admin.register(Favorito)
+class Guardados(admin.ModelAdmin):
+    list_display = ("edicao", "user")
+    search_fields = ("user__username", "edicao__festa__nome")
+    list_select_related = ("user", "edicao__festa")
+
+
+@admin.register(Post, ComentarioPost)
+class Publicacoes(admin.ModelAdmin):
+    list_display = ("data", "user", "texto", "oculto")
+    list_filter = ("oculto",)
+    search_fields = ("user__username", "texto")
 
 
 @admin.register(Denuncia)

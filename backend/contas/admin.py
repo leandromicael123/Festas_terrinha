@@ -14,6 +14,7 @@ class Perfis(admin.ModelAdmin):
         "organizador_validado",
     )
     list_filter = ("pediu_validacao", "organizador_validado")
+    search_fields = ("nome_publico", "user__username", "user__email")
     actions = ["validar"]
 
     @admin.action(permissions=["change"], description="Validar organizadores")

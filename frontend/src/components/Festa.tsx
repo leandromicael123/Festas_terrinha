@@ -41,7 +41,7 @@ export function Guardar({ festa, conta, texto = false }: { festa: Festa; conta: 
 
 const tamanhos = {
   lista: "(max-width:620px) 140px, (max-width:800px) 46vw, (max-width:1060px) 31vw, min(23vw, 390px)",
-  destaque: "(max-width:620px) calc(100vw - 32px), (max-width:1060px) 30vw, min(19vw, 305px)",
+  destaque: "(max-width:620px) calc(100vw - 32px), (max-width:1060px) 30vw, min(23vw, 390px)",
   calendario: "136px",
 };
 

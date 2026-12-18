@@ -1,7 +1,7 @@
 import { Botao } from "./components/ui/Botao";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { CalendarDays, List, Map as MapaIcone } from "lucide-react";
+import { useProximidade } from "./useProximidade";
 import { pedido, pesquisar, type Festa, type Resultados } from "./api";
 import { datas, favoritosIniciais, inicial, lerFiltros, parametros, type Filtros } from "./pesquisa";
 import { useConta } from "./useConta";
@@ -61,8 +61,14 @@ function App() {
   const [erro, avisar] = useState("");
   const [tentativa, repetir] = useState(0);
   const conta = useConta();
-  const consulta = parametros(f, conta.utilizador ? undefined : conta.ids);
+  const pesquisa = parametros(f, conta.utilizador ? undefined : conta.ids);
   const favoritas = Boolean(f.favoritos);
+  const inicio = !completa && !favoritas && !pesquisa;
+  const permitirPerto = !favoritas && !f.concelho && !f.distrito && !f.q;
+  const zona = useProximidade(dados?.areas, permitirPerto, inicio && !detalhe && !painel);
+  const pedidoLista = new URLSearchParams(pesquisa);
+  if (zona.ids) pedidoLista.set("perto", zona.ids);
+  const consulta = pedidoLista.toString();
   const selecao = favoritas ? conta.ids : null;
   const aguardarConta = favoritas && (!conta.csrf || conta.falhaFavoritos);
 
@@ -117,7 +123,7 @@ function App() {
     const nova = parametros(novos);
     if (caminho !== "/" || nova !== location.search.slice(1)) history.pushState({vista}, "", "/" + (nova ? "?" + nova : ""));
     navegar("/");
-    if (detalhe || painel || nova !== consulta) window.scrollTo(0,0);
+    if (detalhe || painel || nova !== pesquisa) window.scrollTo(0,0);
     definir(novos);
     escrever(novos.q);
     mostrar(null);
@@ -136,10 +142,13 @@ function App() {
   }
 
   const data = datas(f.inicio, f.fim);
-  const limpar = () => aplicar(favoritas ? favoritosIniciais : inicial);
+  function limpar() {
+    zona.limpar();
+    aplicar(favoritas ? favoritosIniciais : inicial);
+  }
   const nome = conta.utilizador?.username.split("@")[0] || "Entrar";
-  const destaques = sugestoes.length ? sugestoes : dados?.destaques ?? [];
-  const inicio = !completa && !favoritas && !consulta;
+  const pessoais = zona.ids ? [] : sugestoes;
+  const destaques = pessoais.length ? pessoais : dados?.destaques ?? [];
   function recordar() {
     history.replaceState({ ...history.state, lista: { ate: 1, y: window.scrollY } }, "");
   }
@@ -151,33 +160,23 @@ function App() {
     <a className="saltar" href="#resultados">Saltar para os resultados</a>
     <Cabecalho nome={nome} texto={texto} escrever={escrever} mostrar={mostrar} ir={ir}
       destino={detalhe || painel ? null : mapa ? "mapa" : favoritas ? "favoritos" : "explorar"}
-      local={f.concelho || f.distrito || "Todo o país"} data={data} comData={Boolean(f.inicio || f.fim)}
+      local={zona.ids ? "A minha zona" : f.concelho || f.distrito || "Todo o país"} data={data} comData={Boolean(f.inicio || f.fim)}
       pesquisar={() => aplicar({ q: texto.trim() })} />
     {detalhe ? <Edicao abrir={abrir} key={caminho} conta={conta} entrar={() => mostrar("conta")} voltar={voltar} /> :
       painel ? <Organizador key={conta.utilizador?.id} conta={conta} entrar={() => mostrar("conta")} /> :
     <main className="largura pesquisa-festas">
-      <div className="titulo">
-        <h1>{favoritas ? "Favoritos" : "Festas e romarias em Portugal"}</h1>
-        <div className="vistas">
-        <Botao className="ver-calendario" onClick={() => mudarVista(calendario ? "lista" : "calendario")}>
-          {calendario ? <List /> : <CalendarDays />}
-          <span>{calendario ? "Ver lista" : "Calendário"}</span>
-        </Botao>
-        <Botao variante="principal" className="ver-mapa" onClick={() => mudarVista(mapa ? "lista" : "mapa")}>
-          {mapa ? <List /> : <MapaIcone />}
-          <span>{mapa ? "Ver lista" : "Ver no mapa"}</span>
-        </Botao>
-        </div>
-      </div>
+      <h1 className="sr">{favoritas ? "Favoritos" : "Procurar festas"}</h1>
       <BarraFiltros filtros={f} total={dados?.total} aplicar={aplicar} limpar={limpar}
-        abrir={() => mostrar("filtros")}
-        calendario={calendario} alternar={() => mudarVista(calendario ? "lista" : "calendario")}
-        titulo={calendario ? "Calendário" : mapa ? "Mapa" : favoritas ? "Favoritos" : consulta ? "Resultados" : "Todas as festas"} />
+        abrir={() => mostrar("filtros")} local={() => mostrar("local")}
+        perto={!!zona.ids} localizar={permitirPerto && dados ? zona.localizar : undefined}
+        calendario={calendario} mapa={mapa} inicio={inicio}
+        verMapa={() => mudarVista(mapa ? "lista" : "mapa")}
+        alternar={() => mudarVista(calendario ? "lista" : "calendario")} />
+      {zona.aviso && <p className="aviso-local" role="status">{zona.aviso}</p>}
       <AvisoConta conta={conta} />
-      {inicio && destaques.length > 0 &&
-        <Destaques pessoal={!!sugestoes.length} festas={destaques} conta={conta} abrir={(item, notas) => { recordar(); abrir(item, notas); }}
-          proximoAno={dados?.anos?.find(ano => ano > 2026)}
-          mudarAno={ano => { recordar(); aplicar({ ano: String(ano) }); }} />}
+      {inicio && dados && !erro && destaques.length > 0 &&
+        <Destaques pessoal={!!pessoais.length} festas={destaques} conta={conta}
+          abrir={(item, notas) => { recordar(); abrir(item, notas); }} />}
       {inicio && dados && !erro && <Categorias festas={dados.categorias} conta={conta}
         abrir={(item, notas) => { recordar(); abrir(item, notas); }}
         escolher={categoria => { recordar(); aplicar({ categoria }); }} />}
@@ -194,7 +193,8 @@ function App() {
               <Botao variante="principal" onClick={() => aplicar(inicial)}>Explorar festas</Botao>
             </> : <>
               <h2>Não encontrámos festas</h2>
-              <p>Experimenta outra localidade ou escolhe outras datas.</p>
+              <p>{zona.ids ? "Não há festas nesta área. Experimenta ver todo o país." :
+                "Experimenta outra localidade ou escolhe um ano nos filtros para consultar o arquivo."}</p>
               <Botao variante="principal" onClick={limpar}>Ver todas</Botao>
             </>}
           </div> : <>
@@ -214,7 +214,10 @@ function App() {
       janela === "datas" ? "Quando?" : janela === "local" ? "Onde?" : "Filtros"} fechar={() => mostrar(null)}>
       {janela === "conta" ? <ContaForm conta={conta} fechar={() => mostrar(null)} /> :
         <EscolherFiltros atuais={f} areas={dados?.areas ?? []} anos={dados?.anos ?? [2026]} localidade={conta.utilizador?.localidade} modo={janela}
-          aplicar={v => aplicar({ ...v, q: texto.trim() })} />}
+          aplicar={v => {
+            if (janela === "local" || v.concelho || v.distrito) zona.limpar();
+            aplicar({ ...v, q: texto.trim() });
+          }} />}
     </Dialogo>}
 
   </>;

@@ -1,11 +1,17 @@
-import { CalendarDays, List, ArrowDown, ArrowDownUp, ChevronDown, SlidersHorizontal, X } from "lucide-react";
+import { CalendarDays, List, LocateFixed, Map, MapPin, ArrowDownUp, ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { datas, inicial, ordens, type Filtros } from "../pesquisa";
+import { raioKm } from "../useProximidade";
 import { Botao } from "./ui/Botao";
 
 type Props = {
   filtros: Filtros;
   total?: number;
-  titulo: string;
+  inicio: boolean;
+  mapa: boolean;
+  verMapa: () => void;
+  local: () => void;
+  perto: boolean;
+  localizar?: () => void;
   calendario: boolean;
   alternar: () => void;
   aplicar: (v: Partial<Filtros>) => void;
@@ -13,7 +19,9 @@ type Props = {
   abrir: () => void;
 };
 
-export function BarraFiltros({ filtros: f, total, titulo, calendario, alternar, aplicar, limpar, abrir }: Props) {
+export function BarraFiltros({ filtros: f, total, calendario, alternar, aplicar, limpar, abrir,
+  inicio, mapa, verMapa, local, perto, localizar }: Props) {
+  const zona = f.concelho || f.distrito || "Todo o país";
   const favoritas = Boolean(f.favoritos);
   const anoBase = favoritas ? "" : inicial.ano;
   const opcoes = { ...ordens, destaques: f.ano ? "Destaques de " + f.ano : ordens.destaques };
@@ -31,21 +39,29 @@ export function BarraFiltros({ filtros: f, total, titulo, calendario, alternar, 
   return <>
     <div className="ferramentas">
       <div className="controlos">
-        {titulo === "Todas as festas" ? <a className="salto-lista" href="#resultados">
-          {titulo}<ArrowDown size={18} />
-        </a> : <h2 className="titulo-mobile">{titulo}</h2>}
-        <Botao variante="icone" className="agenda-mobile" onClick={alternar}
+        <div className="zona">
+          <Botao className="zona-desktop" aria-label={"Alterar zona, " + zona} onClick={local}>
+            <MapPin /><span>{perto ? "A minha zona" : zona}</span><ChevronDown />
+          </Botao>
+          {localizar && <Botao className="perto" aria-pressed={perto} onClick={localizar}>
+            <LocateFixed />{perto ? `Até ${raioKm} km` : "Perto de mim"}
+          </Botao>}
+        </div>
+        <Botao className="calendario" onClick={alternar}
           aria-label={calendario ? "Ver lista" : "Calendário"}>
-          {calendario ? <List /> : <CalendarDays />}
+          {calendario ? <List /> : <CalendarDays />}<span>{calendario ? "Ver lista" : "Calendário"}</span>
         </Botao>
-        <Botao variante="contorno" className="filtros" onClick={abrir}><SlidersHorizontal />Filtros</Botao>
-        <label className="ordem">
+        <Botao className="ver-mapa" onClick={verMapa}>
+          {mapa ? <List /> : <Map />}{mapa ? "Ver lista" : "Ver no mapa"}
+        </Botao>
+        <Botao className="filtros" onClick={abrir}><SlidersHorizontal />Filtros</Botao>
+        {!inicio && !mapa && !calendario && <label className="ordem">
           <ArrowDownUp className="ordenar-mobile" />
           <span>{opcoes[f.ordem as keyof typeof opcoes]}</span><ChevronDown />
           <select aria-label="Ordenar por" value={f.ordem} onChange={e => aplicar({ ordem: e.target.value })}>
             {Object.entries(opcoes).map(([v, texto]) => <option key={v} value={v}>{texto}</option>)}
           </select>
-        </label>
+        </label>}
       </div>
     </div>
     {(filtrar || f.categoria || favoritas) && <div className="ativos">

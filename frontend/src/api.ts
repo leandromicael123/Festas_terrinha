@@ -52,7 +52,7 @@ export type Avaliacao = {
   id: number; nome: string; estrelas: number; comentario: string; minha: boolean; demonstracao: boolean;
 };
 export type Opinioes = { exemplos: number; total: number; media_estrelas: number | null; etiquetas_possiveis: string[]; aspetos: NotasAspetos; minha: Avaliacao | null; avaliacoes: Avaliacao[]; paginas: number };
-export type Area = { ano: number; festa__concelho: string; festa__distrito: string; latitude: number; longitude: number };
+export type Area = { pk: number; ano: number; festa__concelho: string; festa__distrito: string; latitude: number; longitude: number };
 export type Resultados = { categorias: Festa[]; areas: Area[]; anos: number[]; total: number; resultados: Festa[]; distritos: string[]; destaques: Festa[] };
 export type Sessao = { user: { id: number; username: string; organizador: boolean; pendente: boolean; localidade: string; admin: boolean } | null; csrfToken: string };
 
@@ -96,7 +96,9 @@ export function obterEdicoes(signal: AbortSignal) {
 export async function pesquisar(query: string, signal: AbortSignal, completa = false) {
   const params = new URLSearchParams(query);
   if (!["ano", "inicio", "fim", "ids", "favoritos"].some(k => params.has(k))) {
-    params.set("todos", "1");
+    params.set("proximas", "1");
+  } else if (!params.has("ordem")) {
+    params.set("ordem", "data");
   }
   if (completa) {
     params.delete("pagina");

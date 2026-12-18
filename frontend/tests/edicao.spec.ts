@@ -67,7 +67,7 @@ test("hoje e localização usam a mesma lista de edições visíveis", async ({p
   await context.grantPermissions(["geolocation"]);
   await context.setGeolocation({latitude:38.721,longitude:-9.14});
   await page.goto("/");
-  await expect(page.locator(".resultado")).toHaveCount(12);
+  await expect(page.getByRole("button", {name: "Até 50 km"})).toBeVisible();
   await page.getByText("Filtros",{exact:true}).click();
   await page.getByText("Hoje",{exact:true}).click();
   await page.getByText("Na minha área").click();

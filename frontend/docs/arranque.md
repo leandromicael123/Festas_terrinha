@@ -1,12 +1,14 @@
 # Pesquisa em React
 
-Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media para o Django através de BACKEND_URL. A página inicial lê GET `/api/catalogo/edicoes/pesquisa/?todos=1`. A lista anterior `/api/catalogo/edicoes/` continua disponível para as outras páginas.
+Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media para o Django através de BACKEND_URL. A página inicial lê GET `/api/catalogo/edicoes/pesquisa/?proximas=1`. A lista anterior `/api/catalogo/edicoes/` continua disponível para as outras páginas.
 
 ## Contrato de pesquisa
 
 | Parâmetro | Significado |
 |---|---|
 | q | Até 100 caracteres e 12 palavras. Procura no nome, localidade, concelho, distrito, recinto e artista sem distinguir maiúsculas, acentos ou apóstrofos. |
+| proximas | `1` limita os resultados às edições que começam hoje ou mais tarde em Portugal continental. Por defeito ordena por data de início e identificador. |
+| perto | Lista de identificadores das edições no raio de 50 km calculada pelo navegador. `0` significa que não há recintos na zona. |
 | todos | `1` reúne os anos disponíveis. Incompatível com ano, inicio e fim. Sem outros parâmetros, a resposta inclui destaques e até quatro festas distintas por categoria. |
 | ano, inicio, fim | Sem `todos`, ano por defeito de 2026 para a pesquisa normal e datas civis inclusivas em AAAA-MM-DD. Aceita limites independentes e festas que atravessam o intervalo. |
 | concelho, nota | Concelho exato e média mínima de 1 a 5. |
