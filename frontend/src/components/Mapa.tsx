@@ -19,16 +19,18 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
       maxClusterRadius: 44,
       showCoverageOnHover: false,
       animate: false,
-      iconCreateFunction: conjunto => L.divIcon({
-        className: "grupo",
-        html: conjunto.getChildCount() + " festas",
-        iconSize: [66, 34],
-      }),
+      iconCreateFunction: (conjunto) =>
+        L.divIcon({
+          className: "grupo",
+          html: conjunto.getChildCount() + " festas",
+          iconSize: [66, 34],
+        }),
     });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19,
-    }).on("tileerror", () => falhou(true))
+    })
+      .on("tileerror", () => falhou(true))
       .on("load", () => aguardando(false))
       .addTo(mapa);
     const limites = L.latLngBounds([]);
@@ -36,11 +38,13 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
       const ponto = L.latLng(f.latitude, f.longitude);
       limites.extend(ponto);
       const icone = L.divIcon({ className: "marcador", html: String(i + 1), iconSize: [30, 30] });
-      return L.marker(ponto, { title: `${f.nome_festa} ${f.ano}`, icon: icone })
-        .on("click", () => abrir(f));
+      return L.marker(ponto, { title: `${f.nome_festa} ${f.ano}`, icon: icone }).on("click", () =>
+        abrir(f),
+      );
     });
     grupo.addLayers(marcadores);
-    let largura = 0, altura = 0;
+    let largura = 0,
+      altura = 0;
     function ajustar() {
       const el = ref.current;
       if (!el || (el.clientWidth === largura && el.clientHeight === altura)) return;
@@ -53,19 +57,35 @@ export default function Mapa({ festas, abrir }: { festas: Festa[]; abrir: (f: Fe
     observer.observe(ref.current!);
     ajustar();
     mapa.addLayer(grupo);
-    return () => { observer.disconnect(); mapa.remove(); };
+    return () => {
+      observer.disconnect();
+      mapa.remove();
+    };
   }, [festas, abrir]);
 
-  return <section className="mapa">
-    <div className="cartografia">
-      <div ref={ref} aria-label="Mapa das festas" />
-      {carregar && !erro && <p role="status">A carregar mapa…</p>}
-    </div>
-    <div className="locais">
-      {erro && <p role="alert">Não foi possível carregar parte do mapa. Consulta a lista de localidades.</p>}
-      {festas.map((f, i) => <Botao key={f.id} onClick={() => abrir(f)}>
-        <span>{i + 1}</span><div><b>{f.nome_festa}</b><br />{f.localidade}, {datas(f.data_inicio, f.data_fim)} {f.ano}</div>
-      </Botao>)}
-    </div>
-  </section>;
+  return (
+    <section className="mapa">
+      <div className="cartografia">
+        <div ref={ref} aria-label="Mapa das festas" />
+        {carregar && !erro && <p role="status">A carregar mapa…</p>}
+      </div>
+      <div className="locais">
+        {erro && (
+          <p role="alert">
+            Não foi possível carregar parte do mapa. Consulta a lista de localidades.
+          </p>
+        )}
+        {festas.map((f, i) => (
+          <Botao key={f.id} onClick={() => abrir(f)}>
+            <span>{i + 1}</span>
+            <div>
+              <b>{f.nome_festa}</b>
+              <br />
+              {f.localidade}, {datas(f.data_inicio, f.data_fim)} {f.ano}
+            </div>
+          </Botao>
+        ))}
+      </div>
+    </section>
+  );
 }

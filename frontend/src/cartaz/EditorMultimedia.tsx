@@ -1,3 +1,4 @@
+import { organizacao } from "../services/organizacao";
 import { Fotografias } from "../components/ui/Fotografias";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -8,7 +9,8 @@ import type { MediaEdicao } from "./tipos";
 import "./cartaz.css";
 
 interface Props {
-  edicao: EdicaoFesta; csrf: string;
+  edicao: EdicaoFesta;
+  csrf: string;
   // avisa a página de que a multimédia mudou
   aoAlterar?: () => void;
 }
@@ -34,7 +36,7 @@ function EditorMultimedia({ edicao, aoAlterar, csrf }: Props) {
     // se a edição mudar antes de a resposta chegar, essa resposta já não interessa
     let ativo = true;
     setErro(false);
-    pedido<MediaEdicao[]>("/api/catalogo/multimedia/" + edicao.id + "/")
+    pedido<MediaEdicao[]>(organizacao.multimedia(edicao.id))
       .then((dados: MediaEdicao[]) => {
         if (ativo) {
           setLista(dados);
@@ -70,7 +72,7 @@ function EditorMultimedia({ edicao, aoAlterar, csrf }: Props) {
 
   const enviar = (dados: FormData, formulario: HTMLFormElement) => {
     setAEnviar(true);
-    enviarPedido("/api/catalogo/multimedia/" + edicao.id + "/", {
+    enviarPedido(organizacao.multimedia(edicao.id), {
       method: "POST",
       headers: { "X-CSRFToken": csrf },
       body: dados,
@@ -82,7 +84,9 @@ function EditorMultimedia({ edicao, aoAlterar, csrf }: Props) {
           setVideo("");
           depoisDeAlterar();
         } else if (resposta.status === 400) {
-          setMensagem("Não foi possível guardar. Confirma se o ficheiro é uma imagem ou se o endereço está completo.");
+          setMensagem(
+            "Não foi possível guardar. Confirma se o ficheiro é uma imagem ou se o endereço está completo.",
+          );
         } else if (resposta.status === 403) {
           setMensagem("Só o organizador validado desta edição pode alterar a multimédia.");
         } else {
@@ -127,7 +131,7 @@ function EditorMultimedia({ edicao, aoAlterar, csrf }: Props) {
       return;
     }
     setAEnviar(true);
-    enviarPedido("/api/catalogo/mediaedicao/" + media.id + "/", {
+    enviarPedido(organizacao.ficheiro(media.id), {
       method: "DELETE",
       headers: { "X-CSRFToken": csrf },
     })
@@ -157,7 +161,11 @@ function EditorMultimedia({ edicao, aoAlterar, csrf }: Props) {
         <div className="editor-multimedia-lista">
           {lista.map((media) => (
             <div key={media.id}>
-              {media.fotografia !== null ? <img src={media.fotografia} alt="Fotografia da edição" /> : <span>{media.video_url}</span>}
+              {media.fotografia !== null ? (
+                <img src={media.fotografia} alt="Fotografia da edição" />
+              ) : (
+                <span>{media.video_url}</span>
+              )}
               <Botao variante="texto" onClick={() => apagar(media)} disabled={aEnviar}>
                 Apagar
               </Botao>
@@ -174,7 +182,14 @@ function EditorMultimedia({ edicao, aoAlterar, csrf }: Props) {
       <form className="opcoes" onSubmit={juntarVideo}>
         <label>
           Endereço do vídeo
-          <input type="url" value={video} onChange={(e) => setVideo(e.target.value)} placeholder="https://" maxLength={200} required />
+          <input
+            type="url"
+            value={video}
+            onChange={(e) => setVideo(e.target.value)}
+            placeholder="https://"
+            maxLength={200}
+            required
+          />
         </label>
         <Botao variante="principal" type="submit" disabled={aEnviar}>
           Juntar vídeo

@@ -64,7 +64,7 @@ test("intervalo invertido, último dia incluído e mês completo", async ({ page
 });
 
 test("falha temporária, nova tentativa e pesquisa vazia", async ({ page }) => {
-  await page.route("**/edicoes/pesquisa/**", route => route.abort(), { times: 1 });
+  await page.route("**/edicoes/pesquisa/**", (route) => route.abort(), { times: 1 });
   await page.goto("/?q=inexistente");
   await expect(page.getByRole("alert")).toContainText("Não foi possível contactar o servidor.");
   await page.getByText("Tentar novamente").click();
@@ -73,16 +73,21 @@ test("falha temporária, nova tentativa e pesquisa vazia", async ({ page }) => {
   await expect(page.locator(".resultado")).toHaveCount(12);
 });
 
-test("respostas ilegíveis mostram um erro em português e preservam a pesquisa", async ({ page }) => {
+test("respostas ilegíveis mostram um erro em português e preservam a pesquisa", async ({
+  page,
+}) => {
   const respostas = ["<html>", "null", '{"total":-1}'];
-  await page.route("**/edicoes/pesquisa/**", route =>
-    route.fulfill({ contentType: "application/json", body: respostas.shift() }), { times: 3 });
+  await page.route(
+    "**/edicoes/pesquisa/**",
+    (route) => route.fulfill({ contentType: "application/json", body: respostas.shift() }),
+    { times: 3 },
+  );
   await page.goto("/?q=Porto");
   const aviso = page.getByRole("alert");
   await expect(aviso).toContainText("Não foi possível ler a resposta do servidor.");
   for (let i = 0; i < 2; i++) {
     await Promise.all([
-      page.waitForResponse(r => r.url().includes("/edicoes/pesquisa/")),
+      page.waitForResponse((r) => r.url().includes("/edicoes/pesquisa/")),
       page.getByText("Tentar novamente").click(),
     ]);
     await expect(aviso).toContainText("Não foi possível ler o calendário.");
@@ -95,7 +100,10 @@ test("respostas ilegíveis mostram um erro em português e preservam a pesquisa"
 test("favoritos locais e da conta ficam separados, com sessão e CSRF reais", async ({ page }) => {
   const nome = "favoritos" + Date.now();
   await page.goto("/");
-  await page.locator(".grelha").getByLabel(/Guardar nos favoritos.*Agonia/).click();
+  await page
+    .locator(".grelha")
+    .getByLabel(/Guardar nos favoritos.*Agonia/)
+    .click();
   await page.reload();
   await expect(page.locator(".grelha").getByLabel(/Retirar dos favoritos.*Agonia/)).toBeVisible();
   await page.getByLabel("Entrar").click();
@@ -106,8 +114,13 @@ test("favoritos locais e da conta ficam separados, com sessão e CSRF reais", as
   await conta.getByLabel("Palavra-passe").fill("ContaTeste!72x");
   await conta.getByText("Criar conta", { exact: true }).click();
   await expect(page.locator(".grelha").getByLabel(/Guardar nos favoritos.*Agonia/)).toBeVisible();
-  await page.locator(".grelha").getByLabel(/Guardar nos favoritos.*Santo António/).click();
-  await expect(page.locator(".grelha").getByLabel(/Retirar dos favoritos.*Santo António/)).toBeVisible();
+  await page
+    .locator(".grelha")
+    .getByLabel(/Guardar nos favoritos.*Santo António/)
+    .click();
+  await expect(
+    page.locator(".grelha").getByLabel(/Retirar dos favoritos.*Santo António/),
+  ).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: "Favoritos", exact: true }).click();
   await expect(page.locator(".nome")).toHaveText(["Santo António"]);
@@ -118,7 +131,7 @@ test("favoritos locais e da conta ficam separados, com sessão e CSRF reais", as
 
 test("mapa agrupa festas próximas e amplia a área escolhida", async ({ page }) => {
   const niveis: number[] = [];
-  await page.route("https://tile.openstreetmap.org/**", route => {
+  await page.route("https://tile.openstreetmap.org/**", (route) => {
     niveis.push(Number(new URL(route.request().url()).pathname.split("/")[1]));
     return route.abort();
   });
@@ -137,7 +150,7 @@ test("mapa agrupa festas próximas e amplia a área escolhida", async ({ page })
 });
 
 test("o mapa distingue edições no mesmo local e permite abrir a de 2027", async ({ page }) => {
-  await page.route("https://tile.openstreetmap.org/**", route => route.abort());
+  await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
   await page.goto("/?q=funchal");
   await page.getByText("Ver no mapa").click();
   await expect(page.locator(".locais button")).toHaveCount(2);
@@ -149,7 +162,7 @@ test("o mapa distingue edições no mesmo local e permite abrir a de 2027", asyn
 });
 
 test("mapa acompanha a lista e abre a ficha mesmo sem mosaicos", async ({ page }) => {
-  await page.route("https://tile.openstreetmap.org/**", route => route.abort());
+  await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
   await page.goto("/?q=lisboa");
   await page.getByText("Ver no mapa").click();
   await expect(page.locator(".marcador")).toHaveCount(1);
@@ -168,17 +181,18 @@ for (const largura of [320, 390, 412, 600, 768, 980, 981, 1024, 1536]) {
     await page.evaluate(() => document.fonts.ready);
     const medidas = await page.evaluate(() => ({
       largura: document.documentElement.scrollWidth,
-      colunas: getComputedStyle(document.querySelector(".grelha")!).gridTemplateColumns.split(" ").length,
-      cortes: [...document.querySelectorAll(".titulo-colecao button, .ver-mapa, .nome")].filter(
-        e => e.scrollWidth > e.clientWidth + 1
-      ).map(e => e.textContent),
+      colunas: getComputedStyle(document.querySelector(".grelha")!).gridTemplateColumns.split(" ")
+        .length,
+      cortes: [...document.querySelectorAll(".titulo-colecao button, .ver-mapa, .nome")]
+        .filter((e) => e.scrollWidth > e.clientWidth + 1)
+        .map((e) => e.textContent),
       flor: getComputedStyle(document.querySelector(".flor")!).objectPosition,
     }));
     expect(medidas.largura).toBe(largura);
     expect(medidas.colunas).toBe(largura > 1060 ? 4 : largura > 800 ? 3 : largura > 620 ? 2 : 1);
     expect(medidas.cortes).toEqual([]);
     expect(medidas.flor).toBe("50% 18%");
-    await expect(page.getByRole("group", {name: "Categorias"})).toHaveCount(0);
+    await expect(page.getByRole("group", { name: "Categorias" })).toHaveCount(0);
     await expect(page.locator(".colecoes section")).toHaveCount(5);
     for (const linha of await page.locator(".amostras").all()) {
       const visiveis = await linha.locator(".amostra:visible").count();
@@ -187,7 +201,9 @@ for (const largura of [320, 390, 412, 600, 768, 980, 981, 1024, 1536]) {
     }
     if (largura <= 980) {
       await page.getByText("Filtros", { exact: true }).click();
-      await page.getByRole("combobox", { name: "Categoria", exact: true }).selectOption("Festivais");
+      await page
+        .getByRole("combobox", { name: "Categoria", exact: true })
+        .selectOption("Festivais");
       await page.getByText("Aplicar filtros").click();
     } else {
       await page.getByRole("button", { name: "Ver mais em Festivais" }).click();

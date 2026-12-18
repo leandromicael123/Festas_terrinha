@@ -1,3 +1,4 @@
+import { comunidade } from "../services/comunidade";
 import { Fotografias } from "../components/ui/Fotografias";
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -6,7 +7,8 @@ import { Botao } from "../components/ui/Botao";
 import { enviar, PEDIDO_FALHADO, SEM_SERVIDOR } from "../api";
 
 interface Props {
-  edicao: EdicaoFesta; csrf:string;
+  edicao: EdicaoFesta;
+  csrf: string;
   aoPublicar: () => void;
 }
 
@@ -45,7 +47,7 @@ function FormPublicacao({ edicao, aoPublicar, csrf }: Props) {
       dados.append("fotografias", ficheiro);
     }
     setAEnviar(true);
-    enviar("/api/comunidade/publicacoes/" + edicao.id + "/", {
+    enviar(comunidade.publicacoes(edicao.id), {
       method: "POST",
       headers: { "X-CSRFToken": csrf },
       body: dados,
@@ -76,7 +78,13 @@ function FormPublicacao({ edicao, aoPublicar, csrf }: Props) {
     <form className="opcoes form-publicacao" onSubmit={publicar}>
       <label>
         O que queres contar sobre a festa?
-        <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={3} maxLength={MAX_TEXTO} required />
+        <textarea
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          rows={3}
+          maxLength={MAX_TEXTO}
+          required
+        />
       </label>
       <Fotografias name="fotografias" multiple titulo="Até 6 fotografias de 5 MB cada (opcional)" />
       <Botao type="submit" variante="principal" disabled={aEnviar || !texto.trim()}>

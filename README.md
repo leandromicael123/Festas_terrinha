@@ -88,3 +88,15 @@ Os testes TypeScript iniciam Vite na porta 15173 e Django na 18000 com SQLite em
 - [Docker](DOCKER.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Orientações para Codex](AGENTS.md) e [Claude](.claude/rules/projeto.md)
+
+## Qualidade do código
+
+Em `backend/`, com o ambiente virtual ativo, instalar as dependências de desenvolvimento
+com `python -m pip install -r requirements-dev.txt`. Executar `ruff check`,
+`python manage.py makemigrations --check --dry-run` e `python manage.py test`.
+
+Em `frontend/`, executar `npm ci`, `npm run lint`, `npm run format:check`,
+`npm run build` e `npm test`. Para aplicar a formatação, usar `npm run format`.
+
+Consultar a [arquitetura e a migração de rotas](docs/arquitetura.md) antes
+de alterar clientes que usam favoritos ou avaliações.

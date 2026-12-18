@@ -29,7 +29,11 @@ function CartaoPublicacao({ publicacao, children }: Props) {
       {publicacao.fotos.length > 0 && (
         <div className="cartao-publicacao-fotos">
           {publicacao.fotos.map((foto, i) => (
-            <Imagem key={foto} src={foto} alt={"Fotografia " + (i+1) + " de " + publicacao.autor} />
+            <Imagem
+              key={foto}
+              src={foto}
+              alt={"Fotografia " + (i + 1) + " de " + publicacao.autor}
+            />
           ))}
         </div>
       )}

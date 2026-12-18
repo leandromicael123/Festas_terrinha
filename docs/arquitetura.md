@@ -5,7 +5,7 @@ React e TypeScript apresentam os dados da API Django REST Framework. Há um úni
 | App | Modelos | Utilização |
 |---|---|---|
 | `contas` | PerfilUtilizador, Interesse e o User do Django | Identidade, nome público, preferências, validação do organizador e sessão. |
-| `catalogo` | Festa, EdicaoFesta, ItemCartaz, MediaEdicao, ConsultasDiarias | Datas, recinto, coordenadas, aprovação, cartaz, multimédia oficial e contagem diária de consultas. |
+| `catalogo` | Festa, EdicaoFesta, ItemCartaz, MediaEdicao, ConsultasDiarias, AtividadeEdicao, PaginaOrganizador | Datas, recinto, coordenadas, aprovação, cartaz, multimédia oficial e contagem diária de consultas. |
 | `comunidade` | Avaliacao, Post, MediaPost, ComentarioPost, LikePost, Favorito, Denuncia | Atividade dos participantes associada a uma conta e a uma edição. |
 
 O organizador de uma edição é uma chave estrangeira para User. Avaliacao, Post e Favorito referenciam User e EdicaoFesta diretamente na mesma base. O perfil tem a relação 1:1 com User e uma relação N:M com Interesse. A divisão em apps permite trabalhar nas várias funcionalidades e aplicar todas as migrações com um único comando.
@@ -14,17 +14,41 @@ O organizador de uma edição é uma chave estrangeira para User. Avaliacao, Pos
 
 A página [Visão geral](../backend/templates/admin/painel.html) usa [GestaoSite](../backend/config/admin_site.py) e as permissões de consulta de cada modelo. A agenda, a moderação e os gráficos são calculados pelo [painel](../backend/catalogo/painel.py). A série de 7 ou 30 dias conta pedidos GET de fichas disponíveis. Inclui visitas repetidas e acessos de testes locais. Exclui acessos da equipa autenticada. O registo de estatísticas contém apenas o dia e a contagem.
 
+## Componentes React
+
+O ponto de entrada monta um único [ContaProvider](../frontend/src/contexts/ContaContext.tsx).
+Os componentes com acesso à conta chamam `useConta()`. A pesquisa, as fichas
+e a área do organizador partilham a sessão. O estado dos favoritos só muda
+depois de o servidor ou o armazenamento local confirmar a alteração.
+
+- [App](../frontend/src/App.tsx) escolhe a página e gere os diálogos comuns.
+- [useNavegacao](../frontend/src/hooks/useNavegacao.ts) sincroniza a pesquisa e o histórico do navegador.
+- [usePesquisa](../frontend/src/hooks/usePesquisa.ts) coordena catálogo, sugestões e proximidade.
+- [useSessao](../frontend/src/hooks/useSessao.ts) trata da autenticação e sincroniza [os favoritos](../frontend/src/hooks/useFavoritos.ts).
+- [Tipos](../frontend/src/types/index.ts) descrevem os dados trocados entre a interface e a API.
+
+## Migração de clientes
+
+Os quatro endereços antigos de comunidade foram removidos. Os clientes externos devem atualizar as chamadas antes de instalar esta versão.
+
+| Endereço anterior em `/api/comunidade/` | Endereço atual |
+|---|---|
+| `favoritos/` | `/api/contas/favoritos/` com `?detalhes=1` para a leitura detalhada |
+| `favoritos/{edicao}/` | `/api/contas/favoritos/{edicao}/` |
+| `avaliacoes/{edicao}/` | `/api/catalogo/edicoes/{edicao}/avaliacoes/` |
+| `avaliacao/{avaliacao}/resposta/` | `/api/avaliacoes/{avaliacao}/resposta/` |
+
 ## Interface e API integradas
 
-A sessão usa o cookie do Django e o token CSRF devolvido por `/api/contas/sessao/`. Os formulários de fotografias enviam `FormData`. Todos os pedidos React passam por [api.ts](../frontend/src/api.ts). O servidor determina a autoria por `request.user`.
+A sessão usa o cookie do Django e o token CSRF devolvido por `/api/contas/sessao/`. Os formulários de fotografias enviam `FormData`. O [cliente Axios](../frontend/src/services/http.ts) envia os cookies de sessão e permite cancelar pedidos anteriores. Os formulários distinguem respostas de validação de falhas de rede. O servidor determina a autoria por `request.user`.
 
 | Área | Comportamento |
 |---|---|
-| Pesquisa | A [lista, o mapa e o calendário](../frontend/src/main.tsx) usam os mesmos parâmetros. A lista tem páginas de 12 edições. As outras vistas percorrem as páginas para apresentar o conjunto completo. O histórico do navegador guarda a vista e o dia escolhido. |
+| Pesquisa | A [lista, o mapa e o calendário](../frontend/src/pages/Pesquisa.tsx) usam os mesmos parâmetros. A lista tem páginas de 12 edições. As outras vistas percorrem as páginas para apresentar o conjunto completo. O histórico do navegador guarda a vista e o dia escolhido. |
 | Perfil | No menu da conta, «Editar perfil e interesses» permite alterar o nome público, a fotografia, a biografia, o concelho e os interesses. O servidor ignora alterações a privilégios. A preferência de localização atualiza a pesquisa. |
-| Favoritos | A pesquisa autenticada usa `favoritos=1` e filtra pelo utilizador da sessão. O navegador guarda separadamente os favoritos de visitantes. As rotas de contas e comunidade partilham a implementação em `comunidade/interacoes.py` e o mesmo par único de utilizador e edição. |
+| Favoritos | A pesquisa autenticada usa `favoritos=1` e filtra pelo utilizador da sessão. O navegador guarda separadamente os favoritos de visitantes. A rota `/api/contas/favoritos/` devolve identificadores. Acrescentar `?detalhes=1` para obter os objetos completos. A combinação de utilizador e edição é única. |
 | Publicações | Na ficha, «Partilhar experiência» envia texto e até seis fotografias de 5 MB cada. A ficha inclui contagem de gostos, estado da conta, autor, fotografias e comentários visíveis. O autor pode apagar o seu comentário. |
-| Avaliações | A ficha usa PUT para criar ou atualizar. A rota de comunidade também aceita POST para criação única. Ambas usam a mesma validação, moderação e paginação. O organizador validado responde às avaliações da sua própria edição e não a pode avaliar. |
+| Avaliações | A ficha usa PUT para criar ou atualizar. A mesma rota aceita POST para criação única. O organizador validado responde às avaliações da sua própria edição e não a pode avaliar. |
 | Programa | Na área do organizador, «Cartaz e multimédia» edita as atuações e permite juntar ou retirar fotografias e vídeos. A organização pode preparar o programa antes de a edição ser aprovada. Nas edições já aprovadas as alterações de programa são públicas de imediato. As alterações aos dados da edição exigem nova aprovação. |
 
 A [pesquisa de 2026](pesquisa.md) apresenta edições aprovadas. As fotografias de organização ficam na galeria e os vídeos abrem por ligação externa. Os exemplos de avaliação estão identificados e deixam de contar quando existem opiniões reais visíveis.

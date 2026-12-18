@@ -1,3 +1,4 @@
+import { organizacao } from "../services/organizacao";
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { EdicaoFesta } from "../api";
@@ -8,7 +9,8 @@ import type { ItemCartaz } from "./tipos";
 import "./cartaz.css";
 
 interface Props {
-  edicao: EdicaoFesta; csrf: string;
+  edicao: EdicaoFesta;
+  csrf: string;
   // avisa a página de que o cartaz mudou
   aoAlterar?: () => void;
 }
@@ -42,7 +44,7 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
     // se a edição mudar antes de a resposta chegar, essa resposta já não interessa
     let ativo = true;
     setErro(false);
-    pedido<ItemCartaz[]>("/api/catalogo/cartaz/" + edicao.id + "/")
+    pedido<ItemCartaz[]>(organizacao.cartaz(edicao.id))
       .then((dados: ItemCartaz[]) => {
         if (ativo) {
           setItens(dados);
@@ -71,7 +73,7 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
     setCampos({ ...campos, [evento.target.name]: evento.target.value });
   };
 
-  const depoisDeGravar = (resposta: Response) => {
+  const depoisDeGravar = (resposta: { status: number }) => {
     setAEnviar(false);
     if (resposta.status === 201 || resposta.status === 204) {
       setCampos(VAZIO);
@@ -80,7 +82,9 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
       setVersao((anterior) => anterior + 1);
       if (aoAlterar) aoAlterar();
     } else if (resposta.status === 400) {
-      setMensagem("Não foi possível guardar. A atuação precisa de atividade e de uma data e hora dentro dos dias da edição.");
+      setMensagem(
+        "Não foi possível guardar. A atuação precisa de atividade e de uma data e hora dentro dos dias da edição.",
+      );
     } else if (resposta.status === 403) {
       setMensagem("Só o organizador validado desta edição pode alterar o cartaz.");
     } else {
@@ -96,10 +100,10 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
   const guardar = (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
     // nova atuação: POST na lista da edição; alteração: PUT na própria atuação
-    let endereco = "/api/catalogo/cartaz/" + edicao.id + "/";
+    let endereco = organizacao.cartaz(edicao.id);
     let metodo = "POST";
     if (emAlteracao !== null) {
-      endereco = "/api/catalogo/itemcartaz/" + emAlteracao + "/";
+      endereco = organizacao.atuacao(emAlteracao);
       metodo = "PUT";
     }
     setAEnviar(true);
@@ -130,7 +134,7 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
       return;
     }
     setAEnviar(true);
-    enviarPedido("/api/catalogo/itemcartaz/" + item.id + "/", {
+    enviarPedido(organizacao.atuacao(item.id), {
       method: "DELETE",
       headers: { "X-CSRFToken": csrf },
     })
@@ -149,30 +153,59 @@ function EditorCartaz({ edicao, aoAlterar, csrf }: Props) {
       {pronto && itens.length === 0 && <p>O cartaz ainda não tem atuações.</p>}
       {pronto && itens.length > 0 && (
         <ul className="atuacoes">
-          {itens.map(item => <li key={item.id}>
-            <div><time>{horario(item)}</time>
-              <strong>{item.atividade}</strong> {item.artista}</div>
-            <Botao variante="texto" onClick={() => alterar(item)} disabled={aEnviar}>Alterar</Botao>
-            <Botao variante="texto" onClick={() => apagar(item)} disabled={aEnviar}>Apagar</Botao>
-          </li>)}
+          {itens.map((item) => (
+            <li key={item.id}>
+              <div>
+                <time>{horario(item)}</time>
+                <strong>{item.atividade}</strong> {item.artista}
+              </div>
+              <Botao variante="texto" onClick={() => alterar(item)} disabled={aEnviar}>
+                Alterar
+              </Botao>
+              <Botao variante="texto" onClick={() => apagar(item)} disabled={aEnviar}>
+                Apagar
+              </Botao>
+            </li>
+          ))}
         </ul>
       )}
       <form className="opcoes" onSubmit={guardar}>
         <label>
           Atividade
-          <input name="atividade" value={campos.atividade} onChange={mudarCampo} maxLength={180} required />
+          <input
+            name="atividade"
+            value={campos.atividade}
+            onChange={mudarCampo}
+            maxLength={180}
+            required
+          />
         </label>
         <label>
           Artista (opcional)
           <input name="artista" value={campos.artista} onChange={mudarCampo} maxLength={160} />
         </label>
         <div className="hora-lisboa">
-          <DataCivil nome="Data da atuação" valor={campos.inicio.split("T")[0]}
-            ano={String(edicao.ano)} min={edicao.data_inicio} max={edicao.data_fim} required
-            mudar={data => setCampos({...campos, inicio: data+"T"+campos.inicio.split("T")[1]})} />
-          <label>Hora de início
-            <input type="time" required value={campos.inicio.split("T")[1]}
-              onChange={e => setCampos({...campos, inicio:campos.inicio.split("T")[0]+"T"+e.target.value})} />
+          <DataCivil
+            nome="Data da atuação"
+            valor={campos.inicio.split("T")[0]}
+            ano={String(edicao.ano)}
+            min={edicao.data_inicio}
+            max={edicao.data_fim}
+            required
+            mudar={(data) =>
+              setCampos({ ...campos, inicio: data + "T" + campos.inicio.split("T")[1] })
+            }
+          />
+          <label>
+            Hora de início
+            <input
+              type="time"
+              required
+              value={campos.inicio.split("T")[1]}
+              onChange={(e) =>
+                setCampos({ ...campos, inicio: campos.inicio.split("T")[0] + "T" + e.target.value })
+              }
+            />
           </label>
         </div>
         <Botao variante="principal" type="submit" disabled={aEnviar}>

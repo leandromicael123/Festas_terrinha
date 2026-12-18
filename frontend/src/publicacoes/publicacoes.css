@@ -1,34 +1,133 @@
-.publicacoes, .perfil {overflow-wrap:anywhere; line-height:1.5}
-.publicacoes .linha-nota {gap:10px; margin:0 0 16px}
-.publicacoes .botao-contorno {font-weight:650; font-size:16px; color:var(--verde)}
-.form-publicacao {grid-template-columns:minmax(0,1fr); gap:12px; margin:14px 0}
-.form-publicacao button {justify-self:start}
-.form-publicacao textarea {margin-top:6px}
-.cartao-publicacao {padding:18px 0; border-top:1px solid var(--linha)}
-.cartao-publicacao-topo {display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline}
-.cartao-publicacao-topo time, .atributos {font-size:14px; color:var(--texto)}
-.cartao-publicacao p {white-space:pre-line; margin:6px 0}
-.cartao-publicacao-fotos, .interacoes, .videos {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
-.interacoes {gap:0 20px}
-.interacoes button {font-size:15px; font-weight:600; color:var(--verde)}
-.interacoes [aria-pressed=true] {color:var(--vermelho)}
-.interacoes .denunciar {margin:0 0 0 auto; color:var(--texto)}
-.resposta-post {padding:12px 0 0 20px; border-top:1px solid var(--linha)}
-.resposta-post button {font-size:14px}
-.videos h2 {width:100%}
-.videos a {min-height:44px; display:flex; gap:6px; align-items:center}
-.miniatura {display:block; margin:8px 0}
-.miniatura img {display:block; width:100px; height:84px; border-radius:6px; object-fit:cover}
-.perfil .miniatura img {width:76px; height:76px; border-radius:50%}
-.opiniao-form fieldset.etiquetas label {
-  display:inline-flex; align-items:center; gap:6px; width:auto; color:var(--tinta);
-  font-size:15px; margin-right:16px; min-height:44px;
+.publicacoes,
+.perfil {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
-.etiquetas input {width:20px; height:20px; accent-color:var(--verde)}
-.opiniao-form .ficheiros {margin-bottom:14px}
-.opinioes .opiniao-form .acoes {gap:8px; flex-wrap:wrap}
-@media(max-width:430px) {
-  .interacoes {gap:0 12px}
-  .interacoes button {font-size:14px}
-  .cartao-publicacao-fotos img {width:82px; height:72px}
+.publicacoes .linha-nota {
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.publicacoes .botao-contorno {
+  font-weight: 650;
+  font-size: 16px;
+  color: var(--verde);
+}
+.form-publicacao {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+.form-publicacao button {
+  justify-self: start;
+}
+.form-publicacao textarea {
+  margin-top: 6px;
+}
+.cartao-publicacao {
+  padding: 18px 0;
+  border-top: 1px solid var(--linha);
+}
+.cartao-publicacao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+.cartao-publicacao-topo time,
+.atributos {
+  font-size: 14px;
+  color: var(--texto);
+}
+.cartao-publicacao p {
+  white-space: pre-line;
+  margin: 6px 0;
+}
+.cartao-publicacao-fotos,
+.interacoes,
+.videos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.interacoes {
+  gap: 0 20px;
+}
+.interacoes button {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--verde);
+}
+.interacoes [aria-pressed="true"] {
+  color: var(--vermelho);
+}
+.interacoes .denunciar {
+  margin: 0 0 0 auto;
+  color: var(--texto);
+}
+.resposta-post {
+  padding: 12px 0 0 20px;
+  border-top: 1px solid var(--linha);
+}
+.resposta-post button {
+  font-size: 14px;
+}
+.videos h2 {
+  width: 100%;
+}
+.videos a {
+  min-height: 44px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.miniatura {
+  display: block;
+  margin: 8px 0;
+}
+.miniatura img {
+  display: block;
+  width: 100px;
+  height: 84px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.perfil .miniatura img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+}
+.opiniao-form fieldset.etiquetas label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  color: var(--tinta);
+  font-size: 15px;
+  margin-right: 16px;
+  min-height: 44px;
+}
+.etiquetas input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--verde);
+}
+.opiniao-form .ficheiros {
+  margin-bottom: 14px;
+}
+.opinioes .opiniao-form .acoes {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 430px) {
+  .interacoes {
+    gap: 0 12px;
+  }
+  .interacoes button {
+    font-size: 14px;
+  }
+  .cartao-publicacao-fotos img {
+    width: 82px;
+    height: 72px;
+  }
 }

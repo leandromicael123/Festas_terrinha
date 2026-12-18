@@ -1,29 +1,99 @@
-dialog.programa {width:min(100%,680px); overflow-wrap:anywhere}
-.programa .topo h2 {font-size:clamp(21px,3vw,27px); color:var(--folha)}
-.programa section {margin-top:20px; border-top:1px solid var(--linha); padding:20px 0 0}
-.programa section h2 {font-size:21px; margin-bottom:12px}
-.programa form {gap:12px; margin-top:14px; grid-template-columns: minmax(0,1fr)}
-.programa .principal {justify-self:start; margin:0}
-.atuacoes {list-style:none; padding:0}
-.atuacoes li, .editor-multimedia-lista > div {
-  padding:10px 0; border-bottom:1px solid var(--linha);
-  display:flex; gap:16px; align-items:center;
+dialog.programa {
+  width: min(100%, 680px);
+  overflow-wrap: anywhere;
 }
-.atuacoes div, .editor-multimedia-lista span {margin-right:auto; overflow-wrap:anywhere}
-.atuacoes time {display:block; font-size:15px; color:var(--vermelho); font-weight:700}
-.editor-multimedia-lista img {width:105px; height:76px; object-fit:cover; border-radius:6px}
-.opcoes > *, .opcoes label {min-width:0}
-.opcoes textarea {padding:8px; border:1px solid #939d97; border-radius:5px; resize:vertical; font-weight:400}
-@media(min-width:580px) {
-  .editor-cartaz .opcoes {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .editor-cartaz .opcoes > :nth-child(n+3) {grid-column:1/-1}
-  .editor-multimedia .opcoes {grid-template-columns:minmax(0,1fr) auto; align-items:end}
-  .editor-multimedia .opcoes p {grid-column:1/-1}
+.programa .topo h2 {
+  font-size: clamp(21px, 3vw, 27px);
+  color: var(--folha);
 }
-@media(max-width:440px) {
-  .atuacoes li {flex-wrap:wrap; gap:0 20px}
-  .atuacoes div {flex-basis:100%}
+.programa section {
+  margin-top: 20px;
+  border-top: 1px solid var(--linha);
+  padding: 20px 0 0;
+}
+.programa section h2 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.programa form {
+  gap: 12px;
+  margin-top: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.programa .principal {
+  justify-self: start;
+  margin: 0;
+}
+.atuacoes {
+  list-style: none;
+  padding: 0;
+}
+.atuacoes li,
+.editor-multimedia-lista > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.atuacoes div,
+.editor-multimedia-lista span {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.atuacoes time {
+  display: block;
+  font-size: 15px;
+  color: var(--vermelho);
+  font-weight: 700;
+}
+.editor-multimedia-lista img {
+  width: 105px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.opcoes > *,
+.opcoes label {
+  min-width: 0;
+}
+.opcoes textarea {
+  padding: 8px;
+  border: 1px solid #939d97;
+  border-radius: 5px;
+  resize: vertical;
+  font-weight: 400;
+}
+@media (min-width: 580px) {
+  .editor-cartaz .opcoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editor-cartaz .opcoes > :nth-child(n + 3) {
+    grid-column: 1/-1;
+  }
+  .editor-multimedia .opcoes {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .editor-multimedia .opcoes p {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 440px) {
+  .atuacoes li {
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .atuacoes div {
+    flex-basis: 100%;
+  }
 }
 
-.hora-lisboa {display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:12px}
-.hora-lisboa .data-civil span {font-weight:400}
+.hora-lisboa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.hora-lisboa .data-civil span {
+  font-weight: 400;
+}

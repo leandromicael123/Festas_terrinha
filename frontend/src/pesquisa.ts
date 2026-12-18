@@ -1,10 +1,23 @@
 export const categorias = ["Romarias", "Festas populares", "Feiras", "Gastronomia", "Festivais"];
 export const ordens = {
-  destaques: "Destaques", data: "Por data", nome: "Nome de A a Z", preco: "Menor preço"
+  destaques: "Destaques",
+  data: "Por data",
+  nome: "Nome de A a Z",
+  preco: "Menor preço",
 };
 export const inicial = {
-  q: "", ano:"", nota:"", concelho:"", categoria: "", inicio: "", fim: "", distrito: "", entrada: "",
-  ordem: "data", favoritos: "", pagina: "1",
+  q: "",
+  ano: "",
+  nota: "",
+  concelho: "",
+  categoria: "",
+  inicio: "",
+  fim: "",
+  distrito: "",
+  entrada: "",
+  ordem: "data",
+  favoritos: "",
+  pagina: "1",
 };
 export type Filtros = typeof inicial;
 export const favoritosIniciais: Filtros = { ...inicial, favoritos: "1", ano: "" };
@@ -54,6 +67,7 @@ export function datas(inicio: string, fim: string) {
 
 export function preco(valor: string | null) {
   if (valor === null) return "Consultar preços no programa";
-  return Number(valor) === 0 ? "Entrada livre" :
-    "A partir de " + Number(valor).toLocaleString("pt-PT") + " €";
+  return Number(valor) === 0
+    ? "Entrada livre"
+    : "A partir de " + Number(valor).toLocaleString("pt-PT") + " €";
 }

@@ -7,7 +7,9 @@ import { datas } from "../pesquisa";
 import "./mapa.css";
 
 interface Props {
-  edicoes: Festa[]; inicio: string; fim: string;
+  edicoes: Festa[];
+  inicio: string;
+  fim: string;
   aoAbrir: (edicao: Festa) => void;
 }
 
@@ -47,12 +49,12 @@ function diaDeAbertura(edicoes: Festa[]): string {
 
 // Calendário das edições (página P1): cada edição aparece em todos os dias entre o início e o fim
 function CalendarioEdicoes({ edicoes, aoAbrir, inicio, fim }: Props) {
-  const primeira = edicoes.map(e => e.data_inicio).sort()[0];
+  const primeira = edicoes.map((e) => e.data_inicio).sort()[0];
   const proposta = inicio ? (primeira > inicio ? primeira : inicio) : diaDeAbertura(edicoes);
   const abertura = fim && proposta > fim ? fim : proposta;
   const [dia, marcar] = useState<string>(() => history.state?.dia ?? abertura);
-  function selecionar(valor:string) {
-    history.replaceState({...history.state,dia:valor}, "");
+  function selecionar(valor: string) {
+    history.replaceState({ ...history.state, dia: valor }, "");
     marcar(valor);
   }
   const [ano, mes] = dia.split("-").map(Number);
@@ -63,40 +65,67 @@ function CalendarioEdicoes({ edicoes, aoAbrir, inicio, fim }: Props) {
   const mesAtual = new Date(ano, mes - 1, 1);
   const vazias = (mesAtual.getDay() + 6) % 7;
   const dias = new Date(ano, mes, 0).getDate();
-  const doDia = (data: string) => edicoes.filter(e =>
-    (!inicio || data >= inicio) && (!fim || data <= fim) &&
-    e.data_inicio <= data && data <= e.data_fim
-  );
+  const doDia = (data: string) =>
+    edicoes.filter(
+      (e) =>
+        (!inicio || data >= inicio) &&
+        (!fim || data <= fim) &&
+        e.data_inicio <= data &&
+        data <= e.data_fim,
+    );
   const selecionadas = doDia(dia);
-  return <section className="agenda" aria-label="Calendário de festas">
-    <div>
-      <div className="mes">
-        <Botao variante="icone" onClick={() => mudarMes(-1)} aria-label="Mês anterior"><ChevronLeft /></Botao>
-        <h2 aria-live="polite">{formatoMes.format(mesAtual)}</h2>
-        <Botao variante="icone" onClick={() => mudarMes(1)} aria-label="Mês seguinte"><ChevronRight /></Botao>
+  return (
+    <section className="agenda" aria-label="Calendário de festas">
+      <div>
+        <div className="mes">
+          <Botao variante="icone" onClick={() => mudarMes(-1)} aria-label="Mês anterior">
+            <ChevronLeft />
+          </Botao>
+          <h2 aria-live="polite">{formatoMes.format(mesAtual)}</h2>
+          <Botao variante="icone" onClick={() => mudarMes(1)} aria-label="Mês seguinte">
+            <ChevronRight />
+          </Botao>
+        </div>
+        <div className="dias">
+          {DIAS_DA_SEMANA.map((nome) => (
+            <span key={nome}>{nome}</span>
+          ))}
+          {Array.from({ length: dias }, (_, i) => {
+            const data = textoDoDia(ano, mes - 1, i + 1);
+            const n = doDia(data).length;
+            return (
+              <Botao
+                key={data}
+                style={i ? undefined : { gridColumn: vazias + 1 }}
+                aria-label={datas(data, data) + ", " + n + (n === 1 ? " festa" : " festas")}
+                aria-pressed={dia === data}
+                data-festas={n > 0}
+                onClick={() => selecionar(data)}
+              >
+                {i + 1}
+              </Botao>
+            );
+          })}
+        </div>
       </div>
-      <div className="dias">
-        {DIAS_DA_SEMANA.map(nome => <span key={nome}>{nome}</span>)}
-        {Array.from({ length: dias }, (_, i) => {
-          const data = textoDoDia(ano, mes - 1, i + 1);
-          const n = doDia(data).length;
-          return <Botao key={data} style={i ? undefined : {gridColumn: vazias + 1}}
-            aria-label={datas(data,data) + ", " + n + (n === 1 ? " festa" : " festas")}
-            aria-pressed={dia === data} data-festas={n > 0} onClick={() => selecionar(data)}>
-            {i + 1}
-          </Botao>;
-        })}
+      <div className="agenda-lista" aria-live="polite">
+        <h2>
+          {new Date(dia + "T12:00").toLocaleDateString("pt-PT", { day: "numeric", month: "long" })}
+        </h2>
+        {!selecionadas.length && <p>Sem festas neste dia. Escolhe uma data assinalada.</p>}
+        {selecionadas.map((e) => (
+          <Botao key={e.id} onClick={() => aoAbrir(e)}>
+            <Foto festa={e} uso="calendario" />
+            <span>
+              <time>{datas(e.data_inicio, e.data_fim)}</time>
+              <strong>{e.nome_festa}</strong>
+              {e.localidade}
+            </span>
+          </Botao>
+        ))}
       </div>
-    </div>
-    <div className="agenda-lista" aria-live="polite">
-      <h2>{new Date(dia + "T12:00").toLocaleDateString("pt-PT",{day:"numeric", month:"long"})}</h2>
-      {!selecionadas.length && <p>Sem festas neste dia. Escolhe uma data assinalada.</p>}
-      {selecionadas.map(e => <Botao key={e.id} onClick={() => aoAbrir(e)}>
-        <Foto festa={e} uso="calendario"/><span><time>{datas(e.data_inicio,e.data_fim)}</time>
-        <strong>{e.nome_festa}</strong>{e.localidade}</span>
-      </Botao>)}
-    </div>
-  </section>;
+    </section>
+  );
 }
 
 export default CalendarioEdicoes;

@@ -1,0 +1,458 @@
+.edicao.largura,
+.gestao.largura {
+  max-width: 1330px;
+  margin: 14px auto 60px;
+}
+.caminho,
+.resumo,
+.resumo > div,
+.resumo > span,
+.edicao aside div,
+.linha-nota,
+.edicao aside a,
+.galeria button span,
+.atalhos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.caminho {
+  font-size: 15px;
+  color: var(--texto);
+  flex-wrap: wrap;
+  row-gap: 0;
+  margin-bottom: 12px;
+}
+.caminho a {
+  padding-left: 14px;
+  border-left: 1px solid var(--risco);
+}
+.caminho select {
+  min-height: 44px;
+  font-weight: 650;
+}
+.voltar {
+  font-weight: 600;
+  color: var(--verde);
+}
+.edicao h1,
+.gestao h1 {
+  font-size: clamp(40px, 4.1vw, 64px);
+  overflow-wrap: anywhere;
+}
+.resumo {
+  font-size: 17px;
+  margin: 6px 0 16px;
+  gap: 26px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.resumo > span {
+  gap: 5px;
+}
+.resumo > div {
+  margin-left: auto;
+  gap: 22px;
+}
+.resumo .principal,
+.resumo button {
+  color: var(--verde);
+  background: white;
+  font-weight: 650;
+  padding: 0;
+}
+.resumo button:hover,
+.voltar:hover,
+.denunciar:hover {
+  text-decoration: underline;
+}
+.resumo button svg {
+  width: 20px;
+  height: 20px;
+}
+.resumo a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.conteudo-edicao {
+  display: grid;
+  grid-template-columns: minmax(0, 2.45fr) minmax(310px, 1fr);
+  gap: 26px 32px;
+}
+.apresentacao > p {
+  line-height: 1.55;
+  margin-top: 16px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  overflow-wrap: anywhere;
+}
+.galeria {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  border-radius: 9px;
+  overflow: hidden;
+  gap: 6px;
+  aspect-ratio: 2.1;
+}
+.galeria > button {
+  position: relative;
+  min-height: 0;
+}
+.galeria > button:focus-visible {
+  outline-offset: -4px;
+}
+.galeria > button:first-child,
+.galeria[data-fotos="2"] > button {
+  grid-row: span 2;
+}
+.galeria[data-fotos="1"] {
+  grid-template-columns: 1fr;
+}
+.galeria > button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.galeria button span {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: white;
+  padding: 9px 12px;
+  gap: 7px;
+  font-weight: 650;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.ampliada {
+  width: min(94%, 900px);
+}
+.ampliada img {
+  width: 100%;
+  max-height: 62dvh;
+  object-fit: contain;
+}
+.ampliada .acoes button {
+  width: 44px;
+}
+.edicao aside {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+  border: 1px solid var(--risco);
+  border-radius: 9px;
+  padding: 24px;
+  display: grid;
+  gap: 22px;
+  line-height: 1.4;
+  color: var(--texto);
+}
+.edicao aside div {
+  align-items: flex-start;
+}
+.edicao aside b {
+  display: block;
+  font-size: 18px;
+  color: var(--folha);
+  overflow-wrap: anywhere;
+}
+.edicao aside a {
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.edicao aside .principal {
+  text-decoration: none;
+}
+.edicao aside .fonte {
+  margin: -14px auto -10px;
+}
+.comunidade {
+  min-width: 0;
+}
+.comunidade section {
+  padding-block: 22px;
+  border-top: 1px solid var(--risco);
+  scroll-margin-top: 12px;
+}
+.comunidade section > p {
+  line-height: 1.5;
+}
+.comunidade h2 {
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 800;
+}
+.linha-nota {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.comentarios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.opinioes article {
+  padding: 18px 18px 0;
+  border: 1px solid #cdd4ce;
+  border-radius: 8px;
+}
+.opinioes article > div {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.opinioes article p {
+  margin-block: 10px;
+  line-height: 1.5;
+}
+.opinioes dl {
+  margin: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  color: var(--texto);
+  font-size: 14px;
+}
+.opinioes dl div {
+  gap: 4px;
+}
+.opinioes dd {
+  margin: 0;
+  font-weight: 650;
+}
+.comunidade blockquote {
+  margin: 14px 0 0;
+  border-left: 2px solid var(--verde);
+  padding-left: 12px;
+}
+.denunciar {
+  color: var(--texto);
+  font-size: 14px;
+  margin-right: 12px;
+}
+.opiniao-form fieldset.parciais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+.opiniao-form fieldset.parciais label {
+  display: grid;
+  justify-items: start;
+  width: auto;
+  height: auto;
+  color: var(--texto);
+  font-size: 15px;
+}
+.parciais select,
+.atalhos select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--risco);
+  border-radius: 5px;
+  padding: 6px;
+}
+.parciais legend {
+  margin-bottom: 8px;
+}
+.opiniao-form legend {
+  font-weight: 700;
+}
+.atalhos {
+  margin-bottom: 6px;
+}
+.opcoes .atalhos select {
+  width: auto;
+  max-width: 100%;
+  margin-top: 0;
+}
+.acesso-organizador {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  line-height: 1.5;
+}
+.gestao .acesso-organizador {
+  margin-top: 18px;
+}
+.gestao article,
+.topo h2 {
+  overflow-wrap: anywhere;
+}
+.opcoes .radio input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.opcoes textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+}
+.gestao .principal {
+  margin-block: 18px;
+}
+.programa-festa ul {
+  padding: 0;
+  list-style: none;
+  margin-block: 10px 0;
+}
+.programa-festa li {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 16px;
+  padding-block: 10px;
+}
+.programa-festa li + li {
+  border-top: 1px solid var(--linha);
+}
+.programa-festa time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--verde);
+}
+.programa-festa small,
+.programa-festa b {
+  display: block;
+}
+.programa-festa small,
+.fontes-cartaz {
+  font-size: 14px;
+  color: var(--texto);
+}
+.programa-festa .limpar {
+  color: var(--verde);
+}
+.fontes-cartaz {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+.fontes-cartaz a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+@media (max-width: 1000px) {
+  .conteudo-edicao {
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .edicao aside {
+    padding: 16px;
+    gap: 16px;
+  }
+  .galeria {
+    aspect-ratio: 1.65;
+  }
+  .comentarios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .conteudo-edicao {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .edicao aside {
+    position: static;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    padding: 16px 0 0;
+    gap: 14px;
+  }
+  .edicao aside div {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .edicao aside div svg {
+    width: 19px;
+  }
+  .edicao aside b {
+    font-size: 16px;
+  }
+  .edicao aside .fonte {
+    margin: 0;
+  }
+  .resumo {
+    font-size: 15px;
+    gap: 0 16px;
+    margin: 0 0 6px;
+  }
+  .resumo > div {
+    margin-left: 0;
+  }
+  .caminho {
+    margin-bottom: 4px;
+  }
+  .edicao.largura {
+    margin-top: 6px;
+  }
+  .comunidade section {
+    padding-block: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .galeria {
+    aspect-ratio: 1.48;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+  .galeria > button:not(:first-child) {
+    display: none;
+  }
+  .ampliada {
+    width: 100%;
+  }
+  .caminho a {
+    display: none;
+  }
+  .caminho {
+    justify-content: space-between;
+  }
+  .resumo > div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .resumo > span {
+    flex-wrap: wrap;
+  }
+  .edicao aside {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .edicao aside .fonte {
+    margin-top: -6px;
+  }
+  .edicao aside p b {
+    display: inline;
+  }
+  .edicao aside p b::after {
+    content: " · ";
+    color: var(--texto);
+    font-weight: 400;
+  }
+  .edicao aside div {
+    align-items: baseline;
+  }
+  .edicao aside div svg {
+    align-self: flex-start;
+  }
+  .opinioes article {
+    padding: 14px 14px 0;
+  }
+  .opiniao-form fieldset.parciais {
+    grid-template-columns: 1fr 1fr;
+  }
+  .edicao h1 {
+    font-size: 36px;
+  }
+}

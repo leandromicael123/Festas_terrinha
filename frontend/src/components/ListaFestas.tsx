@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { pesquisar, type Festa, type Resultados } from "../api";
-import type { useConta } from "../useConta";
 import { CartaoFesta } from "./CartaoFesta";
 import { Botao } from "./ui/Botao";
 
@@ -8,12 +7,11 @@ type Props = {
   dados: Resultados;
   consulta: string;
   mostrarAno: boolean;
-  conta: ReturnType<typeof useConta>;
   abrir: (item: Festa, opinioes?: boolean) => void;
 };
 const limite = 12;
 
-export function ListaFestas({ dados, consulta, mostrarAno, conta, abrir }: Props) {
+export function ListaFestas({ dados, consulta, mostrarAno, abrir }: Props) {
   const primeira = Number(new URLSearchParams(consulta).get("pagina") || 1);
   const [extras, juntar] = useState<Festa[]>([]);
   const [pagina, avancar] = useState(primeira);
@@ -25,13 +23,16 @@ export function ListaFestas({ dados, consulta, mostrarAno, conta, abrir }: Props
   const retomar = useRef(history.state?.lista);
   const foco = useRef<number | null>(null);
   const lista = useRef<HTMLUListElement>(null);
-  const festas = [...dados.resultados, ...extras];
+  const festas = useMemo(() => [...dados.resultados, ...extras], [dados.resultados, extras]);
   const mais = !fim && pagina * limite < dados.total;
 
-  useEffect(() => () => {
-    ativo.current?.abort();
-    ativo.current = null;
-  }, []);
+  useEffect(
+    () => () => {
+      ativo.current?.abort();
+      ativo.current = null;
+    },
+    [],
+  );
 
   useLayoutEffect(() => {
     if (foco.current != null) {
@@ -45,36 +46,40 @@ export function ListaFestas({ dados, consulta, mostrarAno, conta, abrir }: Props
     }
   }, [pagina, mais]);
 
-  const carregar = useCallback(async (manual = false) => {
-    if (!mais || ativo.current) return;
-    const c = new AbortController();
-    ativo.current = c;
-    bloquear(true);
-    avisar("");
-    const params = new URLSearchParams(consulta);
-    params.set("pagina", String(pagina + 1));
-    try {
-      const proxima = await pesquisar(params.toString(), c.signal);
-      if (c.signal.aborted) return;
-      const ids = new Set(festas.map(f => f.id));
-      const novas = proxima.resultados.filter(f => {
-        if (ids.has(f.id)) return false;
-        ids.add(f.id);
-        return true;
-      });
-      if (manual && novas.length) foco.current = festas.length;
-      juntar(anteriores => [...anteriores, ...novas]);
-      avancar(pagina + 1);
-      if (proxima.resultados.length < limite || (pagina + 1) * limite >= proxima.total) terminar(true);
-    } catch {
-      if (!c.signal.aborted) avisar("Não foi possível carregar mais festas.");
-    } finally {
-      if (ativo.current === c) {
-        ativo.current = null;
-        bloquear(false);
+  const carregar = useCallback(
+    async (manual = false) => {
+      if (!mais || ativo.current) return;
+      const c = new AbortController();
+      ativo.current = c;
+      bloquear(true);
+      avisar("");
+      const params = new URLSearchParams(consulta);
+      params.set("pagina", String(pagina + 1));
+      try {
+        const proxima = await pesquisar(params.toString(), c.signal);
+        if (c.signal.aborted) return;
+        const ids = new Set(festas.map((f) => f.id));
+        const novas = proxima.resultados.filter((f) => {
+          if (ids.has(f.id)) return false;
+          ids.add(f.id);
+          return true;
+        });
+        if (manual && novas.length) foco.current = festas.length;
+        juntar((anteriores) => [...anteriores, ...novas]);
+        avancar(pagina + 1);
+        if (proxima.resultados.length < limite || (pagina + 1) * limite >= proxima.total)
+          terminar(true);
+      } catch {
+        if (!c.signal.aborted) avisar("Não foi possível carregar mais festas.");
+      } finally {
+        if (ativo.current === c) {
+          ativo.current = null;
+          bloquear(false);
+        }
       }
-    }
-  }, [consulta, pagina, mais, dados.resultados, extras]);
+    },
+    [consulta, pagina, mais, festas],
+  );
 
   useEffect(() => {
     if (!mais || ocupado || erro) return;
@@ -84,9 +89,12 @@ export function ListaFestas({ dados, consulta, mostrarAno, conta, abrir }: Props
     }
     const alvo = sentinela.current;
     if (!alvo || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entrada]) => {
-      if (entrada.isIntersecting) void carregar();
-    }, { rootMargin: "0px 0px 480px" });
+    const observer = new IntersectionObserver(
+      ([entrada]) => {
+        if (entrada.isIntersecting) void carregar();
+      },
+      { rootMargin: "0px 0px 480px" },
+    );
     observer.observe(alvo);
     return () => observer.disconnect();
   }, [carregar, mais, ocupado, erro, pagina]);
@@ -96,19 +104,31 @@ export function ListaFestas({ dados, consulta, mostrarAno, conta, abrir }: Props
     abrir(festa, notas);
   }
 
-  return <>
-    <ul className="grelha" ref={lista} aria-busy={ocupado}>
-      {festas.map(item => <CartaoFesta key={item.id} festa={item} conta={conta}
-        mostrarAno={mostrarAno} abrir={consultar} />)}
-    </ul>
-    <div className="fim-lista" ref={sentinela}>
-      <span role="status">{ocupado ? "A carregar mais festas…" :
-        mais ? festas.length + " de " + dados.total : festas.length > limite ? "Fim da lista" : ""}</span>
-      {erro && <span role="alert">{erro}</span>}
-      {mais && <Botao variante="contorno" disabled={ocupado} onClick={() => carregar(true)}>
-        {erro ? "Tentar novamente" : "Carregar mais festas"}
-      </Botao>}
-      {!mais && festas.length > limite && <a href="#resultados">Voltar ao início da lista</a>}
-    </div>
-  </>;
+  return (
+    <>
+      <ul className="grelha" ref={lista} aria-busy={ocupado}>
+        {festas.map((item) => (
+          <CartaoFesta key={item.id} festa={item} mostrarAno={mostrarAno} abrir={consultar} />
+        ))}
+      </ul>
+      <div className="fim-lista" ref={sentinela}>
+        <span role="status">
+          {ocupado
+            ? "A carregar mais festas…"
+            : mais
+              ? festas.length + " de " + dados.total
+              : festas.length > limite
+                ? "Fim da lista"
+                : ""}
+        </span>
+        {erro && <span role="alert">{erro}</span>}
+        {mais && (
+          <Botao variante="contorno" disabled={ocupado} onClick={() => carregar(true)}>
+            {erro ? "Tentar novamente" : "Carregar mais festas"}
+          </Botao>
+        )}
+        {!mais && festas.length > limite && <a href="#resultados">Voltar ao início da lista</a>}
+      </div>
+    </>
+  );
 }

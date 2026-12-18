@@ -7,14 +7,14 @@ for (const width of [390, 1440]) {
     const faixa = page.getByRole("region", { name: "Próximas festas" });
     const items = faixa.getByRole("listitem");
     await expect(items).toHaveCount(8);
-    await expect(items.nth(width > 620 ? 3 : 0)).toBeInViewport({ ratio: .99 });
+    await expect(items.nth(width > 620 ? 3 : 0)).toBeInViewport({ ratio: 0.99 });
     if (width <= 620) await expect(items.nth(1)).not.toBeInViewport();
     await faixa.getByLabel("Mais destaques").click();
     await expect(items.first()).not.toBeInViewport();
     if (width <= 620) await expect(faixa.locator(".posicao")).toHaveText("2 / 8");
     await faixa.getByLabel("Destaques anteriores").click();
-    await expect(items.first()).toBeInViewport({ ratio: .99 });
-    await items.filter({hasText: "Santo António"}).locator(".chamada").click();
+    await expect(items.first()).toBeInViewport({ ratio: 0.99 });
+    await items.filter({ hasText: "Santo António" }).locator(".chamada").click();
     await page.getByLabel("Ver avaliações").click();
     await expect(page.getByRole("article").first()).toBeVisible();
     await page.getByText("Voltar à pesquisa").click();
@@ -26,7 +26,7 @@ for (const width of [390, 1440]) {
 }
 
 test("falha e recuperação da leitura das avaliações", async ({ page }) => {
-  await page.route("**/avaliacoes/**", r => r.abort(), { times: 1 });
+  await page.route("**/avaliacoes/**", (r) => r.abort(), { times: 1 });
   await page.goto("/");
   await page.getByLabel(/Avaliações em destaque de Santo António/).click();
   const dialogo = page.locator(".opinioes");
@@ -56,7 +56,7 @@ test("só a opinião publicada fica visível até à remoção", async ({ page }
   await ficha.getByLabel("3 estrelas").check();
   await ficha.getByRole("combobox", { name: "Música" }).selectOption("4");
   await ficha.getByLabel(/Comentário/).fill("O desfile foi memorável.");
-  await page.route("**/avaliacoes/", route => route.abort(), { times: 1 });
+  await page.route("**/avaliacoes/", (route) => route.abort(), { times: 1 });
   await ficha.getByText("Publicar avaliação").click();
   await expect(ficha.getByRole("alert")).toBeVisible();
   await expect(ficha.getByLabel(/Comentário/)).toHaveValue("O desfile foi memorável.");

@@ -1,8 +1,9 @@
+import { useConta } from "../contexts/ContaContext";
 import { useState } from "react";
-import type { useConta } from "../useConta";
 import { Botao } from "./ui/Botao";
 
-export function AcessoOrganizador({ conta }: { conta: ReturnType<typeof useConta> }) {
+export function AcessoOrganizador() {
+  const conta = useConta();
   const [ocupado, bloquear] = useState(false);
   const [erro, avisar] = useState("");
   const pendente = conta.utilizador?.pendente;
@@ -19,13 +20,21 @@ export function AcessoOrganizador({ conta }: { conta: ReturnType<typeof useConta
     }
   }
 
-  return <div className="acesso-organizador">
-    <p role="status">{pendente
-      ? "A validação de organizador está pendente."
-      : "Pede a validação de organizador para criar e gerir as tuas edições."}</p>
-    {erro && <p role="alert">{erro}</p>}
-    <Botao variante="contorno" disabled={ocupado || conta.ocupado} onClick={executar}>
-      {ocupado ? "A atualizar…" : pendente ? "Verificar validação" : "Pedir acesso de organizador"}
-    </Botao>
-  </div>;
+  return (
+    <div className="acesso-organizador">
+      <p role="status">
+        {pendente
+          ? "A validação de organizador está pendente."
+          : "Pede a validação de organizador para criar e gerir as tuas edições."}
+      </p>
+      {erro && <p role="alert">{erro}</p>}
+      <Botao variante="contorno" disabled={ocupado || conta.ocupado} onClick={executar}>
+        {ocupado
+          ? "A atualizar…"
+          : pendente
+            ? "Verificar validação"
+            : "Pedir acesso de organizador"}
+      </Botao>
+    </div>
+  );
 }

@@ -18,11 +18,23 @@ Seguir o [arranque na raiz](../../README.md). O Vite encaminha /api e /media par
 | pagina | Número a partir de 1. A lista acrescenta até 12 edições ao aproximar-se do fim ou ao ativar «Carregar mais festas». Mapa e calendário pedem todas as páginas com `vista=agenda`, até 120 edições por pedido. |
 | ids | Até 100 identificadores separados por vírgula. A interface obtém os favoritos da conta ou do navegador. |
 
-A resposta inclui total, distritos e resultados. Os tipos vivem em `src/api.ts`. Uma consulta inválida devolve 400. Ao mudar os filtros, a interface cancela o pedido anterior e atualiza o histórico. O parâmetro favoritos=1 é local à página, sem expor os identificadores na barra de endereços.
+A resposta inclui total, distritos e resultados. Os tipos vivem em `src/types/index.ts`. Uma consulta inválida devolve 400. Ao mudar os filtros, a interface cancela o pedido anterior e atualiza o histórico. O parâmetro favoritos=1 é local à página, sem expor os identificadores na barra de endereços.
 
 As fichas mostram a fonte do programa e atribuição fotográfica na galeria. Os mosaicos do mapa são externos e a lista continua disponível se falharem. Os testes estão em `tests/scroll.spec.ts`, `tests/pesquisa.spec.ts`, `tests/edicao.spec.ts` e `tests/avaliacoes.spec.ts`.
 
 ## Componentes e estilos
+
+O ficheiro `src/main.tsx` carrega os estilos e monta `ContaProvider` e `App`.
+As páginas estão em `src/pages/`. Para consultar a sessão num componente
+usa `useConta()` de `src/contexts/ContaContext.tsx`. Só o fornecedor inicializa
+`useSessao()`, para evitar pedidos repetidos ao Django.
+
+Os serviços em `src/services/` agrupam o catálogo, a conta, a comunidade
+e a gestão de eventos. `http.ts` usa Axios com cookies, cancelamento e limite
+de 15 segundos. Usa `pedido<T>` para ler JSON e `enviar` quando o formulário
+precisa de distinguir os códigos HTTP. Nos pedidos de escrita envia o token
+CSRF da sessão. Para fotografias, envia `FormData` e deixa o navegador definir
+o limite entre partes do formulário.
 
 - `src/components/ui/` reúne os controlos partilhados. O componente `Botao` usa o tipo `button` por defeito. Indicar `type="submit"` para submeter um formulário. As variantes são `principal`, `texto`, `icone`, `contorno` e `simples`. Usar `aria-label` quando só houver um ícone.
 - `Dialogo` usa o elemento nativo do navegador para gerir foco e Escape. Ao fechar, o foco volta ao controlo que abriu o painel. Em telemóvel abre na base do ecrã.
