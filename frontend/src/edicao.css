@@ -88,8 +88,6 @@
 .gestao article, .topo h2 { overflow-wrap: anywhere }
 .opcoes .radio input[type=checkbox] { width: 20px; height: 20px; margin: 0 }
 .opcoes textarea { display: block; width: 100%; font: inherit }
-.gestao article { padding: 16px 0; border-top: 1px solid var(--risco); line-height: 1.6 }
-.gestao article button { margin-right: 16px }
 .gestao .principal { margin-block: 18px }
 .programa-festa ul { padding: 0; list-style: none; margin-block: 10px 0 }
 .programa-festa li { display: grid; grid-template-columns: 58px 1fr; gap: 16px; padding-block: 10px }

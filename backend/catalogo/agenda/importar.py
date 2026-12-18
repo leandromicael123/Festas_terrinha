@@ -8,6 +8,7 @@ from pathlib import Path
 from django.db import transaction
 from django.utils.text import slugify
 
+from catalogo.agenda.entidades import associar
 from catalogo.fusos import zona_da_festa
 from catalogo.models import EdicaoFesta, Festa, ItemCartaz
 
@@ -212,12 +213,15 @@ def guardar(dados, ano, arquivo, apenas_novas=False):
         if nome in ("latitude", "longitude"):
             valor = f"{valor:.6f}"
         setattr(edicao, nome, valor)
+    externa_anterior = edicao.externa_id
+    associar(edicao, dados.get("organizacao"))
     edicao.full_clean()
     programa = [
         (i.inicio, i.dia, i.artista, i.atividade, i.fonte) for i in itens
     ]
     if (
         not nova
+        and edicao.externa_id == externa_anterior
         and anteriores == programa
         and all(getattr(edicao, k) == v for k, v in antes.items())
     ):

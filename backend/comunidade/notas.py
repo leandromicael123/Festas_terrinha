@@ -14,8 +14,10 @@ def visiveis(prefixo=""):
     return Q(**condicoes)
 
 
-def classificar(edicoes):
+def classificar(edicoes, *, incluir_exemplos=True):
     filtro = visiveis("avaliacoes__")
+    if not incluir_exemplos:
+        filtro &= Q(avaliacoes__demonstracao=False)
     criterios = {
         f"media_{nome}": Avg(f"avaliacoes__{nome}", filter=filtro)
         for nome in ASPETOS

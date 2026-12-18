@@ -13,6 +13,7 @@ GRUPOS = {
     "auth": "Acessos",
 }
 NOMES = {
+    "PaginaOrganizador": "Organizações externas",
     "EdicaoFesta": "Edições de festas",
     "ItemCartaz": "Programa e artistas",
     "MediaEdicao": "Fotografias e vídeos",

@@ -39,6 +39,7 @@ export type Publicacao = Comentario & {
   comentarios: Comentario[]; data: string; fotos: string[]; total: number; gostei: boolean;
 };
 export type Ficha = Festa & {
+  organizacao?: {nome: string; chave: string};
   historico: {id: number; ano: number; data_inicio: string}[];
   cartaz: {atividade: string; artista: string; inicio: string | null; dia: string | null; fonte: string}[];
   cartaz_url: string;
@@ -67,13 +68,20 @@ export async function enviar(url: string, opcoes: RequestInit = {}) {
   }
 }
 
+function explicar(valor: unknown): string {
+  if (Array.isArray(valor)) return valor.map(explicar).join(" ");
+  if (valor && typeof valor === "object") return Object.entries(valor)
+    .map(([k, v]) => (k === "detail" ? "" : k + " – ") + explicar(v)).join(" ");
+  return String(valor);
+}
+
 export async function pedido<T>(url: string, opcoes: RequestInit = {}): Promise<T> {
   const resposta = await enviar(url, opcoes);
   if (!resposta.ok) {
     if (resposta.status === 400 && (url.includes("/registo/") || url.includes("/gestao/"))) {
       const erro = await resposta.json();
       throw new Error(erro.detail || (url.includes("/gestao/")
-        ? Object.values(erro).flat().join(" ") || "Verifica os dados da edição."
+        ? explicar(erro) || "Verifica os dados da edição."
         : "Verifica os dados da conta."));
     }
     throw new Error(resposta.status === 401 ? "Verifica o nome de utilizador e a palavra-passe." :

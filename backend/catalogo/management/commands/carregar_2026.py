@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from catalogo.agenda.entidades import associar
 from catalogo.models import EdicaoFesta, Festa
 
 FICHEIRO = Path(__file__).resolve().parents[2] / "calendario2026.json"
@@ -45,6 +46,7 @@ class Command(BaseCommand):
                 destaque=ordem,
                 **edicao,
             )
+            associar(nova)
             nova.full_clean()
             nova.save()
             novas += 1

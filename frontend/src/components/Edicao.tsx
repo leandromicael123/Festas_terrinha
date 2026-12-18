@@ -89,6 +89,9 @@ export function Edicao({conta, entrar, voltar, abrir}: {
       </select> : <span>{f.ano}</span>}
     </div>
     <h1>{f.nome_festa}</h1>
+    {f.organizacao && <p className="assinatura-org">Organização
+      <a href={"/organizadores/" + f.organizacao.chave}>{f.organizacao.nome}</a>
+    </p>}
     <div className="resumo">
       <a href="#avaliacoes" aria-label="Ver avaliações" onClick={e => {
         e.preventDefault();

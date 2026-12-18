@@ -3,6 +3,103 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 const senha = "Teste-festas-8394";
 const gestao = "/api/catalogo/gestao/";
 
+test("Organizador importa festas, personaliza a página e modera comentários", async ({page,browser})=>{
+  test.setTimeout(120000);
+  const admin = await browser.newContext({baseURL:"http://127.0.0.1:15173"});
+  const visitante = await browser.newContext({baseURL:"http://127.0.0.1:15173"});
+  // O arquivo não altera as sugestões futuras dos outros participantes.
+  const evento = dadosEdicao("Festa dos vizinhos", "2025-07-14");
+  const outra = dadosEdicao("Feira da praça", "2025-07-22");
+  let id = 0;
+  try {
+    await administrador(admin.request);
+    await escrever(page.request, "/api/contas/sessao/", {username:"organizador_teste",password:"so-para-teste"});
+    await page.setViewportSize({width:390,height:844});
+    await page.goto("/organizador");
+    await page.getByText("Importar pela API").click();
+    const modal = page.getByRole("dialog");
+    const dados = modal.getByLabel("Dados JSON");
+    const enviar = modal.getByText("Enviar para aprovação");
+    await dados.fill("{");
+    await enviar.click();
+    await expect(modal.getByRole("alert")).toContainText("JSON inválido");
+    await dados.fill("[]");
+    await enviar.click();
+    await expect(modal.getByRole("alert")).toContainText("1 e 30");
+    await dados.fill(JSON.stringify([evento,{...evento,nome:"FESTA DOS VIZINHOS"}]));
+    await enviar.click();
+    await expect(modal.getByRole("alert")).toContainText("Festa 2");
+    await dados.fill(JSON.stringify([evento,outra]));
+    await enviar.click();
+    await expect(modal).toHaveCount(0);
+    await expect(page.locator(".evento-org h2")).toContainText(evento.nome);
+    id = Number(await page.getByLabel("Escolher edição").inputValue());
+    await expect(page.locator(".numeros-org")).toContainText("Cliques");
+    await page.getByText("Editar página pública").click();
+    await page.getByLabel("Nome público").fill("Associação do Mercado");
+    await page.getByRole("button",{name:"Texto",exact:true}).click();
+    await page.getByLabel("Título do bloco").fill("A nossa história");
+    await page.getByLabel("Conteúdo").fill("Organizamos festas de bairro.");
+    await page.getByRole("button",{name:"Categoria",exact:true}).click();
+    await page.getByLabel("Subir bloco").last().click();
+    await page.getByText("Publicar alterações").click();
+    await expect(page.getByRole("status").filter({hasText:"Página publicada."})).toBeVisible();
+    await rever(page,"blocos");
+    const href = await page.getByText("Ver página pública").getAttribute("href");
+    const publico = await visitante.newPage();
+    await publico.goto(href!);
+    await expect(publico.locator(".pagina-org")).toContainText("A nossa história");
+    await expect(publico.locator(".pagina-org")).not.toContainText(evento.nome);
+    await acao(admin.request,"catalogo/edicaofesta","aprovar",id);
+    await publico.reload();
+    await publico.locator(".resultado").filter({hasText:evento.nome}).first().click();
+    await expect(publico.locator(".assinatura-org a")).toHaveText("Associação do Mercado");
+    await publico.locator(".assinatura-org a").click();
+    await expect(publico.locator(".identidade-org h1")).toHaveText("Associação do Mercado");
+    await conta(visitante.request,"leitor_painel");
+    const nota = await escrever(visitante.request,"/api/catalogo/edicoes/"+id+"/avaliacoes/",{
+      estrelas_globais:5, musica:3, acessos:4, comentario:"Bom acesso ao recinto."
+    },"PUT");
+    expect(nota.ok()).toBeTruthy();
+    const urlPost = "/api/comunidade/publicacoes/"+id+"/";
+    await escrever(visitante.request,urlPost,{texto:"Quem vem à festa?"});
+    const [post] = await (await visitante.request.get(urlPost)).json();
+    const res = await escrever(visitante.request,"/api/comunidade/publicacoes/"+post.id+"/comentarios/",{texto:"Eu vou com amigos."});
+    expect(res.ok()).toBeTruthy();
+    await page.route("**/painel/?dias=7",route=>route.abort());
+    await page.getByText("As minhas festas").click();
+    await expect(page.getByRole("alert")).toContainText("carregar as estatísticas");
+    await page.unroute("**/painel/?dias=7");
+    await page.getByText("Tentar novamente").click();
+    await expect(page.getByText("Ver edição publicada")).toBeVisible();
+    await expect(page.locator(".numeros-org dd").first()).toHaveText("1");
+    await expect(page.locator(".numeros-org dd").last()).toHaveText("3,5");
+    await expect(page.locator(".nota-org strong")).toHaveText(["3,0","4,0"]);
+    await page.getByLabel("Período do gráfico").selectOption("30");
+    await expect(page.locator(".grafico-org > div")).toHaveCount(30);
+    await rever(page,"comentarios");
+    await page.setViewportSize({width:1366,height:840});
+    await rever(page,"atividade");
+    await page.getByLabel(/Remover comentário de/).click();
+    await modal.getByText("Cancelar").click();
+    await page.getByLabel(/Remover comentário de/).click();
+    await modal.getByRole("button",{name:"Remover comentário",exact:true}).click();
+    await expect(page.locator(".post-org")).toContainText(["Quem vem","Bom acesso ao recinto."]);
+    await expect(page.locator(".comentario-org")).toHaveCount(0);
+    await page.setViewportSize({width:320,height:780});
+    await page.getByLabel("Escolher edição").selectOption({label:outra.nome+" · 2025"});
+    await expect(page.locator(".evento-org h2")).toContainText(outra.nome);
+    await expect(page.locator(".numeros-org dd").first()).toHaveText("0");
+    await expect(page.locator(".post-org")).toHaveCount(0);
+    await page.getByText("Cartaz e multimédia").click();
+    await expect(modal.getByRole("heading").first()).toContainText(outra.nome);
+    await rever(page,"mudanca-edicao");
+  } finally {
+    if (id) await escrever(page.request,gestao+id+"/",evento,"PUT");
+    await visitante.close(); await admin.close();
+  }
+});
+
 async function escrever(api: APIRequestContext, url: string, data: object, method = "POST") {
   const { csrfToken } = await (await api.get("/api/contas/sessao/")).json();
   return api.fetch(url, { method, data, headers: { "X-CSRFToken": csrfToken } });

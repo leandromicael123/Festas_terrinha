@@ -57,7 +57,15 @@ test("organizador cria, edita e associa outra edição sem a publicar", async ({
   await editor.getByLabel("Início").fill("2027-07-14");
   await editor.getByLabel("Fim").fill("2027-07-15");
   await editor.getByText("Enviar para aprovação").click();
-  await expect(page.getByText("A aguardar aprovação")).toHaveCount(2);
+  const escolha = page.getByLabel("Escolher edição");
+  await expect(escolha.locator("option")).toHaveText([
+    "Festa do Jardim · 2026", "Festa do Jardim · 2027",
+  ]);
+  await expect(page.locator(".evento-org h2")).toHaveText("Festa do Jardim 2027");
+  await expect(page.getByText("A aguardar aprovação")).toBeVisible();
+  await escolha.selectOption({label:"Festa do Jardim · 2026"});
+  await expect(page.locator(".evento-org h2")).toHaveText("Festa do Jardim 2026");
+  await expect(page.getByText("A aguardar aprovação")).toBeVisible();
   await page.goto("/?q=Jardim");
   await expect(page.getByText("Não encontrámos festas")).toBeVisible();
 });

@@ -1,3 +1,4 @@
+import { PainelOrganizador } from "./organizacao/Painel";
 import EditorCartaz from "../cartaz/EditorCartaz";
 import EditorMultimedia from "../cartaz/EditorMultimedia";
 import { Botao } from "./ui/Botao";
@@ -14,6 +15,7 @@ const base = "/api/catalogo/gestao/";
 
 export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useConta>; entrar: () => void }) {
   const [programa, escolherPrograma] = useState<Festa>();
+  const [ativa, selecionar] = useState<number>();
   const [lista, definir] = useState<Festa[]>();
   const [edicao, editar] = useState<Festa | null>();
   const [anterior, escolher] = useState<Festa>();
@@ -43,7 +45,7 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
     desde(item?.data_inicio ?? ""); ate(item?.data_fim ?? "");
   }
   return <main className="largura gestao" id="resultados">
-    <h1>Área do organizador</h1>
+    {!conta.utilizador?.organizador && <h1>Área do organizador</h1>}
     <AvisoConta conta={conta} />
     {conta.ocupado && !conta.utilizador ? <p role="status">A carregar conta…</p> :
       !conta.utilizador ? <Botao variante="principal" onClick={entrar}>Entrar</Botao> :
@@ -51,16 +53,11 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
       !lista ? erro ? <div role="alert">{erro}
         <Botao variante="texto" onClick={() => atualizar(n=>n+1)}>Tentar novamente</Botao>
       </div> : <p role="status">A carregar edições…</p> : <>
-      <Botao variante="principal" onClick={() => abrir(null)}>Criar festa</Botao>
-      {lista.length === 0 && <p>Ainda não criaste nenhuma edição.</p>}
-      {lista.map(item => <article key={item.id}>
-        <h2>{item.nome_festa} {item.ano}</h2>
-        <p>{datas(item.data_inicio,item.data_fim)} em {item.localidade}</p>
-        <p>{item.aprovada ? <a href={"/edicoes/"+item.id}>Ver edição publicada</a> : "A aguardar aprovação"}</p>
-        <Botao variante="texto" onClick={() => abrir(item)}>Editar edição</Botao>
-        <Botao variante="texto" onClick={() => escolherPrograma(item)}>Cartaz e multimédia</Botao>
-        <Botao variante="texto" onClick={() => abrir(null,item)}>Criar edição de outro ano</Botao>
-      </article>)}
+      <PainelOrganizador conta={conta} lista={lista} abrir={abrir} programa={escolherPrograma}
+        ativa={ativa} selecionar={selecionar} atualizar={() => {
+          definir(undefined);
+          atualizar(n=>n+1);
+        }} />
       {programa && <Dialogo titulo={programa.nome_festa + " " + programa.ano}
         classe="programa" fechar={() => { escolherPrograma(undefined); atualizar(n=>n+1); }}>
         <p>{datas(programa.data_inicio,programa.data_fim)} em {programa.localidade} · Hora de Lisboa</p>
@@ -73,12 +70,12 @@ export function Organizador({ conta, entrar }: { conta: ReturnType<typeof useCon
           const campos = Object.fromEntries(new FormData(e.currentTarget));
           bloquear(true);
           try {
-            await pedido(base + (edicao ? edicao.id + "/" : ""), {
+            const guardada = await pedido<{id: number}>(base + (edicao ? edicao.id + "/" : ""), {
               method: edicao ? "PUT" : "POST",
               headers: { "Content-Type": "application/json", "X-CSRFToken": conta.csrf! },
               body: JSON.stringify({ ...campos, preco: campos.preco || null, festa: anterior?.festa }),
             });
-            editar(undefined); atualizar(n=>n+1);
+            selecionar(guardada.id); editar(undefined); atualizar(n=>n+1);
           } catch (e) { avisar(e instanceof Error ? e.message : "Não foi possível guardar. Confirma os dados."); }
           finally { bloquear(false); }
         }}>

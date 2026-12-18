@@ -4,6 +4,7 @@ from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
+from catalogo import organizadores
 from catalogo.gestao import ficha, gestao, sugestoes
 from catalogo.views import EdicaoPublicaViewSet
 from comunidade.interacoes import favorito, favoritos
@@ -20,6 +21,17 @@ urlpatterns = [
     path("api/comunidade/", include("comunidade.urls")),
     path("api/contas/validacao/", pedir_validacao),
     path("api/catalogo/gestao/", gestao),
+    path("api/catalogo/gestao/pagina/", organizadores.editar_pagina),
+    path("api/catalogo/gestao/<int:pk>/painel/", organizadores.painel_edicao),
+    path(
+        "api/catalogo/gestao/<int:pk>/comentarios/<int:comentario>/",
+        organizadores.remover_comentario,
+    ),
+    path(
+        "api/catalogo/organizadores/<str:tipo>-<int:pk>/",
+        organizadores.pagina_publica,
+    ),
+    path("api/catalogo/edicoes/<int:pk>/clique/", organizadores.clique),
     path("api/catalogo/gestao/<int:pk>/", gestao),
     path("api/catalogo/sugestoes/", sugestoes),
     path("api/catalogo/edicoes/<int:pk>/ficha/", ficha),

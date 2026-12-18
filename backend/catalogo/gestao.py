@@ -1,6 +1,8 @@
+import hashlib
 import logging
+import re
 
-from django.db import DatabaseError, transaction
+from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import F
 from django.shortcuts import get_object_or_404
 from django.utils.timezone import localdate
@@ -12,16 +14,20 @@ from rest_framework.response import Response
 
 from comunidade.views import com_notas, publicacoes
 
+from .apps import normalizar
 from .fusos import zona_da_festa
 from .models import ConsultasDiarias, EdicaoFesta, Festa
+from .organizadores import identidade, incrementar
 from .semelhantes import semelhantes
 from .serializers import ANO_MAXIMO, ANO_MINIMO, ResultadoSerializer
 
 
-def contar_consulta():
+def contar_consulta(edicao, leitor):
     dia = localdate()
     try:
         with transaction.atomic():
+            if edicao.organizador_id != leitor.pk:
+                incrementar(edicao, "consultas")
             registos = ConsultasDiarias.objects.filter(dia=dia)
             if not registos.update(total=F("total") + 1):
                 _, criada = ConsultasDiarias.objects.get_or_create(
@@ -48,6 +54,7 @@ def ficha(request, pk, por_festa=False):
         pk = edicao.pk
     edicao = get_object_or_404(com_notas(base), pk=pk)
     dados = ResultadoSerializer(edicao).data
+    dados["organizacao"] = identidade(edicao)
     dados["historico"] = list(
         base.filter(festa_id=edicao.festa_id)
         .order_by("-data_inicio")
@@ -69,7 +76,7 @@ def ficha(request, pk, por_festa=False):
     dados["videos"] = [m.video_url for m in media if m.video_url]
     dados["fotos"] = [m.fotografia.url for m in media if m.fotografia]
     if request.method == "GET" and not request.user.is_staff:
-        contar_consulta()
+        contar_consulta(edicao, request.user)
     return Response(dados)
 
 
@@ -116,6 +123,16 @@ def sugestoes(request):
 
 
 class DadosFesta(serializers.ModelSerializer):
+    categoria = serializers.ChoiceField(
+        choices=[
+            "Romarias",
+            "Festas populares",
+            "Feiras",
+            "Gastronomia",
+            "Festivais",
+        ]
+    )
+
     class Meta:
         model = Festa
         fields = (
@@ -167,8 +184,46 @@ def gestao(request, pk=None):
         )
     if bool(pk) != (request.method == "PUT"):
         return Response(status=405)
+    lote = isinstance(request.data, list)
+    linhas = request.data if lote else [request.data]
+    if not 1 <= len(linhas) <= 30 or (lote and pk):
+        return Response({"detail": "Envia entre 1 e 30 festas."}, status=400)
+    resultados = []
+    por_ano = {}
+    for indice, linha in enumerate(linhas, 1):
+        try:
+            with transaction.atomic():
+                resultado = guardar_edicao(
+                    linha, edicoes, request.user, pk, por_ano
+                )
+        except (serializers.ValidationError, IntegrityError) as erro:
+            detalhe = getattr(erro, "detail", {"detail": "Edição repetida."})
+            if lote:
+                raise serializers.ValidationError(
+                    {f"Festa {indice}": detalhe}
+                ) from erro
+            raise serializers.ValidationError(detalhe) from erro
+        resultados.append(resultado)
+    return Response(
+        resultados if lote else resultados[0], status=200 if pk else 201
+    )
+
+
+def assinatura(nome, localidade, concelho, ano):
+    partes = [
+        re.sub(r"[\W_]+", " ", normalizar(s)).strip()
+        for s in (nome, localidade, concelho)
+    ]
+    if not all(partes):
+        raise serializers.ValidationError(
+            {"detail": "Nome ou local inválido."}
+        )
+    return hashlib.sha256("|".join([*partes, str(ano)]).encode()).hexdigest()
+
+
+def guardar_edicao(linha, edicoes, utilizador, pk, por_ano):
     antiga = get_object_or_404(edicoes, pk=pk) if pk else None
-    dados = DadosEdicao(antiga, data=request.data)
+    dados = DadosEdicao(antiga, data=linha)
     dados.is_valid(raise_exception=True)
     if antiga:
         if antiga.cartaz.exclude(
@@ -177,31 +232,42 @@ def gestao(request, pk=None):
                 dados.validated_data["data_fim"],
             )
         ).exists():
-            return Response(
-                {"detail": "Revê as atuações fora das novas datas."},
-                status=400,
+            raise serializers.ValidationError(
+                {"detail": "Revê as atuações fora das novas datas."}
             )
         festa = antiga.festa
-    elif request.data.get("festa"):
-        referencia = serializers.IntegerField(min_value=1).run_validation(
-            request.data["festa"]
-        )
+    elif "festa" in linha:
+        referencia = serializers.IntegerField(
+            min_value=1, max_value=2**63 - 1
+        ).run_validation(linha["festa"])
         festa = get_object_or_404(
-            Festa.objects.filter(edicoes__organizador=request.user).distinct(),
+            Festa.objects.filter(edicoes__organizador=utilizador).distinct(),
             pk=referencia,
         )
     else:
-        nova = DadosFesta(data=request.data)
+        nova = DadosFesta(data=linha)
         nova.is_valid(raise_exception=True)
-        festa = nova.save()
+        festa = Festa(**nova.validated_data)
     ano = dados.validated_data["data_inicio"].year
-    if festa.edicoes.filter(ano=ano).exclude(pk=pk).exists():
-        return Response(
-            {"detail": "Já existe uma edição nesse ano."}, status=400
+    chave = assinatura(festa.nome, festa.localidade, festa.concelho, ano)
+    if ano not in por_ano:
+        outras = EdicaoFesta.objects.filter(ano=ano).exclude(pk=pk)
+        existentes = outras.values_list(
+            "festa__nome", "festa__localidade", "festa__concelho", "ano"
         )
+        por_ano[ano] = {assinatura(*item) for item in existentes.iterator()}
+    if chave in por_ano[ano]:
+        raise serializers.ValidationError(
+            {"detail": "Já existe uma edição nesse ano."}
+        )
+    por_ano[ano].add(chave)
+    if not festa.pk:
+        festa.save()
     edicao = dados.save(
-        festa=festa, ano=ano, organizador=request.user, aprovada=False
+        festa=festa,
+        ano=ano,
+        organizador=utilizador,
+        aprovada=False,
+        chave_gestao=chave,
     )
-    return Response(
-        {"id": edicao.pk, "aprovada": False}, status=200 if pk else 201
-    )
+    return {"id": edicao.pk, "aprovada": False}

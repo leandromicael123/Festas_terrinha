@@ -159,6 +159,11 @@ def ler_romaria(registo, ano, ficha):
     nome = texto(registo["title"]["rendered"])
     return {
         "id": f"romaria-{registo['id']}",
+        "organizacao": (
+            item["organizer"].get("name", "")
+            if isinstance(item.get("organizer"), dict)
+            else ""
+        ),
         "nome": nome,
         "fonte": fonte,
         "cartaz_url": url,

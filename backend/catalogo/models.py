@@ -12,6 +12,25 @@ class ConsultasDiarias(models.Model):
     total = models.PositiveIntegerField(default=0)
 
 
+class PaginaOrganizador(models.Model):
+    conta = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="pagina_festas",
+    )
+    nome = models.CharField(max_length=120)
+    localidade = models.CharField(max_length=120, blank=True)
+    descricao = models.TextField(max_length=1000, blank=True)
+    site = models.URLField(blank=True)
+    cor = models.CharField(max_length=16, default="verde")
+    blocos = models.JSONField(default=list, blank=True)
+
+    def __str__(self):
+        return self.nome
+
+
 class Festa(models.Model):
     nome = models.CharField(max_length=160)
     localidade = models.CharField(max_length=120)
@@ -25,6 +44,17 @@ class Festa(models.Model):
 
 
 class EdicaoFesta(models.Model):
+    externa = models.ForeignKey(
+        PaginaOrganizador,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        limit_choices_to={"conta__isnull": True},
+        verbose_name="Organização externa",
+    )
+    chave_gestao = models.CharField(
+        max_length=64, unique=True, null=True, editable=False
+    )
     festa = models.ForeignKey(
         Festa, on_delete=models.CASCADE, related_name="edicoes"
     )
@@ -95,6 +125,22 @@ class EdicaoFesta(models.Model):
             .get()
             .media_real
         )
+
+
+class AtividadeEdicao(models.Model):
+    edicao = models.ForeignKey(
+        EdicaoFesta, on_delete=models.CASCADE, related_name="atividade"
+    )
+    dia = models.DateField()
+    consultas = models.PositiveIntegerField(default=0)
+    cliques = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["edicao", "dia"], name="atividade_por_edicao_dia"
+            )
+        ]
 
 
 class ItemCartaz(models.Model):

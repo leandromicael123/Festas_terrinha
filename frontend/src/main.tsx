@@ -1,5 +1,5 @@
 import { Botao } from "./components/ui/Botao";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useProximidade } from "./useProximidade";
 import { pedido, pesquisar, type Festa, type Resultados } from "./api";
@@ -27,6 +27,8 @@ import "./edicao.css";
 import "./styles/mobile.css";
 import "./styles/descobrir.css";
 import "./styles/explorar.css";
+import "./styles/organizacao.css";
+import { PaginaPublica } from "./components/organizacao/Pagina";
 import CalendarioEdicoes from "./mapa/CalendarioEdicoes";
 
 const Mapa = lazy(() => import("./components/Mapa"));
@@ -37,10 +39,15 @@ function App() {
   const [janela, mostrar] = useState<Janela>(null);
   const [caminho, navegar] = useState(location.pathname);
   const detalhe = /^\/(festas|edicoes)\/\d+\/?$/.test(caminho);
-  const painel = caminho === "/organizador";
+  const pagina = /^\/organizadores\/((?:conta|externa|arquivo)-\d+)\/?$/.exec(caminho);
+  const painel = caminho === "/organizador" || Boolean(pagina);
+  const csrfClique = useRef("");
   const abrir = useCallback((item: Festa, reviews = false) => {
     const destino = "/edicoes/" + item.id;
-    const pesquisa = location.pathname === "/";
+    void fetch("/api/catalogo/edicoes/" + item.id + "/clique/", {
+      method: "POST", headers: {"X-CSRFToken": csrfClique.current}, keepalive: true
+    }).catch(() => undefined);
+    const pesquisa = location.pathname === "/" || location.pathname.startsWith("/organizadores/");
     const origem = pesquisa ? location.search : history.state?.origem;
     const passos = pesquisa ? 1 : (history.state?.passos ?? 0) + 1;
     history.pushState({ origem, passos }, "", destino + (reviews ? "#avaliacoes" : ""));
@@ -61,6 +68,7 @@ function App() {
   const [erro, avisar] = useState("");
   const [tentativa, repetir] = useState(0);
   const conta = useConta();
+  csrfClique.current = conta.csrf ?? "";
   const pesquisa = parametros(f, conta.utilizador ? undefined : conta.ids);
   const favoritas = Boolean(f.favoritos);
   const inicio = !completa && !favoritas && !pesquisa;
@@ -163,6 +171,7 @@ function App() {
       local={zona.ids ? "A minha zona" : f.concelho || f.distrito || "Todo o país"} data={data} comData={Boolean(f.inicio || f.fim)}
       pesquisar={() => aplicar({ q: texto.trim() })} />
     {detalhe ? <Edicao abrir={abrir} key={caminho} conta={conta} entrar={() => mostrar("conta")} voltar={voltar} /> :
+      pagina ? <PaginaPublica chave={pagina[1]} conta={conta} abrir={abrir} /> :
       painel ? <Organizador key={conta.utilizador?.id} conta={conta} entrar={() => mostrar("conta")} /> :
     <main className="largura pesquisa-festas">
       <h1 className="sr">{favoritas ? "Favoritos" : "Procurar festas"}</h1>
